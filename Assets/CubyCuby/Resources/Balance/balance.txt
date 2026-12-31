@@ -89,28 +89,34 @@ Ajustes|Controles.Inercia|Valor	0.35
 Ajustes|Controles.Inercia|Fábrica	0.35
 Ajustes|Controles.Inercia|Mínimo	0
 Ajustes|Controles.Inercia|Máximo	3
+Ajustes|Controles.PausaRueda|Grupo	Controles
+Ajustes|Controles.PausaRueda|Qué hace	Segundos sin mover la rueda para que cuente como un gesto nuevo; hace falta uno nuevo para salir al cubo entero
+Ajustes|Controles.PausaRueda|Valor	0.35
+Ajustes|Controles.PausaRueda|Fábrica	0.35
+Ajustes|Controles.PausaRueda|Mínimo	0.05
+Ajustes|Controles.PausaRueda|Máximo	3
 Ajustes|Camara.SellosEnPantalla|Grupo	Cámara
-Ajustes|Camara.SellosEnPantalla|Qué hace	Cuántos sellos caben a lo ancho de la pantalla con el zoom normal
-Ajustes|Camara.SellosEnPantalla|Valor	6
-Ajustes|Camara.SellosEnPantalla|Fábrica	6
+Ajustes|Camara.SellosEnPantalla|Qué hace	Cuántos sellos caben a lo ancho de un móvil en vertical con el zoom normal
+Ajustes|Camara.SellosEnPantalla|Valor	8
+Ajustes|Camara.SellosEnPantalla|Fábrica	8
 Ajustes|Camara.SellosEnPantalla|Mínimo	2
 Ajustes|Camara.SellosEnPantalla|Máximo	50
 Ajustes|Camara.PulsadoresMinimo|Grupo	Cámara
-Ajustes|Camara.PulsadoresMinimo|Qué hace	Pulsadores a lo ancho de la pantalla al empezar
-Ajustes|Camara.PulsadoresMinimo|Valor	9
-Ajustes|Camara.PulsadoresMinimo|Fábrica	9
+Ajustes|Camara.PulsadoresMinimo|Qué hace	Pulsadores a lo ancho de un móvil en vertical al empezar
+Ajustes|Camara.PulsadoresMinimo|Valor	14
+Ajustes|Camara.PulsadoresMinimo|Fábrica	14
 Ajustes|Camara.PulsadoresMinimo|Mínimo	4
 Ajustes|Camara.PulsadoresMinimo|Máximo	100
 Ajustes|Camara.ZoomAcercar|Grupo	Cámara
-Ajustes|Camara.ZoomAcercar|Qué hace	Pellizco: cuánto se puede acercar respecto al zoom normal
-Ajustes|Camara.ZoomAcercar|Valor	1.6
-Ajustes|Camara.ZoomAcercar|Fábrica	1.6
+Ajustes|Camara.ZoomAcercar|Qué hace	Pellizco o rueda: cuánto se puede acercar respecto al zoom normal
+Ajustes|Camara.ZoomAcercar|Valor	2
+Ajustes|Camara.ZoomAcercar|Fábrica	2
 Ajustes|Camara.ZoomAcercar|Mínimo	1
 Ajustes|Camara.ZoomAcercar|Máximo	10
 Ajustes|Camara.ZoomAlejar|Grupo	Cámara
-Ajustes|Camara.ZoomAlejar|Qué hace	Pellizco: cuánto se puede alejar respecto al zoom normal, antes de saltar a la vista del cubo entero
-Ajustes|Camara.ZoomAlejar|Valor	2
-Ajustes|Camara.ZoomAlejar|Fábrica	2
+Ajustes|Camara.ZoomAlejar|Qué hace	Pellizco o rueda: cuánto se puede alejar respecto al zoom normal, como mucho hasta ver la cara entera
+Ajustes|Camara.ZoomAlejar|Valor	10
+Ajustes|Camara.ZoomAlejar|Fábrica	10
 Ajustes|Camara.ZoomAlejar|Mínimo	1
 Ajustes|Camara.ZoomAlejar|Máximo	50
 Ajustes|Camara.SaltoSegundos|Grupo	Cámara

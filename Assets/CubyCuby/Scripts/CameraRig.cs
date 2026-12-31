@@ -7,12 +7,14 @@ namespace CubyCuby
     public class CameraRig : MonoBehaviour
     {
         private const float FieldOfView = 38f, Tilt = 24f;
+        /// Forma de un movil en vertical. En pantallas mas anchas se ve lo mismo de alto que en el movil, y mas por los lados.
+        public const float Phone = 9f / 16f;
 
         public Camera Camera { get; private set; }
         public FaceView Face { get; private set; }
         public Vector2 Focus { get; private set; }
-        /// Pulsadores a lo ancho de la pantalla en la vista cercana.
-        public float Width { get; private set; } = 9f;
+        /// Pulsadores a lo ancho de un movil en vertical en la vista cercana.
+        public float Width { get; private set; } = 14f;
         public bool Whole { get; private set; }
         public bool Settled => Mathf.Approximately(blend, Whole ? 1f : 0f);
 
@@ -20,10 +22,10 @@ namespace CubyCuby
 
         private CubeView cube;
         private Quaternion orbit = Quaternion.identity;
-        private float blend, zoom = 1f, baseWidth = 9f, shake;
+        private float blend, zoom = 1f, baseWidth = 14f, shake, push = 1f;
         private Vector2 slide, spin;   // inercia: pulsadores por segundo y grados por segundo
         private Vector2? travel;       // a donde va el encuadre al pedir el siguiente tono
-        private bool held;
+        private bool held, leaving;   // leaving: este gesto ha empezado ya en el tope de alejar
 
         public void Init(CubeView view, FaceView face, Vector2 focus)
         {
@@ -41,8 +43,14 @@ namespace CubyCuby
         public void Frame(int stampSide, bool jump)
         {
             baseWidth = Mathf.Max((float)Sheet.Setting("Camara.PulsadoresMinimo"), stampSide * (float)Sheet.Setting("Camara.SellosEnPantalla"));
-            if (jump) Width = baseWidth * zoom;
+            zoom = Mathf.Min(zoom, Most);
+            if (jump) Width = Normal * zoom;
         }
+
+        /// Con esto cabe la cara entera a lo ancho o a lo alto, lo que antes se llene.
+        private float WholeFace => Face.Face.Side * 1.1f / Mathf.Clamp(Camera.aspect / Phone, 1f, 1f / Phone);
+        private float Normal => Mathf.Min(baseWidth, WholeFace / 1.5f);
+        private float Most => Mathf.Min((float)Sheet.Setting("Camara.ZoomAlejar"), WholeFace / Normal);
 
         // ---------- Gestos ----------
 
@@ -69,17 +77,26 @@ namespace CubyCuby
 
         private void Move(Vector2 cells) => Focus = new Vector2(Mathf.Clamp(Focus.x + cells.x, 0f, Face.Face.Side), Mathf.Clamp(Focus.y + cells.y, 0f, Face.Face.Side));
 
-        /// ratio menor que 1: los dedos se separan (acercar). Pasado el limite de alejar, salta al cubo entero.
-        public void Pinch(float ratio)
+        /// ratio menor que 1: los dedos se separan (acercar). Al llegar al tope de alejar se para:
+        /// para salir al cubo entero hay que soltar y volver a alejar.
+        public void Pinch(float ratio, bool fresh)
         {
+            if (fresh) { leaving = Settled && !Whole && AtMost; push = 1f; }
             if (!Settled) return;
-            if (Whole) { if (ratio < 0.985f) Enter(Facing(), null); return; }
-            float most = (float)Sheet.Setting("Camara.ZoomAlejar");
-            zoom = Mathf.Max(zoom * ratio, 1f / (float)Sheet.Setting("Camara.ZoomAcercar"));
-            if (zoom <= most * 1.12f) return;
-            zoom = most;
-            ShowWhole();
+            if (Whole)
+            {
+                if (ratio > 0.985f) return;
+                Enter(Facing(), null);
+                zoom = Most;
+                Width = Normal * zoom;
+                return;
+            }
+            zoom = Mathf.Clamp(zoom * ratio, 1f / (float)Sheet.Setting("Camara.ZoomAcercar"), Most);
+            push = AtMost ? Mathf.Max(1f, push * ratio) : 1f;
+            if (leaving && push > 1.1f) { leaving = false; ShowWhole(); }
         }
+
+        private bool AtMost => zoom >= Most * 0.995f;
 
         public void ShowWhole()
         {
@@ -94,6 +111,8 @@ namespace CubyCuby
             if (focus.HasValue) Focus = focus.Value;
             else if (face != Face) Focus = Center(face);
             Face = face;
+            // Al volver tocando una cara no se queda en el tope de alejar: se entra con el zoom normal.
+            if (Whole && AtMost) { zoom = 1f; if (Settled) Width = Normal; }
             Whole = false;
             slide = Vector2.zero;
             travel = null;
@@ -141,11 +160,11 @@ namespace CubyCuby
                 Focus = Vector2.Lerp(Focus, travel.Value, 1f - Mathf.Exp(-delta * 7f));
                 if ((Focus - travel.Value).sqrMagnitude < 0.05f) travel = null;
             }
-            Width = Mathf.Lerp(Width, baseWidth * zoom, 1f - Mathf.Exp(-delta * 8f));
+            Width = Mathf.Lerp(Width, Normal * zoom, 1f - Mathf.Exp(-delta * 8f));
             blend = Mathf.MoveTowards(blend, Whole ? 1f : 0f, delta / Mathf.Max(0.05f, (float)Sheet.Setting("Camara.SaltoSegundos")));
 
-            float half = Mathf.Tan(FieldOfView * 0.5f * Mathf.Deg2Rad) * Mathf.Max(0.2f, Camera.aspect);
-            float closeDistance = Width * 0.5f / half, wholeDistance = cube.Size * 0.88f / Mathf.Min(half, Mathf.Tan(FieldOfView * 0.5f * Mathf.Deg2Rad) * 0.75f);
+            float half = Mathf.Tan(FieldOfView * 0.5f * Mathf.Deg2Rad), aspect = Mathf.Max(0.2f, Camera.aspect);
+            float closeDistance = Width * 0.5f / (half * Mathf.Min(aspect, Phone)), wholeDistance = cube.Size * 0.88f / (half * Mathf.Min(aspect, 0.75f));
             Vector3 up = Face.transform.up, point = Face.WorldPoint(Focus);
             // Junto al borde de abajo se mira de frente: si no, el tubo taparia los pulsadores.
             float angle = Tilt * Mathf.SmoothStep(0f, 1f, Focus.y / 60f) * Mathf.Deg2Rad;

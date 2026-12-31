@@ -17,10 +17,12 @@ namespace CubyCuby
         public event Action<Vector2> Tapped, Repeated;
         public event Action<Vector2, Vector2> Dragged;
         public event Action<bool> Held;
-        public event Action<float> Pinched;
+        /// Cuanto cambia el zoom, y si es el principio de un gesto nuevo (se habian soltado los dedos o la rueda).
+        public event Action<float, bool> Pinched;
 
         private readonly Dictionary<int, Finger> fingers = new Dictionary<int, Finger>();
-        private float pinch;
+        private float pinch, wheelAt = -9f;
+        private bool freshPinch;
 
         private void Update()
         {
@@ -42,7 +44,10 @@ namespace CubyCuby
             // Aparte: un clic muy rapido puede empezar y acabar en el mismo fotograma.
             if (Input.GetMouseButtonUp(0)) End(Mouse, mouse);
             float wheel = Input.mouseScrollDelta.y;
-            if (Mathf.Abs(wheel) > 0.01f && !OverUi(mouse)) Pinched?.Invoke(Mathf.Pow(0.88f, Mathf.Clamp(wheel, -3f, 3f)));
+            if (Mathf.Abs(wheel) < 0.01f) return;
+            bool fresh = Time.unscaledTime - wheelAt > Setting("Controles.PausaRueda");
+            wheelAt = Time.unscaledTime;
+            if (!OverUi(mouse)) Pinched?.Invoke(Mathf.Pow(0.86f, Mathf.Clamp(wheel, -3f, 3f)), fresh);
         }
 
         private bool HasTouch() { foreach (int id in fingers.Keys) if (id != Mouse) return true; return false; }
@@ -103,9 +108,10 @@ namespace CubyCuby
                     finger.Dead = true;
                 }
                 pinch = distance;
+                freshPinch = true;
                 return;
             }
-            if (pinch > 1f && distance > 1f) Pinched?.Invoke(pinch / distance);
+            if (pinch > 1f && distance > 1f) { Pinched?.Invoke(pinch / distance, freshPinch); freshPinch = false; }
             pinch = distance;
         }
 

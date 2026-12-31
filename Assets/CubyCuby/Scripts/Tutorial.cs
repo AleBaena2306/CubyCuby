@@ -122,7 +122,8 @@ namespace CubyCuby
         private void Paint()
         {
             float age = Time.unscaledTime - since;
-            veil.color = new Color(0f, 0f, 0f, shown * (float)Sheet.Setting("Tutorial.Oscuridad"));
+            // El proyecto mezcla en lineal: sin esta curva, un 86 % de negro se ve como un 60 %.
+            veil.color = new Color(0f, 0f, 0f, 1f - Mathf.Pow(1f - shown * (float)Sheet.Setting("Tutorial.Oscuridad"), 2.2f));
             phrase.color = new Color(1f, 1f, 1f, shown * Mathf.Clamp01(age * 5f));
             next.color = new Color(1f, 1f, 1f, shown * 0.7f * Mathf.Clamp01((age - ReadTime) * 4f));
         }

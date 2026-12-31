@@ -81,7 +81,7 @@ namespace CubyCuby
             gestures.Repeated += Repeat;
             gestures.Dragged += (from, to) => { if (tutorial.Active) return; rig.Drag(from, to); Learn(MoveHint); };
             gestures.Held += rig.Hold;
-            gestures.Pinched += ratio => { if (tutorial.Active) return; rig.Pinch(ratio); Learn(PinchHint); };
+            gestures.Pinched += (ratio, fresh) => { if (tutorial.Active) return; rig.Pinch(ratio, fresh); Learn(PinchHint); };
 
             game.Hit += (face, cell, delay) => cube.Faces[face.Index].Sink(cell, delay);
             game.Stamped += (face, x, y, side, shape, delay, spin) => stamps.Add(cube.Faces[face.Index], x, y, side, shape, Model(shape), delay, spin);
@@ -320,7 +320,7 @@ namespace CubyCuby
         {
             if (!ready) return;
             rig.Face.ShowShadow(stamps.Shadow);
-            if (rig.Closeness > 0.999f) caps.Follow(rig.Face, rig.Focus, rig.Width, stamps.Shadow); else caps.Hide();
+            if (rig.Closeness > 0.999f) caps.Follow(rig.Face, rig.Focus, rig.Width, rig.Camera.aspect, stamps.Shadow); else caps.Hide();
         }
 
         private void Store() => SaveFile.Store(game);

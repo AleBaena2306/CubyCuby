@@ -8,7 +8,7 @@ Incremental de Kovu's Pride: un cubo hinchable con un millón de pulsadores. Uni
 2. Ventana Game en vertical (1080×1920) y Play.
 3. **CUBYCUBY > Partida**: versión completa, borrar partida, aire × 10 y dejar un tono o un color casi terminado.
 
-Con ratón: clic para pulsar, clic mantenido quieto para repetir, mantener y arrastrar para moverse o girar, y rueda para el zoom.
+Con ratón: clic para pulsar, clic mantenido quieto para repetir, mantener y arrastrar para moverse o girar, y rueda para el zoom. Al llegar al tope de alejar hay que soltar la rueda (o los dedos) y volver a alejar para salir al cubo entero.
 
 ## Cifras y textos
 

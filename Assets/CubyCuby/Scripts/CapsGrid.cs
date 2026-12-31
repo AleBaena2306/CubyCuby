@@ -8,21 +8,55 @@ namespace CubyCuby
     /// Mas lejos no hace falta: la cara ya los dibuja casi iguales.
     public class CapsGrid : MonoBehaviour
     {
-        private const float NearWidth = 13f, FarWidth = 26f;   // pulsadores a lo ancho de la pantalla
+        private const float NearWidth = 15f, FarWidth = 26f;   // pulsadores a lo ancho de un movil en vertical (CameraRig.Width)
         private const float ModelWidth = 0.72f;
 
         private struct Level { public MeshRenderer Renderer; public Material Material; public Vector2Int Size; }
 
         private Level near, far;
         private FaceView face;
+        private float aspect, seenAspect, seenSince;
 
         public static CapsGrid Create(Transform parent)
         {
             var grid = new GameObject("Pulsadores 3D").AddComponent<CapsGrid>();
             grid.transform.SetParent(parent, false);
-            grid.near = grid.Make("Pulsador_cerca", new Vector2Int(20, 38));
-            grid.far = grid.Make("Pulsador_lejos", new Vector2Int(38, 70));
             return grid;
+        }
+
+        /// Las mallas cubren la pantalla con algo de margen; si cambia de forma (ventana, giro del movil), se rehacen.
+        private void Fit(float screen)
+        {
+            if (Mathf.Abs(screen - seenAspect) > 0.01f) { seenAspect = screen; seenSince = Time.unscaledTime; }
+            if (Mathf.Abs(screen - aspect) <= 0.01f || aspect > 0f && Time.unscaledTime - seenSince < 0.2f) return;
+            aspect = screen;
+            Remove(near);
+            Remove(far);
+            near = Make("Pulsador_cerca", Cells(NearWidth));
+            far = Make("Pulsador_lejos", Cells(FarWidth));
+            if (face != null) Dress();
+        }
+
+        private Vector2Int Cells(float width) => new Vector2Int(
+            Mathf.CeilToInt(width * Mathf.Max(1f, aspect / CameraRig.Phone) * 1.35f) + 2,
+            Mathf.CeilToInt(width / Mathf.Min(aspect, CameraRig.Phone) * 1.45f) + 2);
+
+        private static void Remove(Level level)
+        {
+            if (level.Renderer == null) return;
+            Destroy(level.Renderer.GetComponent<MeshFilter>().sharedMesh);
+            Destroy(level.Material);
+            Destroy(level.Renderer.gameObject);
+        }
+
+        private void Dress()
+        {
+            foreach (Level level in new[] { near, far })
+            {
+                level.Material.SetTexture("_Tones", face.Tones);
+                level.Material.SetTexture("_State", face.State);
+                level.Material.SetFloat("_Side", face.Face.Side);
+            }
         }
 
         private Level Make(string model, Vector2Int size)
@@ -67,20 +101,16 @@ namespace CubyCuby
             return new Level { Renderer = renderer, Material = material, Size = size };
         }
 
-        /// width: pulsadores a lo ancho de la pantalla. Con mas de los que caben en las mallas, se esconden.
-        public void Follow(FaceView target, Vector2 focus, float width, Vector4 shadow)
+        /// width: CameraRig.Width. Con mas de los que caben en las mallas, se esconden.
+        public void Follow(FaceView target, Vector2 focus, float width, float screen, Vector4 shadow)
         {
+            Fit(screen);
             if (face != target)
             {
                 if (face != null) face.HideDrawnCaps(false);
                 face = target;
                 transform.SetParent(target.transform, false);
-                foreach (Level level in new[] { near, far })
-                {
-                    level.Material.SetTexture("_Tones", target.Tones);
-                    level.Material.SetTexture("_State", target.State);
-                    level.Material.SetFloat("_Side", target.Face.Side);
-                }
+                Dress();
             }
             bool useNear = width <= NearWidth, useFar = !useNear && width <= FarWidth;
             near.Renderer.enabled = useNear;
@@ -95,7 +125,7 @@ namespace CubyCuby
 
         public void Hide()
         {
-            near.Renderer.enabled = far.Renderer.enabled = false;
+            if (near.Renderer != null) near.Renderer.enabled = far.Renderer.enabled = false;
             if (face != null) face.HideDrawnCaps(false);
         }
     }
