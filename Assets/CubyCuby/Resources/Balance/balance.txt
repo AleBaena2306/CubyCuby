@@ -1,0 +1,1556 @@
+CUBYCUBY-BALANCE 1
+Ajustes|Pulsacion.EsperaMinima|Grupo	Pulsación
+Ajustes|Pulsacion.EsperaMinima|Qué hace	Segundos mínimos entre pulsaciones, con todas las mejoras
+Ajustes|Pulsacion.EsperaMinima|Valor	0.12
+Ajustes|Pulsacion.EsperaMinima|Fábrica	0.12
+Ajustes|Pulsacion.EsperaMinima|Mínimo	0.02
+Ajustes|Pulsacion.EsperaMinima|Máximo	5
+Ajustes|Pulsacion.SeparacionCopias|Grupo	Pulsación
+Ajustes|Pulsacion.SeparacionCopias|Qué hace	Hueco entre los sellos que caen a la vez, en pulsadores
+Ajustes|Pulsacion.SeparacionCopias|Valor	0
+Ajustes|Pulsacion.SeparacionCopias|Fábrica	0
+Ajustes|Pulsacion.SeparacionCopias|Mínimo	0
+Ajustes|Pulsacion.SeparacionCopias|Máximo	20
+Ajustes|Pulsacion.GolpeLimpioDesde|Grupo	Pulsación
+Ajustes|Pulsacion.GolpeLimpioDesde|Qué hace	Golpe limpio: parte del sello que debe caer en pulsadores que siguen fuera
+Ajustes|Pulsacion.GolpeLimpioDesde|Valor	0.9
+Ajustes|Pulsacion.GolpeLimpioDesde|Fábrica	0.9
+Ajustes|Pulsacion.GolpeLimpioDesde|Mínimo	0
+Ajustes|Pulsacion.GolpeLimpioDesde|Máximo	1
+Ajustes|Pulsacion.GolpeLimpioMinimo|Grupo	Pulsación
+Ajustes|Pulsacion.GolpeLimpioMinimo|Qué hace	Golpe limpio: tamaño mínimo del sello, en pulsadores
+Ajustes|Pulsacion.GolpeLimpioMinimo|Valor	4
+Ajustes|Pulsacion.GolpeLimpioMinimo|Fábrica	4
+Ajustes|Pulsacion.GolpeLimpioMinimo|Mínimo	1
+Ajustes|Pulsacion.GolpeLimpioMinimo|Máximo	1000
+Ajustes|Reventon.Minimo|Grupo	Reventón
+Ajustes|Reventon.Minimo|Qué hace	Límite por debajo del cual el reventón no baja
+Ajustes|Reventon.Minimo|Valor	0.85
+Ajustes|Reventon.Minimo|Fábrica	0.85
+Ajustes|Reventon.Minimo|Mínimo	0.1
+Ajustes|Reventon.Minimo|Máximo	1
+Ajustes|Reventon.Segundos|Grupo	Reventón
+Ajustes|Reventon.Segundos|Qué hace	Segundos que dura la ola que hunde lo que falta
+Ajustes|Reventon.Segundos|Valor	0.8
+Ajustes|Reventon.Segundos|Fábrica	0.8
+Ajustes|Reventon.Segundos|Mínimo	0
+Ajustes|Reventon.Segundos|Máximo	10
+Ajustes|Habilidades.FiebreDivide|Grupo	Habilidades
+Ajustes|Habilidades.FiebreDivide|Qué hace	Fiebre: entre cuánto se divide el enfriamiento
+Ajustes|Habilidades.FiebreDivide|Valor	3
+Ajustes|Habilidades.FiebreDivide|Fábrica	3
+Ajustes|Habilidades.FiebreDivide|Mínimo	1
+Ajustes|Habilidades.FiebreDivide|Máximo	20
+Ajustes|Habilidades.PelotaTamano|Grupo	Habilidades
+Ajustes|Habilidades.PelotaTamano|Qué hace	Pelota: diámetro respecto al sello
+Ajustes|Habilidades.PelotaTamano|Valor	0.8
+Ajustes|Habilidades.PelotaTamano|Fábrica	0.8
+Ajustes|Habilidades.PelotaTamano|Mínimo	0.1
+Ajustes|Habilidades.PelotaTamano|Máximo	5
+Ajustes|Habilidades.LluviaTamano|Grupo	Habilidades
+Ajustes|Habilidades.LluviaTamano|Qué hace	Lluvia: tamaño de cada copia respecto al sello
+Ajustes|Habilidades.LluviaTamano|Valor	0.5
+Ajustes|Habilidades.LluviaTamano|Fábrica	0.5
+Ajustes|Habilidades.LluviaTamano|Mínimo	0.1
+Ajustes|Habilidades.LluviaTamano|Máximo	5
+Ajustes|Habilidades.CruzAncho|Grupo	Habilidades
+Ajustes|Habilidades.CruzAncho|Qué hace	Cruz: ancho de los brazos respecto al sello
+Ajustes|Habilidades.CruzAncho|Valor	0.5
+Ajustes|Habilidades.CruzAncho|Fábrica	0.5
+Ajustes|Habilidades.CruzAncho|Mínimo	0.05
+Ajustes|Habilidades.CruzAncho|Máximo	3
+Ajustes|Controles.MantenerSegundos|Grupo	Controles
+Ajustes|Controles.MantenerSegundos|Qué hace	Segundos que hay que mantener el dedo antes de girar o desplazarse; menos que esto cuenta como toque
+Ajustes|Controles.MantenerSegundos|Valor	0.2
+Ajustes|Controles.MantenerSegundos|Fábrica	0.2
+Ajustes|Controles.MantenerSegundos|Mínimo	0.05
+Ajustes|Controles.MantenerSegundos|Máximo	1
+Ajustes|Controles.MargenToque|Grupo	Controles
+Ajustes|Controles.MargenToque|Qué hace	Cuánto puede moverse el dedo y seguir siendo un toque (parte del ancho de la pantalla)
+Ajustes|Controles.MargenToque|Valor	0.02
+Ajustes|Controles.MargenToque|Fábrica	0.02
+Ajustes|Controles.MargenToque|Mínimo	0
+Ajustes|Controles.MargenToque|Máximo	0.2
+Ajustes|Controles.RepetirDesde|Grupo	Controles
+Ajustes|Controles.RepetirDesde|Qué hace	Segundos con el dedo quieto para que el sello empiece a repetirse solo
+Ajustes|Controles.RepetirDesde|Valor	0.45
+Ajustes|Controles.RepetirDesde|Fábrica	0.45
+Ajustes|Controles.RepetirDesde|Mínimo	0.1
+Ajustes|Controles.RepetirDesde|Máximo	5
+Ajustes|Controles.GiroPorPantalla|Grupo	Controles
+Ajustes|Controles.GiroPorPantalla|Qué hace	Grados que gira el cubo al arrastrar de un lado a otro de la pantalla
+Ajustes|Controles.GiroPorPantalla|Valor	140
+Ajustes|Controles.GiroPorPantalla|Fábrica	140
+Ajustes|Controles.GiroPorPantalla|Mínimo	10
+Ajustes|Controles.GiroPorPantalla|Máximo	720
+Ajustes|Controles.Inercia|Grupo	Controles
+Ajustes|Controles.Inercia|Qué hace	Segundos que tarda en pararse el giro o el desplazamiento al soltar
+Ajustes|Controles.Inercia|Valor	0.35
+Ajustes|Controles.Inercia|Fábrica	0.35
+Ajustes|Controles.Inercia|Mínimo	0
+Ajustes|Controles.Inercia|Máximo	3
+Ajustes|Camara.SellosEnPantalla|Grupo	Cámara
+Ajustes|Camara.SellosEnPantalla|Qué hace	Cuántos sellos caben a lo ancho de la pantalla con el zoom normal
+Ajustes|Camara.SellosEnPantalla|Valor	6
+Ajustes|Camara.SellosEnPantalla|Fábrica	6
+Ajustes|Camara.SellosEnPantalla|Mínimo	2
+Ajustes|Camara.SellosEnPantalla|Máximo	50
+Ajustes|Camara.PulsadoresMinimo|Grupo	Cámara
+Ajustes|Camara.PulsadoresMinimo|Qué hace	Pulsadores a lo ancho de la pantalla al empezar
+Ajustes|Camara.PulsadoresMinimo|Valor	9
+Ajustes|Camara.PulsadoresMinimo|Fábrica	9
+Ajustes|Camara.PulsadoresMinimo|Mínimo	4
+Ajustes|Camara.PulsadoresMinimo|Máximo	100
+Ajustes|Camara.ZoomAcercar|Grupo	Cámara
+Ajustes|Camara.ZoomAcercar|Qué hace	Pellizco: cuánto se puede acercar respecto al zoom normal
+Ajustes|Camara.ZoomAcercar|Valor	1.6
+Ajustes|Camara.ZoomAcercar|Fábrica	1.6
+Ajustes|Camara.ZoomAcercar|Mínimo	1
+Ajustes|Camara.ZoomAcercar|Máximo	10
+Ajustes|Camara.ZoomAlejar|Grupo	Cámara
+Ajustes|Camara.ZoomAlejar|Qué hace	Pellizco: cuánto se puede alejar respecto al zoom normal, antes de saltar a la vista del cubo entero
+Ajustes|Camara.ZoomAlejar|Valor	2
+Ajustes|Camara.ZoomAlejar|Fábrica	2
+Ajustes|Camara.ZoomAlejar|Mínimo	1
+Ajustes|Camara.ZoomAlejar|Máximo	50
+Ajustes|Camara.SaltoSegundos|Grupo	Cámara
+Ajustes|Camara.SaltoSegundos|Qué hace	Segundos que dura el viaje entre la vista cercana y la del cubo entero
+Ajustes|Camara.SaltoSegundos|Valor	0.45
+Ajustes|Camara.SaltoSegundos|Fábrica	0.45
+Ajustes|Camara.SaltoSegundos|Mínimo	0
+Ajustes|Camara.SaltoSegundos|Máximo	3
+Ajustes|Demo.Colores|Grupo	Demo
+Ajustes|Demo.Colores|Qué hace	Cuántos colores se pueden jugar en la demo gratuita
+Ajustes|Demo.Colores|Valor	1
+Ajustes|Demo.Colores|Fábrica	1
+Ajustes|Demo.Colores|Mínimo	1
+Ajustes|Demo.Colores|Máximo	7
+Ajustes|Partida.AireInicial|Grupo	Partida
+Ajustes|Partida.AireInicial|Qué hace	Aire con el que se empieza
+Ajustes|Partida.AireInicial|Valor	0
+Ajustes|Partida.AireInicial|Fábrica	0
+Ajustes|Partida.AireInicial|Mínimo	0
+Ajustes|Partida.AireInicial|Máximo	1000000
+Caras|amarillo|Cara	Amarillo
+Caras|amarillo|Color	#FFC629
+Caras|amarillo|Dureza (golpes con fuerza 1)	1
+Caras|amarillo|Aire por pulsador	1
+Caras|amarillo|Se abre con esta parte de la anterior	0
+Caras|amarillo|Pulsadores	160000
+Caras|amarillo|Aire que reparte (sin mejoras)	160000
+Caras|naranja|Cara	Naranja
+Caras|naranja|Color	#FF7A2F
+Caras|naranja|Dureza (golpes con fuerza 1)	4
+Caras|naranja|Aire por pulsador	4
+Caras|naranja|Se abre con esta parte de la anterior	0.6
+Caras|naranja|Pulsadores	160000
+Caras|naranja|Aire que reparte (sin mejoras)	640000
+Caras|rosa|Cara	Rosa
+Caras|rosa|Color	#FF4F9A
+Caras|rosa|Dureza (golpes con fuerza 1)	13
+Caras|rosa|Aire por pulsador	16
+Caras|rosa|Se abre con esta parte de la anterior	0.6
+Caras|rosa|Pulsadores	160000
+Caras|rosa|Aire que reparte (sin mejoras)	2560000
+Caras|morado|Cara	Morado
+Caras|morado|Color	#8E5BFF
+Caras|morado|Dureza (golpes con fuerza 1)	38
+Caras|morado|Aire por pulsador	64
+Caras|morado|Se abre con esta parte de la anterior	0.6
+Caras|morado|Pulsadores	160000
+Caras|morado|Aire que reparte (sin mejoras)	10240000
+Caras|azul|Cara	Azul
+Caras|azul|Color	#2FA4FF
+Caras|azul|Dureza (golpes con fuerza 1)	110
+Caras|azul|Aire por pulsador	256
+Caras|azul|Se abre con esta parte de la anterior	0.6
+Caras|azul|Pulsadores	160000
+Caras|azul|Aire que reparte (sin mejoras)	40960000
+Caras|verde|Cara	Verde
+Caras|verde|Color	#35D07F
+Caras|verde|Dureza (golpes con fuerza 1)	310
+Caras|verde|Aire por pulsador	1024
+Caras|verde|Se abre con esta parte de la anterior	0.6
+Caras|verde|Pulsadores	160000
+Caras|verde|Aire que reparte (sin mejoras)	163840000
+Caras|nucleo|Cara	Núcleo
+Caras|nucleo|Color	#FFF6E0
+Caras|nucleo|Dureza (golpes con fuerza 1)	450
+Caras|nucleo|Aire por pulsador	4096
+Caras|nucleo|Se abre con esta parte de la anterior	1
+Caras|nucleo|Pulsadores	40000
+Caras|nucleo|Aire que reparte (sin mejoras)	163840000
+Tonos|amarillo.01|Cara	Amarillo
+Tonos|amarillo.01|Orden	1
+Tonos|amarillo.01|Color	#FF7E00
+Tonos|amarillo.01|X	239
+Tonos|amarillo.01|Y	142
+Tonos|amarillo.01|Ancho	10
+Tonos|amarillo.01|Alto	10
+Tonos|amarillo.01|Pulsadores	100
+Tonos|amarillo.01|Premio	Aire
+Tonos|amarillo.01|Valor del premio	0.5
+Tonos|amarillo.01|Qué es el premio	Aire (parte del aire del tono)
+Tonos|amarillo.02|Cara	Amarillo
+Tonos|amarillo.02|Orden	2
+Tonos|amarillo.02|Color	#FFAE37
+Tonos|amarillo.02|X	249
+Tonos|amarillo.02|Y	142
+Tonos|amarillo.02|Ancho	6
+Tonos|amarillo.02|Alto	10
+Tonos|amarillo.02|Pulsadores	60
+Tonos|amarillo.02|Premio	Aire
+Tonos|amarillo.02|Valor del premio	0.5
+Tonos|amarillo.02|Qué es el premio	Aire (parte del aire del tono)
+Tonos|amarillo.03|Cara	Amarillo
+Tonos|amarillo.03|Orden	3
+Tonos|amarillo.03|Color	#FFD36E
+Tonos|amarillo.03|X	239
+Tonos|amarillo.03|Y	152
+Tonos|amarillo.03|Ancho	16
+Tonos|amarillo.03|Alto	7
+Tonos|amarillo.03|Pulsadores	112
+Tonos|amarillo.03|Premio	Aire
+Tonos|amarillo.03|Valor del premio	0.5
+Tonos|amarillo.03|Qué es el premio	Aire (parte del aire del tono)
+Tonos|amarillo.04|Cara	Amarillo
+Tonos|amarillo.04|Orden	4
+Tonos|amarillo.04|Color	#FFECA5
+Tonos|amarillo.04|X	230
+Tonos|amarillo.04|Y	142
+Tonos|amarillo.04|Ancho	9
+Tonos|amarillo.04|Alto	17
+Tonos|amarillo.04|Pulsadores	153
+Tonos|amarillo.04|Premio	Habilidad
+Tonos|amarillo.04|Valor del premio	cruz
+Tonos|amarillo.04|Qué es el premio	Habilidad
+Tonos|amarillo.05|Cara	Amarillo
+Tonos|amarillo.05|Orden	5
+Tonos|amarillo.05|Color	#FFA52C
+Tonos|amarillo.05|X	230
+Tonos|amarillo.05|Y	130
+Tonos|amarillo.05|Ancho	25
+Tonos|amarillo.05|Alto	12
+Tonos|amarillo.05|Pulsadores	300
+Tonos|amarillo.05|Premio	Aire
+Tonos|amarillo.05|Valor del premio	0.5
+Tonos|amarillo.05|Qué es el premio	Aire (parte del aire del tono)
+Tonos|amarillo.06|Cara	Amarillo
+Tonos|amarillo.06|Orden	6
+Tonos|amarillo.06|Color	#FFCC63
+Tonos|amarillo.06|X	255
+Tonos|amarillo.06|Y	130
+Tonos|amarillo.06|Ancho	15
+Tonos|amarillo.06|Alto	29
+Tonos|amarillo.06|Pulsadores	435
+Tonos|amarillo.06|Premio	AirePermanente
+Tonos|amarillo.06|Valor del premio	0.1
+Tonos|amarillo.06|Qué es el premio	Más aire para siempre
+Tonos|amarillo.07|Cara	Amarillo
+Tonos|amarillo.07|Orden	7
+Tonos|amarillo.07|Color	#FFE89A
+Tonos|amarillo.07|X	230
+Tonos|amarillo.07|Y	159
+Tonos|amarillo.07|Ancho	40
+Tonos|amarillo.07|Alto	20
+Tonos|amarillo.07|Pulsadores	800
+Tonos|amarillo.07|Premio	Aire
+Tonos|amarillo.07|Valor del premio	0.4
+Tonos|amarillo.07|Qué es el premio	Aire (parte del aire del tono)
+Tonos|amarillo.08|Cara	Amarillo
+Tonos|amarillo.08|Orden	8
+Tonos|amarillo.08|Color	#FF9C21
+Tonos|amarillo.08|X	207
+Tonos|amarillo.08|Y	130
+Tonos|amarillo.08|Ancho	23
+Tonos|amarillo.08|Alto	49
+Tonos|amarillo.08|Pulsadores	1127
+Tonos|amarillo.08|Premio	Habilidad
+Tonos|amarillo.08|Valor del premio	rayos
+Tonos|amarillo.08|Qué es el premio	Habilidad
+Tonos|amarillo.09|Cara	Amarillo
+Tonos|amarillo.09|Orden	9
+Tonos|amarillo.09|Color	#FFC558
+Tonos|amarillo.09|X	207
+Tonos|amarillo.09|Y	97
+Tonos|amarillo.09|Ancho	63
+Tonos|amarillo.09|Alto	33
+Tonos|amarillo.09|Pulsadores	2079
+Tonos|amarillo.09|Premio	Aire
+Tonos|amarillo.09|Valor del premio	0.3
+Tonos|amarillo.09|Qué es el premio	Aire (parte del aire del tono)
+Tonos|amarillo.10|Cara	Amarillo
+Tonos|amarillo.10|Orden	10
+Tonos|amarillo.10|Color	#FFE38F
+Tonos|amarillo.10|X	270
+Tonos|amarillo.10|Y	97
+Tonos|amarillo.10|Ancho	37
+Tonos|amarillo.10|Alto	82
+Tonos|amarillo.10|Pulsadores	3034
+Tonos|amarillo.10|Premio	Sello
+Tonos|amarillo.10|Valor del premio	flotador
+Tonos|amarillo.10|Qué es el premio	Sello especial
+Tonos|amarillo.11|Cara	Amarillo
+Tonos|amarillo.11|Orden	11
+Tonos|amarillo.11|Color	#FF9216
+Tonos|amarillo.11|X	207
+Tonos|amarillo.11|Y	179
+Tonos|amarillo.11|Ancho	100
+Tonos|amarillo.11|Alto	57
+Tonos|amarillo.11|Pulsadores	5700
+Tonos|amarillo.11|Premio	Aire
+Tonos|amarillo.11|Valor del premio	0.3
+Tonos|amarillo.11|Qué es el premio	Aire (parte del aire del tono)
+Tonos|amarillo.12|Cara	Amarillo
+Tonos|amarillo.12|Orden	12
+Tonos|amarillo.12|Color	#FFBE4D
+Tonos|amarillo.12|X	148
+Tonos|amarillo.12|Y	97
+Tonos|amarillo.12|Ancho	59
+Tonos|amarillo.12|Alto	139
+Tonos|amarillo.12|Pulsadores	8201
+Tonos|amarillo.12|Premio	AirePermanente
+Tonos|amarillo.12|Valor del premio	0.1
+Tonos|amarillo.12|Qué es el premio	Más aire para siempre
+Tonos|amarillo.13|Cara	Amarillo
+Tonos|amarillo.13|Orden	13
+Tonos|amarillo.13|Color	#FFDE84
+Tonos|amarillo.13|X	148
+Tonos|amarillo.13|Y	0
+Tonos|amarillo.13|Ancho	159
+Tonos|amarillo.13|Alto	97
+Tonos|amarillo.13|Pulsadores	15423
+Tonos|amarillo.13|Premio	Habilidad
+Tonos|amarillo.13|Valor del premio	giro
+Tonos|amarillo.13|Qué es el premio	Habilidad
+Tonos|amarillo.14|Cara	Amarillo
+Tonos|amarillo.14|Orden	14
+Tonos|amarillo.14|Color	#FF880B
+Tonos|amarillo.14|X	307
+Tonos|amarillo.14|Y	0
+Tonos|amarillo.14|Ancho	93
+Tonos|amarillo.14|Alto	236
+Tonos|amarillo.14|Pulsadores	21948
+Tonos|amarillo.14|Premio	Aire
+Tonos|amarillo.14|Valor del premio	0.3
+Tonos|amarillo.14|Qué es el premio	Aire (parte del aire del tono)
+Tonos|amarillo.15|Cara	Amarillo
+Tonos|amarillo.15|Orden	15
+Tonos|amarillo.15|Color	#FFB642
+Tonos|amarillo.15|X	148
+Tonos|amarillo.15|Y	236
+Tonos|amarillo.15|Ancho	252
+Tonos|amarillo.15|Alto	164
+Tonos|amarillo.15|Pulsadores	41328
+Tonos|amarillo.15|Premio	Enfriamiento
+Tonos|amarillo.15|Valor del premio	0.03
+Tonos|amarillo.15|Qué es el premio	Menos espera para siempre
+Tonos|amarillo.16|Cara	Amarillo
+Tonos|amarillo.16|Orden	16
+Tonos|amarillo.16|Color	#FFD979
+Tonos|amarillo.16|X	0
+Tonos|amarillo.16|Y	0
+Tonos|amarillo.16|Ancho	148
+Tonos|amarillo.16|Alto	400
+Tonos|amarillo.16|Pulsadores	59200
+Tonos|amarillo.16|Premio	Aire
+Tonos|amarillo.16|Valor del premio	0.3
+Tonos|amarillo.16|Qué es el premio	Aire (parte del aire del tono)
+Tonos|naranja.01|Cara	Naranja
+Tonos|naranja.01|Orden	1
+Tonos|naranja.01|Color	#DF3200
+Tonos|naranja.01|X	94
+Tonos|naranja.01|Y	250
+Tonos|naranja.01|Ancho	80
+Tonos|naranja.01|Alto	30
+Tonos|naranja.01|Pulsadores	2400
+Tonos|naranja.01|Premio	Aire
+Tonos|naranja.01|Valor del premio	0.4
+Tonos|naranja.01|Qué es el premio	Aire (parte del aire del tono)
+Tonos|naranja.02|Cara	Naranja
+Tonos|naranja.02|Orden	2
+Tonos|naranja.02|Color	#FF813E
+Tonos|naranja.02|X	104
+Tonos|naranja.02|Y	354
+Tonos|naranja.02|Ancho	70
+Tonos|naranja.02|Alto	46
+Tonos|naranja.02|Pulsadores	3220
+Tonos|naranja.02|Premio	AirePermanente
+Tonos|naranja.02|Valor del premio	0.1
+Tonos|naranja.02|Qué es el premio	Más aire para siempre
+Tonos|naranja.03|Cara	Naranja
+Tonos|naranja.03|Orden	3
+Tonos|naranja.03|Color	#FFCA9B
+Tonos|naranja.03|X	0
+Tonos|naranja.03|Y	362
+Tonos|naranja.03|Ancho	104
+Tonos|naranja.03|Alto	38
+Tonos|naranja.03|Pulsadores	3952
+Tonos|naranja.03|Premio	Aire
+Tonos|naranja.03|Valor del premio	0.4
+Tonos|naranja.03|Qué es el premio	Aire (parte del aire del tono)
+Tonos|naranja.04|Cara	Naranja
+Tonos|naranja.04|Orden	4
+Tonos|naranja.04|Color	#FF5D18
+Tonos|naranja.04|X	104
+Tonos|naranja.04|Y	280
+Tonos|naranja.04|Ancho	70
+Tonos|naranja.04|Alto	74
+Tonos|naranja.04|Pulsadores	5180
+Tonos|naranja.04|Premio	Habilidad
+Tonos|naranja.04|Valor del premio	domino
+Tonos|naranja.04|Qué es el premio	Habilidad
+Tonos|naranja.05|Cara	Naranja
+Tonos|naranja.05|Orden	5
+Tonos|naranja.05|Color	#FFB076
+Tonos|naranja.05|X	94
+Tonos|naranja.05|Y	166
+Tonos|naranja.05|Ancho	80
+Tonos|naranja.05|Alto	84
+Tonos|naranja.05|Pulsadores	6720
+Tonos|naranja.05|Premio	Aire
+Tonos|naranja.05|Valor del premio	0.3
+Tonos|naranja.05|Qué es el premio	Aire (parte del aire del tono)
+Tonos|naranja.06|Cara	Naranja
+Tonos|naranja.06|Orden	6
+Tonos|naranja.06|Color	#F23D00
+Tonos|naranja.06|X	0
+Tonos|naranja.06|Y	280
+Tonos|naranja.06|Ancho	104
+Tonos|naranja.06|Alto	82
+Tonos|naranja.06|Pulsadores	8528
+Tonos|naranja.06|Premio	Enfriamiento
+Tonos|naranja.06|Valor del premio	0.03
+Tonos|naranja.06|Qué es el premio	Menos espera para siempre
+Tonos|naranja.07|Cara	Naranja
+Tonos|naranja.07|Orden	7
+Tonos|naranja.07|Color	#FF9250
+Tonos|naranja.07|X	0
+Tonos|naranja.07|Y	166
+Tonos|naranja.07|Ancho	94
+Tonos|naranja.07|Alto	114
+Tonos|naranja.07|Pulsadores	10716
+Tonos|naranja.07|Premio	Aire
+Tonos|naranja.07|Valor del premio	0.3
+Tonos|naranja.07|Qué es el premio	Aire (parte del aire del tono)
+Tonos|naranja.08|Cara	Naranja
+Tonos|naranja.08|Orden	8
+Tonos|naranja.08|Color	#FFD6AE
+Tonos|naranja.08|X	338
+Tonos|naranja.08|Y	176
+Tonos|naranja.08|Ancho	62
+Tonos|naranja.08|Alto	224
+Tonos|naranja.08|Pulsadores	13888
+Tonos|naranja.08|Premio	Sello
+Tonos|naranja.08|Valor del premio	hucha
+Tonos|naranja.08|Qué es el premio	Sello especial
+Tonos|naranja.09|Cara	Naranja
+Tonos|naranja.09|Orden	9
+Tonos|naranja.09|Color	#FF702B
+Tonos|naranja.09|X	174
+Tonos|naranja.09|Y	0
+Tonos|naranja.09|Ancho	100
+Tonos|naranja.09|Alto	176
+Tonos|naranja.09|Pulsadores	17600
+Tonos|naranja.09|Premio	AirePermanente
+Tonos|naranja.09|Valor del premio	0.15
+Tonos|naranja.09|Qué es el premio	Más aire para siempre
+Tonos|naranja.10|Cara	Naranja
+Tonos|naranja.10|Orden	10
+Tonos|naranja.10|Color	#FFBD89
+Tonos|naranja.10|X	274
+Tonos|naranja.10|Y	0
+Tonos|naranja.10|Ancho	126
+Tonos|naranja.10|Alto	176
+Tonos|naranja.10|Pulsadores	22176
+Tonos|naranja.10|Premio	Aire
+Tonos|naranja.10|Valor del premio	0.3
+Tonos|naranja.10|Qué es el premio	Aire (parte del aire del tono)
+Tonos|naranja.11|Cara	Naranja
+Tonos|naranja.11|Orden	11
+Tonos|naranja.11|Color	#FF4A06
+Tonos|naranja.11|X	0
+Tonos|naranja.11|Y	0
+Tonos|naranja.11|Ancho	174
+Tonos|naranja.11|Alto	166
+Tonos|naranja.11|Pulsadores	28884
+Tonos|naranja.11|Premio	Fuerza
+Tonos|naranja.11|Valor del premio	0.1
+Tonos|naranja.11|Qué es el premio	Más fuerza para siempre
+Tonos|naranja.12|Cara	Naranja
+Tonos|naranja.12|Orden	12
+Tonos|naranja.12|Color	#FFA163
+Tonos|naranja.12|X	174
+Tonos|naranja.12|Y	176
+Tonos|naranja.12|Ancho	164
+Tonos|naranja.12|Alto	224
+Tonos|naranja.12|Pulsadores	36736
+Tonos|naranja.12|Premio	Aire
+Tonos|naranja.12|Valor del premio	0.3
+Tonos|naranja.12|Qué es el premio	Aire (parte del aire del tono)
+Tonos|rosa.01|Cara	Rosa
+Tonos|rosa.01|Orden	1
+Tonos|rosa.01|Color	#F7008B
+Tonos|rosa.01|X	106
+Tonos|rosa.01|Y	136
+Tonos|rosa.01|Ancho	80
+Tonos|rosa.01|Alto	30
+Tonos|rosa.01|Pulsadores	2400
+Tonos|rosa.01|Premio	Aire
+Tonos|rosa.01|Valor del premio	0.4
+Tonos|rosa.01|Qué es el premio	Aire (parte del aire del tono)
+Tonos|rosa.02|Cara	Rosa
+Tonos|rosa.02|Orden	2
+Tonos|rosa.02|Color	#FF4F9C
+Tonos|rosa.02|X	374
+Tonos|rosa.02|Y	152
+Tonos|rosa.02|Ancho	26
+Tonos|rosa.02|Alto	120
+Tonos|rosa.02|Pulsadores	3120
+Tonos|rosa.02|Premio	Habilidad
+Tonos|rosa.02|Valor del premio	pelota
+Tonos|rosa.02|Qué es el premio	Habilidad
+Tonos|rosa.03|Cara	Rosa
+Tonos|rosa.03|Orden	3
+Tonos|rosa.03|Color	#FFA6C2
+Tonos|rosa.03|X	186
+Tonos|rosa.03|Y	0
+Tonos|rosa.03|Ancho	26
+Tonos|rosa.03|Alto	152
+Tonos|rosa.03|Pulsadores	3952
+Tonos|rosa.03|Premio	Aire
+Tonos|rosa.03|Valor del premio	0.4
+Tonos|rosa.03|Qué es el premio	Aire (parte del aire del tono)
+Tonos|rosa.04|Cara	Rosa
+Tonos|rosa.04|Orden	4
+Tonos|rosa.04|Color	#FF2C93
+Tonos|rosa.04|X	186
+Tonos|rosa.04|Y	272
+Tonos|rosa.04|Ancho	40
+Tonos|rosa.04|Alto	128
+Tonos|rosa.04|Pulsadores	5120
+Tonos|rosa.04|Premio	AirePermanente
+Tonos|rosa.04|Valor del premio	0.15
+Tonos|rosa.04|Qué es el premio	Más aire para siempre
+Tonos|rosa.05|Cara	Rosa
+Tonos|rosa.05|Orden	5
+Tonos|rosa.05|Color	#FF83B0
+Tonos|rosa.05|X	0
+Tonos|rosa.05|Y	364
+Tonos|rosa.05|Ancho	186
+Tonos|rosa.05|Alto	36
+Tonos|rosa.05|Pulsadores	6696
+Tonos|rosa.05|Premio	Aire
+Tonos|rosa.05|Valor del premio	0.3
+Tonos|rosa.05|Qué es el premio	Aire (parte del aire del tono)
+Tonos|rosa.06|Cara	Rosa
+Tonos|rosa.06|Orden	6
+Tonos|rosa.06|Color	#FF0A8D
+Tonos|rosa.06|X	334
+Tonos|rosa.06|Y	272
+Tonos|rosa.06|Ancho	66
+Tonos|rosa.06|Alto	128
+Tonos|rosa.06|Pulsadores	8448
+Tonos|rosa.06|Premio	Fuerza
+Tonos|rosa.06|Valor del premio	0.1
+Tonos|rosa.06|Qué es el premio	Más fuerza para siempre
+Tonos|rosa.07|Cara	Rosa
+Tonos|rosa.07|Orden	7
+Tonos|rosa.07|Color	#FF61A2
+Tonos|rosa.07|X	106
+Tonos|rosa.07|Y	0
+Tonos|rosa.07|Ancho	80
+Tonos|rosa.07|Alto	136
+Tonos|rosa.07|Pulsadores	10880
+Tonos|rosa.07|Premio	Aire
+Tonos|rosa.07|Valor del premio	0.3
+Tonos|rosa.07|Qué es el premio	Aire (parte del aire del tono)
+Tonos|rosa.08|Cara	Rosa
+Tonos|rosa.08|Orden	8
+Tonos|rosa.08|Color	#FFB8CC
+Tonos|rosa.08|X	226
+Tonos|rosa.08|Y	272
+Tonos|rosa.08|Ancho	108
+Tonos|rosa.08|Alto	128
+Tonos|rosa.08|Pulsadores	13824
+Tonos|rosa.08|Premio	Enfriamiento
+Tonos|rosa.08|Valor del premio	0.03
+Tonos|rosa.08|Qué es el premio	Menos espera para siempre
+Tonos|rosa.09|Cara	Rosa
+Tonos|rosa.09|Orden	9
+Tonos|rosa.09|Color	#FF3E97
+Tonos|rosa.09|X	0
+Tonos|rosa.09|Y	0
+Tonos|rosa.09|Ancho	106
+Tonos|rosa.09|Alto	166
+Tonos|rosa.09|Pulsadores	17596
+Tonos|rosa.09|Premio	Aire
+Tonos|rosa.09|Valor del premio	0.3
+Tonos|rosa.09|Qué es el premio	Aire (parte del aire del tono)
+Tonos|rosa.10|Cara	Rosa
+Tonos|rosa.10|Orden	10
+Tonos|rosa.10|Color	#FF95B9
+Tonos|rosa.10|X	186
+Tonos|rosa.10|Y	152
+Tonos|rosa.10|Ancho	188
+Tonos|rosa.10|Alto	120
+Tonos|rosa.10|Pulsadores	22560
+Tonos|rosa.10|Premio	Sello
+Tonos|rosa.10|Valor del premio	muelle
+Tonos|rosa.10|Qué es el premio	Sello especial
+Tonos|rosa.11|Cara	Rosa
+Tonos|rosa.11|Orden	11
+Tonos|rosa.11|Color	#FF1B90
+Tonos|rosa.11|X	212
+Tonos|rosa.11|Y	0
+Tonos|rosa.11|Ancho	188
+Tonos|rosa.11|Alto	152
+Tonos|rosa.11|Pulsadores	28576
+Tonos|rosa.11|Premio	AirePermanente
+Tonos|rosa.11|Valor del premio	0.15
+Tonos|rosa.11|Qué es el premio	Más aire para siempre
+Tonos|rosa.12|Cara	Rosa
+Tonos|rosa.12|Orden	12
+Tonos|rosa.12|Color	#FF72A9
+Tonos|rosa.12|X	0
+Tonos|rosa.12|Y	166
+Tonos|rosa.12|Ancho	186
+Tonos|rosa.12|Alto	198
+Tonos|rosa.12|Pulsadores	36828
+Tonos|rosa.12|Premio	Aire
+Tonos|rosa.12|Valor del premio	0.3
+Tonos|rosa.12|Qué es el premio	Aire (parte del aire del tono)
+Tonos|morado.01|Cara	Morado
+Tonos|morado.01|Orden	1
+Tonos|morado.01|Color	#2E01FF
+Tonos|morado.01|X	222
+Tonos|morado.01|Y	114
+Tonos|morado.01|Ancho	32
+Tonos|morado.01|Alto	74
+Tonos|morado.01|Pulsadores	2368
+Tonos|morado.01|Premio	Aire
+Tonos|morado.01|Valor del premio	0.4
+Tonos|morado.01|Qué es el premio	Aire (parte del aire del tono)
+Tonos|morado.02|Cara	Morado
+Tonos|morado.02|Orden	2
+Tonos|morado.02|Color	#8754FF
+Tonos|morado.02|X	0
+Tonos|morado.02|Y	112
+Tonos|morado.02|Ancho	76
+Tonos|morado.02|Alto	42
+Tonos|morado.02|Pulsadores	3192
+Tonos|morado.02|Premio	Habilidad
+Tonos|morado.02|Valor del premio	rodillo
+Tonos|morado.02|Qué es el premio	Habilidad
+Tonos|morado.03|Cara	Morado
+Tonos|morado.03|Orden	3
+Tonos|morado.03|Color	#CCA7FF
+Tonos|morado.03|X	322
+Tonos|morado.03|Y	188
+Tonos|morado.03|Ancho	78
+Tonos|morado.03|Alto	50
+Tonos|morado.03|Pulsadores	3900
+Tonos|morado.03|Premio	Aire
+Tonos|morado.03|Valor del premio	0.4
+Tonos|morado.03|Qué es el premio	Aire (parte del aire del tono)
+Tonos|morado.04|Cara	Morado
+Tonos|morado.04|Orden	4
+Tonos|morado.04|Color	#6633FF
+Tonos|morado.04|X	222
+Tonos|morado.04|Y	188
+Tonos|morado.04|Ancho	100
+Tonos|morado.04|Alto	50
+Tonos|morado.04|Pulsadores	5000
+Tonos|morado.04|Premio	Fuerza
+Tonos|morado.04|Valor del premio	0.1
+Tonos|morado.04|Qué es el premio	Más fuerza para siempre
+Tonos|morado.05|Cara	Morado
+Tonos|morado.05|Orden	5
+Tonos|morado.05|Color	#B386FF
+Tonos|morado.05|X	342
+Tonos|morado.05|Y	0
+Tonos|morado.05|Ancho	58
+Tonos|morado.05|Alto	114
+Tonos|morado.05|Pulsadores	6612
+Tonos|morado.05|Premio	Aire
+Tonos|morado.05|Valor del premio	0.3
+Tonos|morado.05|Qué es el premio	Aire (parte del aire del tono)
+Tonos|morado.06|Cara	Morado
+Tonos|morado.06|Orden	6
+Tonos|morado.06|Color	#4112FF
+Tonos|morado.06|X	0
+Tonos|morado.06|Y	0
+Tonos|morado.06|Ancho	76
+Tonos|morado.06|Alto	112
+Tonos|morado.06|Pulsadores	8512
+Tonos|morado.06|Premio	AirePermanente
+Tonos|morado.06|Valor del premio	0.2
+Tonos|morado.06|Qué es el premio	Más aire para siempre
+Tonos|morado.07|Cara	Morado
+Tonos|morado.07|Orden	7
+Tonos|morado.07|Color	#9765FF
+Tonos|morado.07|X	254
+Tonos|morado.07|Y	114
+Tonos|morado.07|Ancho	146
+Tonos|morado.07|Alto	74
+Tonos|morado.07|Pulsadores	10804
+Tonos|morado.07|Premio	Aire
+Tonos|morado.07|Valor del premio	0.3
+Tonos|morado.07|Qué es el premio	Aire (parte del aire del tono)
+Tonos|morado.08|Cara	Morado
+Tonos|morado.08|Orden	8
+Tonos|morado.08|Color	#D7B8FF
+Tonos|morado.08|X	222
+Tonos|morado.08|Y	0
+Tonos|morado.08|Ancho	120
+Tonos|morado.08|Alto	114
+Tonos|morado.08|Pulsadores	13680
+Tonos|morado.08|Premio	Enfriamiento
+Tonos|morado.08|Valor del premio	0.03
+Tonos|morado.08|Qué es el premio	Menos espera para siempre
+Tonos|morado.09|Cara	Morado
+Tonos|morado.09|Orden	9
+Tonos|morado.09|Color	#7743FF
+Tonos|morado.09|X	0
+Tonos|morado.09|Y	320
+Tonos|morado.09|Ancho	222
+Tonos|morado.09|Alto	80
+Tonos|morado.09|Pulsadores	17760
+Tonos|morado.09|Premio	Aire
+Tonos|morado.09|Valor del premio	0.3
+Tonos|morado.09|Qué es el premio	Aire (parte del aire del tono)
+Tonos|morado.10|Cara	Morado
+Tonos|morado.10|Orden	10
+Tonos|morado.10|Color	#C096FF
+Tonos|morado.10|X	76
+Tonos|morado.10|Y	0
+Tonos|morado.10|Ancho	146
+Tonos|morado.10|Alto	154
+Tonos|morado.10|Pulsadores	22484
+Tonos|morado.10|Premio	Sello
+Tonos|morado.10|Valor del premio	yunque
+Tonos|morado.10|Qué es el premio	Sello especial
+Tonos|morado.11|Cara	Morado
+Tonos|morado.11|Orden	11
+Tonos|morado.11|Color	#5422FF
+Tonos|morado.11|X	222
+Tonos|morado.11|Y	238
+Tonos|morado.11|Ancho	178
+Tonos|morado.11|Alto	162
+Tonos|morado.11|Pulsadores	28836
+Tonos|morado.11|Premio	Fuerza
+Tonos|morado.11|Valor del premio	0.1
+Tonos|morado.11|Qué es el premio	Más fuerza para siempre
+Tonos|morado.12|Cara	Morado
+Tonos|morado.12|Orden	12
+Tonos|morado.12|Color	#A575FF
+Tonos|morado.12|X	0
+Tonos|morado.12|Y	154
+Tonos|morado.12|Ancho	222
+Tonos|morado.12|Alto	166
+Tonos|morado.12|Pulsadores	36852
+Tonos|morado.12|Premio	Aire
+Tonos|morado.12|Valor del premio	0.3
+Tonos|morado.12|Qué es el premio	Aire (parte del aire del tono)
+Tonos|azul.01|Cara	Azul
+Tonos|azul.01|Orden	1
+Tonos|azul.01|Color	#009CDF
+Tonos|azul.01|X	120
+Tonos|azul.01|Y	138
+Tonos|azul.01|Ancho	126
+Tonos|azul.01|Alto	20
+Tonos|azul.01|Pulsadores	2520
+Tonos|azul.01|Premio	Aire
+Tonos|azul.01|Valor del premio	0.4
+Tonos|azul.01|Qué es el premio	Aire (parte del aire del tono)
+Tonos|azul.02|Cara	Azul
+Tonos|azul.02|Orden	2
+Tonos|azul.02|Color	#3EADFF
+Tonos|azul.02|X	376
+Tonos|azul.02|Y	0
+Tonos|azul.02|Ancho	24
+Tonos|azul.02|Alto	136
+Tonos|azul.02|Pulsadores	3264
+Tonos|azul.02|Premio	Habilidad
+Tonos|azul.02|Valor del premio	fiebre
+Tonos|azul.02|Qué es el premio	Habilidad
+Tonos|azul.03|Cara	Azul
+Tonos|azul.03|Orden	3
+Tonos|azul.03|Color	#9BC8FF
+Tonos|azul.03|X	246
+Tonos|azul.03|Y	106
+Tonos|azul.03|Ancho	130
+Tonos|azul.03|Alto	30
+Tonos|azul.03|Pulsadores	3900
+Tonos|azul.03|Premio	Aire
+Tonos|azul.03|Valor del premio	0.4
+Tonos|azul.03|Qué es el premio	Aire (parte del aire del tono)
+Tonos|azul.04|Cara	Azul
+Tonos|azul.04|Orden	4
+Tonos|azul.04|Color	#18A8FF
+Tonos|azul.04|X	246
+Tonos|azul.04|Y	136
+Tonos|azul.04|Ancho	68
+Tonos|azul.04|Alto	76
+Tonos|azul.04|Pulsadores	5168
+Tonos|azul.04|Premio	Fuerza
+Tonos|azul.04|Valor del premio	0.1
+Tonos|azul.04|Qué es el premio	Más fuerza para siempre
+Tonos|azul.05|Cara	Azul
+Tonos|azul.05|Orden	5
+Tonos|azul.05|Color	#76BBFF
+Tonos|azul.05|X	314
+Tonos|azul.05|Y	136
+Tonos|azul.05|Ancho	86
+Tonos|azul.05|Alto	76
+Tonos|azul.05|Pulsadores	6536
+Tonos|azul.05|Premio	Aire
+Tonos|azul.05|Valor del premio	0.3
+Tonos|azul.05|Qué es el premio	Aire (parte del aire del tono)
+Tonos|azul.06|Cara	Azul
+Tonos|azul.06|Orden	6
+Tonos|azul.06|Color	#00A3F2
+Tonos|azul.06|X	0
+Tonos|azul.06|Y	88
+Tonos|azul.06|Ancho	120
+Tonos|azul.06|Alto	70
+Tonos|azul.06|Pulsadores	8400
+Tonos|azul.06|Premio	AirePermanente
+Tonos|azul.06|Valor del premio	0.2
+Tonos|azul.06|Qué es el premio	Más aire para siempre
+Tonos|azul.07|Cara	Azul
+Tonos|azul.07|Orden	7
+Tonos|azul.07|Color	#50B1FF
+Tonos|azul.07|X	0
+Tonos|azul.07|Y	0
+Tonos|azul.07|Ancho	120
+Tonos|azul.07|Alto	88
+Tonos|azul.07|Pulsadores	10560
+Tonos|azul.07|Premio	Aire
+Tonos|azul.07|Valor del premio	0.3
+Tonos|azul.07|Qué es el premio	Aire (parte del aire del tono)
+Tonos|azul.08|Cara	Azul
+Tonos|azul.08|Orden	8
+Tonos|azul.08|Color	#AED1FF
+Tonos|azul.08|X	246
+Tonos|azul.08|Y	0
+Tonos|azul.08|Ancho	130
+Tonos|azul.08|Alto	106
+Tonos|azul.08|Pulsadores	13780
+Tonos|azul.08|Premio	Enfriamiento
+Tonos|azul.08|Valor del premio	0.03
+Tonos|azul.08|Qué es el premio	Menos espera para siempre
+Tonos|azul.09|Cara	Azul
+Tonos|azul.09|Orden	9
+Tonos|azul.09|Color	#2BAAFF
+Tonos|azul.09|X	120
+Tonos|azul.09|Y	0
+Tonos|azul.09|Ancho	126
+Tonos|azul.09|Alto	138
+Tonos|azul.09|Pulsadores	17388
+Tonos|azul.09|Premio	Aire
+Tonos|azul.09|Valor del premio	0.3
+Tonos|azul.09|Qué es el premio	Aire (parte del aire del tono)
+Tonos|azul.10|Cara	Azul
+Tonos|azul.10|Orden	10
+Tonos|azul.10|Color	#89C1FF
+Tonos|azul.10|X	152
+Tonos|azul.10|Y	158
+Tonos|azul.10|Ancho	94
+Tonos|azul.10|Alto	242
+Tonos|azul.10|Pulsadores	22748
+Tonos|azul.10|Premio	Sello
+Tonos|azul.10|Valor del premio	corona
+Tonos|azul.10|Qué es el premio	Sello especial
+Tonos|azul.11|Cara	Azul
+Tonos|azul.11|Orden	11
+Tonos|azul.11|Color	#06A7FF
+Tonos|azul.11|X	246
+Tonos|azul.11|Y	212
+Tonos|azul.11|Ancho	154
+Tonos|azul.11|Alto	188
+Tonos|azul.11|Pulsadores	28952
+Tonos|azul.11|Premio	Fuerza
+Tonos|azul.11|Valor del premio	0.1
+Tonos|azul.11|Qué es el premio	Más fuerza para siempre
+Tonos|azul.12|Cara	Azul
+Tonos|azul.12|Orden	12
+Tonos|azul.12|Color	#63B5FF
+Tonos|azul.12|X	0
+Tonos|azul.12|Y	158
+Tonos|azul.12|Ancho	152
+Tonos|azul.12|Alto	242
+Tonos|azul.12|Pulsadores	36784
+Tonos|azul.12|Premio	Aire
+Tonos|azul.12|Valor del premio	0.3
+Tonos|azul.12|Qué es el premio	Aire (parte del aire del tono)
+Tonos|verde.01|Cara	Verde
+Tonos|verde.01|Orden	1
+Tonos|verde.01|Color	#249D4E
+Tonos|verde.01|X	204
+Tonos|verde.01|Y	174
+Tonos|verde.01|Ancho	64
+Tonos|verde.01|Alto	38
+Tonos|verde.01|Pulsadores	2432
+Tonos|verde.01|Premio	Aire
+Tonos|verde.01|Valor del premio	0.4
+Tonos|verde.01|Qué es el premio	Aire (parte del aire del tono)
+Tonos|verde.02|Cara	Verde
+Tonos|verde.02|Orden	2
+Tonos|verde.02|Color	#3FD284
+Tonos|verde.02|X	320
+Tonos|verde.02|Y	0
+Tonos|verde.02|Ancho	80
+Tonos|verde.02|Alto	40
+Tonos|verde.02|Pulsadores	3200
+Tonos|verde.02|Premio	Habilidad
+Tonos|verde.02|Valor del premio	lluvia
+Tonos|verde.02|Qué es el premio	Habilidad
+Tonos|verde.03|Cara	Verde
+Tonos|verde.03|Orden	3
+Tonos|verde.03|Color	#81E2BA
+Tonos|verde.03|X	0
+Tonos|verde.03|Y	294
+Tonos|verde.03|Ancho	38
+Tonos|verde.03|Alto	106
+Tonos|verde.03|Pulsadores	4028
+Tonos|verde.03|Premio	Aire
+Tonos|verde.03|Valor del premio	0.4
+Tonos|verde.03|Qué es el premio	Aire (parte del aire del tono)
+Tonos|verde.04|Cara	Verde
+Tonos|verde.04|Orden	4
+Tonos|verde.04|Color	#2EC46C
+Tonos|verde.04|X	268
+Tonos|verde.04|Y	174
+Tonos|verde.04|Ancho	132
+Tonos|verde.04|Alto	38
+Tonos|verde.04|Pulsadores	5016
+Tonos|verde.04|Premio	Fuerza
+Tonos|verde.04|Valor del premio	0.15
+Tonos|verde.04|Qué es el premio	Más fuerza para siempre
+Tonos|verde.05|Cara	Verde
+Tonos|verde.05|Orden	5
+Tonos|verde.05|Color	#67DCA6
+Tonos|verde.05|X	204
+Tonos|verde.05|Y	118
+Tonos|verde.05|Ancho	116
+Tonos|verde.05|Alto	56
+Tonos|verde.05|Pulsadores	6496
+Tonos|verde.05|Premio	Aire
+Tonos|verde.05|Valor del premio	0.3
+Tonos|verde.05|Qué es el premio	Aire (parte del aire del tono)
+Tonos|verde.06|Cara	Verde
+Tonos|verde.06|Orden	6
+Tonos|verde.06|Color	#28AA57
+Tonos|verde.06|X	0
+Tonos|verde.06|Y	0
+Tonos|verde.06|Ancho	46
+Tonos|verde.06|Alto	184
+Tonos|verde.06|Pulsadores	8464
+Tonos|verde.06|Premio	AirePermanente
+Tonos|verde.06|Valor del premio	0.2
+Tonos|verde.06|Qué es el premio	Más aire para siempre
+Tonos|verde.07|Cara	Verde
+Tonos|verde.07|Orden	7
+Tonos|verde.07|Color	#4CD590
+Tonos|verde.07|X	320
+Tonos|verde.07|Y	40
+Tonos|verde.07|Ancho	80
+Tonos|verde.07|Alto	134
+Tonos|verde.07|Pulsadores	10720
+Tonos|verde.07|Premio	Aire
+Tonos|verde.07|Valor del premio	0.3
+Tonos|verde.07|Qué es el premio	Aire (parte del aire del tono)
+Tonos|verde.08|Cara	Verde
+Tonos|verde.08|Orden	8
+Tonos|verde.08|Color	#8EE5C3
+Tonos|verde.08|X	204
+Tonos|verde.08|Y	0
+Tonos|verde.08|Ancho	116
+Tonos|verde.08|Alto	118
+Tonos|verde.08|Pulsadores	13688
+Tonos|verde.08|Premio	Enfriamiento
+Tonos|verde.08|Valor del premio	0.03
+Tonos|verde.08|Qué es el premio	Menos espera para siempre
+Tonos|verde.09|Cara	Verde
+Tonos|verde.09|Orden	9
+Tonos|verde.09|Color	#32CF78
+Tonos|verde.09|X	38
+Tonos|verde.09|Y	294
+Tonos|verde.09|Ancho	166
+Tonos|verde.09|Alto	106
+Tonos|verde.09|Pulsadores	17596
+Tonos|verde.09|Premio	Aire
+Tonos|verde.09|Valor del premio	0.3
+Tonos|verde.09|Qué es el premio	Aire (parte del aire del tono)
+Tonos|verde.10|Cara	Verde
+Tonos|verde.10|Orden	10
+Tonos|verde.10|Color	#74DFB0
+Tonos|verde.10|X	0
+Tonos|verde.10|Y	184
+Tonos|verde.10|Ancho	204
+Tonos|verde.10|Alto	110
+Tonos|verde.10|Pulsadores	22440
+Tonos|verde.10|Premio	Fuerza
+Tonos|verde.10|Valor del premio	0.15
+Tonos|verde.10|Qué es el premio	Más fuerza para siempre
+Tonos|verde.11|Cara	Verde
+Tonos|verde.11|Orden	11
+Tonos|verde.11|Color	#2BB761
+Tonos|verde.11|X	46
+Tonos|verde.11|Y	0
+Tonos|verde.11|Ancho	158
+Tonos|verde.11|Alto	184
+Tonos|verde.11|Pulsadores	29072
+Tonos|verde.11|Premio	Aire
+Tonos|verde.11|Valor del premio	0.3
+Tonos|verde.11|Qué es el premio	Aire (parte del aire del tono)
+Tonos|verde.12|Cara	Verde
+Tonos|verde.12|Orden	12
+Tonos|verde.12|Color	#5AD99B
+Tonos|verde.12|X	204
+Tonos|verde.12|Y	212
+Tonos|verde.12|Ancho	196
+Tonos|verde.12|Alto	188
+Tonos|verde.12|Pulsadores	36848
+Tonos|verde.12|Premio	Aire
+Tonos|verde.12|Valor del premio	0.3
+Tonos|verde.12|Qué es el premio	Aire (parte del aire del tono)
+Tonos|nucleo.01|Cara	Núcleo
+Tonos|nucleo.01|Orden	1
+Tonos|nucleo.01|Color	#FFCB9D
+Tonos|nucleo.01|X	0
+Tonos|nucleo.01|Y	0
+Tonos|nucleo.01|Ancho	100
+Tonos|nucleo.01|Alto	100
+Tonos|nucleo.01|Pulsadores	10000
+Tonos|nucleo.01|Premio	Aire
+Tonos|nucleo.01|Valor del premio	0.3
+Tonos|nucleo.01|Qué es el premio	Aire (parte del aire del tono)
+Tonos|nucleo.02|Cara	Núcleo
+Tonos|nucleo.02|Orden	2
+Tonos|nucleo.02|Color	#FFD9A6
+Tonos|nucleo.02|X	100
+Tonos|nucleo.02|Y	0
+Tonos|nucleo.02|Ancho	100
+Tonos|nucleo.02|Alto	100
+Tonos|nucleo.02|Pulsadores	10000
+Tonos|nucleo.02|Premio	Aire
+Tonos|nucleo.02|Valor del premio	0.3
+Tonos|nucleo.02|Qué es el premio	Aire (parte del aire del tono)
+Tonos|nucleo.03|Cara	Núcleo
+Tonos|nucleo.03|Orden	3
+Tonos|nucleo.03|Color	#FFE4AF
+Tonos|nucleo.03|X	100
+Tonos|nucleo.03|Y	100
+Tonos|nucleo.03|Ancho	100
+Tonos|nucleo.03|Alto	100
+Tonos|nucleo.03|Pulsadores	10000
+Tonos|nucleo.03|Premio	Aire
+Tonos|nucleo.03|Valor del premio	0.3
+Tonos|nucleo.03|Qué es el premio	Aire (parte del aire del tono)
+Tonos|nucleo.04|Cara	Núcleo
+Tonos|nucleo.04|Orden	4
+Tonos|nucleo.04|Color	#FFEFB8
+Tonos|nucleo.04|X	0
+Tonos|nucleo.04|Y	100
+Tonos|nucleo.04|Ancho	100
+Tonos|nucleo.04|Alto	100
+Tonos|nucleo.04|Pulsadores	10000
+Tonos|nucleo.04|Premio	Final
+Tonos|nucleo.04|Valor del premio	1
+Tonos|nucleo.04|Qué es el premio	Final del juego
+Sellos|dedo|Sello	Dedo
+Sellos|dedo|Forma	cuadrado
+Sellos|dedo|Espera (s)	0.45
+Sellos|dedo|Lado inicial	1
+Sellos|dedo|Lado por nivel	0
+Sellos|dedo|Niveles	0
+Sellos|dedo|Precio	0
+Sellos|dedo|Coste del primer nivel	0
+Sellos|dedo|Encarece por nivel (multiplica)	1
+Sellos|dedo|Lado al máximo	1
+Sellos|dedo|Coste de todos los niveles	0
+Sellos|cuadrado|Sello	Cuadrado
+Sellos|cuadrado|Forma	cuadrado
+Sellos|cuadrado|Espera (s)	0.55
+Sellos|cuadrado|Lado inicial	2
+Sellos|cuadrado|Lado por nivel	1
+Sellos|cuadrado|Niveles	2
+Sellos|cuadrado|Precio	120
+Sellos|cuadrado|Coste del primer nivel	600
+Sellos|cuadrado|Encarece por nivel (multiplica)	3
+Sellos|cuadrado|Lado al máximo	4
+Sellos|cuadrado|Coste de todos los niveles	2400
+Sellos|circulo|Sello	Círculo
+Sellos|circulo|Forma	circulo
+Sellos|circulo|Espera (s)	0.65
+Sellos|circulo|Lado inicial	5
+Sellos|circulo|Lado por nivel	1
+Sellos|circulo|Niveles	3
+Sellos|circulo|Precio	9000
+Sellos|circulo|Coste del primer nivel	9000
+Sellos|circulo|Encarece por nivel (multiplica)	2.2
+Sellos|circulo|Lado al máximo	8
+Sellos|circulo|Coste de todos los niveles	72360
+Sellos|rombo|Sello	Rombo
+Sellos|rombo|Forma	rombo
+Sellos|rombo|Espera (s)	0.75
+Sellos|rombo|Lado inicial	11
+Sellos|rombo|Lado por nivel	1
+Sellos|rombo|Niveles	3
+Sellos|rombo|Precio	85000
+Sellos|rombo|Coste del primer nivel	80000
+Sellos|rombo|Encarece por nivel (multiplica)	1.6
+Sellos|rombo|Lado al máximo	14
+Sellos|rombo|Coste de todos los niveles	412800
+Sellos|flor|Sello	Flor
+Sellos|flor|Forma	flor
+Sellos|flor|Espera (s)	0.85
+Sellos|flor|Lado inicial	15
+Sellos|flor|Lado por nivel	1
+Sellos|flor|Niveles	3
+Sellos|flor|Precio	900000
+Sellos|flor|Coste del primer nivel	600000
+Sellos|flor|Encarece por nivel (multiplica)	1.6
+Sellos|flor|Lado al máximo	18
+Sellos|flor|Coste de todos los niveles	3096000
+Sellos|corazon|Sello	Corazón
+Sellos|corazon|Forma	corazon
+Sellos|corazon|Espera (s)	0.95
+Sellos|corazon|Lado inicial	17
+Sellos|corazon|Lado por nivel	1
+Sellos|corazon|Niveles	4
+Sellos|corazon|Precio	6000000
+Sellos|corazon|Coste del primer nivel	2200000
+Sellos|corazon|Encarece por nivel (multiplica)	1.5
+Sellos|corazon|Lado al máximo	21
+Sellos|corazon|Coste de todos los niveles	17875000
+Sellos|estrella|Sello	Estrella
+Sellos|estrella|Forma	estrella
+Sellos|estrella|Espera (s)	1.05
+Sellos|estrella|Lado inicial	25
+Sellos|estrella|Lado por nivel	1
+Sellos|estrella|Niveles	5
+Sellos|estrella|Precio	32000000
+Sellos|estrella|Coste del primer nivel	9000000
+Sellos|estrella|Encarece por nivel (multiplica)	1.5
+Sellos|estrella|Lado al máximo	30
+Sellos|estrella|Coste de todos los niveles	118687500
+Sellos|mano|Sello	Mano gigante
+Sellos|mano|Forma	mano
+Sellos|mano|Espera (s)	1.2
+Sellos|mano|Lado inicial	30
+Sellos|mano|Lado por nivel	2
+Sellos|mano|Niveles	4
+Sellos|mano|Precio	110000000
+Sellos|mano|Coste del primer nivel	30000000
+Sellos|mano|Encarece por nivel (multiplica)	1.5
+Sellos|mano|Lado al máximo	38
+Sellos|mano|Coste de todos los niveles	243750000
+Especiales|flotador|Sello	Flotador
+Especiales|flotador|Forma	donut
+Especiales|flotador|Superficie (respecto al mejor sello)	1.15
+Especiales|flotador|Fuerza (multiplica)	1
+Especiales|flotador|Aire (multiplica)	1
+Especiales|flotador|Espera (multiplica)	1
+Especiales|flotador|Carga de habilidad (multiplica)	1
+Especiales|hucha|Sello	Hucha
+Especiales|hucha|Forma	circulo
+Especiales|hucha|Superficie (respecto al mejor sello)	0.8
+Especiales|hucha|Fuerza (multiplica)	1
+Especiales|hucha|Aire (multiplica)	1.7
+Especiales|hucha|Espera (multiplica)	1
+Especiales|hucha|Carga de habilidad (multiplica)	1
+Especiales|muelle|Sello	Muelle
+Especiales|muelle|Forma	cuadrado
+Especiales|muelle|Superficie (respecto al mejor sello)	0.85
+Especiales|muelle|Fuerza (multiplica)	1
+Especiales|muelle|Aire (multiplica)	1
+Especiales|muelle|Espera (multiplica)	0.7
+Especiales|muelle|Carga de habilidad (multiplica)	1
+Especiales|yunque|Sello	Yunque
+Especiales|yunque|Forma	cuadrado
+Especiales|yunque|Superficie (respecto al mejor sello)	0.85
+Especiales|yunque|Fuerza (multiplica)	1.7
+Especiales|yunque|Aire (multiplica)	1
+Especiales|yunque|Espera (multiplica)	1.15
+Especiales|yunque|Carga de habilidad (multiplica)	1
+Especiales|corona|Sello	Corona
+Especiales|corona|Forma	corona
+Especiales|corona|Superficie (respecto al mejor sello)	1
+Especiales|corona|Fuerza (multiplica)	1
+Especiales|corona|Aire (multiplica)	1
+Especiales|corona|Espera (multiplica)	1
+Especiales|corona|Carga de habilidad (multiplica)	2
+Habilidades|cruz|Habilidad	Cruz
+Habilidades|cruz|Qué hace	Cruz que sale del sello hacia los cuatro lados. El ancho es la mitad del sello.
+Habilidades|cruz|Unidad	pulsadores de largo por brazo
+Habilidades|cruz|Activa (1 = sí)	1
+Habilidades|cruz|Carga (pulsaciones)	5
+Habilidades|cruz|Potencia inicial	2
+Habilidades|cruz|Potencia por nivel (multiplica)	1.23
+Habilidades|cruz|Se abre al completar el tono	amarillo.04
+Habilidades|cruz|Niveles	12
+Habilidades|cruz|Coste del primer nivel	2000
+Habilidades|cruz|Encarece por nivel (multiplica)	3.2
+Habilidades|cruz|Potencia al máximo	23.9823276974338
+Habilidades|cruz|Coste de todos los niveles	1048109549.64259
+Habilidades|rayos|Habilidad	Rayos
+Habilidades|rayos|Qué hace	Rayos que hunden pulsadores al azar dentro del tono.
+Habilidades|rayos|Unidad	rayos
+Habilidades|rayos|Activa (1 = sí)	1
+Habilidades|rayos|Carga (pulsaciones)	6
+Habilidades|rayos|Potencia inicial	6
+Habilidades|rayos|Potencia por nivel (multiplica)	1.6
+Habilidades|rayos|Se abre al completar el tono	amarillo.08
+Habilidades|rayos|Niveles	12
+Habilidades|rayos|Coste del primer nivel	2000
+Habilidades|rayos|Encarece por nivel (multiplica)	3.2
+Habilidades|rayos|Potencia al máximo	1688.84986026394
+Habilidades|rayos|Coste de todos los niveles	1048109549.64259
+Habilidades|giro|Habilidad	Giro 360
+Habilidades|giro|Qué hace	El sello da una vuelta completa y hunde todo lo que barre.
+Habilidades|giro|Unidad	radio en sellos
+Habilidades|giro|Activa (1 = sí)	1
+Habilidades|giro|Carga (pulsaciones)	12
+Habilidades|giro|Potencia inicial	0.8
+Habilidades|giro|Potencia por nivel (multiplica)	1.04
+Habilidades|giro|Se abre al completar el tono	amarillo.13
+Habilidades|giro|Niveles	12
+Habilidades|giro|Coste del primer nivel	2000
+Habilidades|giro|Encarece por nivel (multiplica)	3.2
+Habilidades|giro|Potencia al máximo	1.28082577485415
+Habilidades|giro|Coste de todos los niveles	1048109549.64259
+Habilidades|domino|Habilidad	Dominó
+Habilidades|domino|Qué hace	Cae en cadena por los pulsadores vecinos que siguen fuera.
+Habilidades|domino|Unidad	pulsadores en cadena
+Habilidades|domino|Activa (1 = sí)	1
+Habilidades|domino|Carga (pulsaciones)	6
+Habilidades|domino|Potencia inicial	6
+Habilidades|domino|Potencia por nivel (multiplica)	1.6
+Habilidades|domino|Se abre al completar el tono	naranja.04
+Habilidades|domino|Niveles	12
+Habilidades|domino|Coste del primer nivel	2000
+Habilidades|domino|Encarece por nivel (multiplica)	3.2
+Habilidades|domino|Potencia al máximo	1688.84986026394
+Habilidades|domino|Coste de todos los niveles	1048109549.64259
+Habilidades|pelota|Habilidad	Pelota
+Habilidades|pelota|Qué hace	Una pelota rebota por la cara y hunde donde bota.
+Habilidades|pelota|Unidad	botes
+Habilidades|pelota|Activa (1 = sí)	1
+Habilidades|pelota|Carga (pulsaciones)	10
+Habilidades|pelota|Potencia inicial	2
+Habilidades|pelota|Potencia por nivel (multiplica)	1.09
+Habilidades|pelota|Se abre al completar el tono	rosa.02
+Habilidades|pelota|Niveles	12
+Habilidades|pelota|Coste del primer nivel	2000
+Habilidades|pelota|Encarece por nivel (multiplica)	3.2
+Habilidades|pelota|Potencia al máximo	5.62532956356579
+Habilidades|pelota|Coste de todos los niveles	1048109549.64259
+Habilidades|rodillo|Habilidad	Rodillo
+Habilidades|rodillo|Qué hace	Un rodillo cruza el tono de lado a lado.
+Habilidades|rodillo|Unidad	pulsadores de ancho
+Habilidades|rodillo|Activa (1 = sí)	1
+Habilidades|rodillo|Carga (pulsaciones)	14
+Habilidades|rodillo|Potencia inicial	1
+Habilidades|rodillo|Potencia por nivel (multiplica)	1.33
+Habilidades|rodillo|Se abre al completar el tono	morado.02
+Habilidades|rodillo|Niveles	12
+Habilidades|rodillo|Coste del primer nivel	2000
+Habilidades|rodillo|Encarece por nivel (multiplica)	3.2
+Habilidades|rodillo|Potencia al máximo	30.6351274610528
+Habilidades|rodillo|Coste de todos los niveles	1048109549.64259
+Habilidades|fiebre|Habilidad	Fiebre
+Habilidades|fiebre|Qué hace	Durante unos segundos el enfriamiento se divide.
+Habilidades|fiebre|Unidad	segundos
+Habilidades|fiebre|Activa (1 = sí)	1
+Habilidades|fiebre|Carga (pulsaciones)	40
+Habilidades|fiebre|Potencia inicial	2
+Habilidades|fiebre|Potencia por nivel (multiplica)	1.07
+Habilidades|fiebre|Se abre al completar el tono	azul.02
+Habilidades|fiebre|Niveles	12
+Habilidades|fiebre|Coste del primer nivel	2000
+Habilidades|fiebre|Encarece por nivel (multiplica)	3.2
+Habilidades|fiebre|Potencia al máximo	4.50438317792165
+Habilidades|fiebre|Coste de todos los niveles	1048109549.64259
+Habilidades|lluvia|Habilidad	Lluvia de sellos
+Habilidades|lluvia|Qué hace	Caen copias pequeñas del sello en sitios al azar del tono.
+Habilidades|lluvia|Unidad	copias
+Habilidades|lluvia|Activa (1 = sí)	1
+Habilidades|lluvia|Carga (pulsaciones)	12
+Habilidades|lluvia|Potencia inicial	2
+Habilidades|lluvia|Potencia por nivel (multiplica)	1.23
+Habilidades|lluvia|Se abre al completar el tono	verde.02
+Habilidades|lluvia|Niveles	12
+Habilidades|lluvia|Coste del primer nivel	2000
+Habilidades|lluvia|Encarece por nivel (multiplica)	3.2
+Habilidades|lluvia|Potencia al máximo	23.9823276974338
+Habilidades|lluvia|Coste de todos los niveles	1048109549.64259
+Mejoras|copias|Mejora	Sellos a la vez
+Mejoras|copias|Qué hace	Cuántos sellos caen con cada pulsación (1, 2, 3 y 4).
+Mejoras|copias|Se abre en	amarillo
+Mejoras|copias|Valor inicial	1
+Mejoras|copias|Valor por nivel	1
+Mejoras|copias|Cómo crece	suma
+Mejoras|copias|Valor al máximo	4
+Mejoras|copias|Niveles	3
+Mejoras|copias|Coste del primer nivel	30
+Mejoras|copias|Encarece por nivel (multiplica)	130
+Mejoras|copias|Coste de todos los niveles	510930
+Mejoras|fuerza|Mejora	Fuerza
+Mejoras|fuerza|Qué hace	Cuánto se hunde un pulsador con cada golpe.
+Mejoras|fuerza|Se abre en	naranja
+Mejoras|fuerza|Valor inicial	1
+Mejoras|fuerza|Valor por nivel	1.28
+Mejoras|fuerza|Cómo crece	multiplica
+Mejoras|fuerza|Valor al máximo	139.379657490816
+Mejoras|fuerza|Niveles	20
+Mejoras|fuerza|Coste del primer nivel	120000
+Mejoras|fuerza|Encarece por nivel (multiplica)	1.9
+Mejoras|fuerza|Coste de todos los niveles	50119831276.7279
+Mejoras|enfriamiento|Mejora	Mano rápida
+Mejoras|enfriamiento|Qué hace	Multiplica el tiempo de espera entre pulsaciones.
+Mejoras|enfriamiento|Se abre en	amarillo
+Mejoras|enfriamiento|Valor inicial	1
+Mejoras|enfriamiento|Valor por nivel	0.97
+Mejoras|enfriamiento|Cómo crece	multiplica
+Mejoras|enfriamiento|Valor al máximo	0.693842360995438
+Mejoras|enfriamiento|Niveles	12
+Mejoras|enfriamiento|Coste del primer nivel	40
+Mejoras|enfriamiento|Encarece por nivel (multiplica)	3.6
+Mejoras|enfriamiento|Coste de todos los niveles	72898159.0511018
+Mejoras|aire|Mejora	Pulmones
+Mejoras|aire|Qué hace	Aumenta el aire que da cada pulsador.
+Mejoras|aire|Se abre en	amarillo
+Mejoras|aire|Valor inicial	1
+Mejoras|aire|Valor por nivel	0.1
+Mejoras|aire|Cómo crece	suma
+Mejoras|aire|Valor al máximo	2.5
+Mejoras|aire|Niveles	15
+Mejoras|aire|Coste del primer nivel	60
+Mejoras|aire|Encarece por nivel (multiplica)	2.9
+Mejoras|aire|Coste de todos los niveles	272500665.713627
+Mejoras|limpio|Mejora	Golpe limpio
+Mejoras|limpio|Qué hace	Aire extra si casi todo el sello cae en pulsadores que siguen fuera.
+Mejoras|limpio|Se abre en	amarillo
+Mejoras|limpio|Valor inicial	0.5
+Mejoras|limpio|Valor por nivel	0.15
+Mejoras|limpio|Cómo crece	suma
+Mejoras|limpio|Valor al máximo	1.4
+Mejoras|limpio|Niveles	6
+Mejoras|limpio|Coste del primer nivel	1500
+Mejoras|limpio|Encarece por nivel (multiplica)	7
+Mejoras|limpio|Coste de todos los niveles	29412000
+Mejoras|reventon|Mejora	Reventón
+Mejoras|reventon|Qué hace	Parte del tono que hay que hundir para que el resto salte solo.
+Mejoras|reventon|Se abre en	amarillo
+Mejoras|reventon|Valor inicial	0.95
+Mejoras|reventon|Valor por nivel	-0.01
+Mejoras|reventon|Cómo crece	suma
+Mejoras|reventon|Valor al máximo	0.88
+Mejoras|reventon|Niveles	7
+Mejoras|reventon|Coste del primer nivel	3000
+Mejoras|reventon|Encarece por nivel (multiplica)	5
+Mejoras|reventon|Coste de todos los niveles	58593000
+Mejoras|martillos|Mejora	Martillitos
+Mejoras|martillos|Qué hace	Golpes automáticos por segundo, en pulsadores al azar.
+Mejoras|martillos|Se abre en	amarillo
+Mejoras|martillos|Valor inicial	0
+Mejoras|martillos|Valor por nivel	1.5
+Mejoras|martillos|Cómo crece	suma
+Mejoras|martillos|Valor al máximo	22.5
+Mejoras|martillos|Niveles	15
+Mejoras|martillos|Coste del primer nivel	600
+Mejoras|martillos|Encarece por nivel (multiplica)	2.6
+Mejoras|martillos|Coste de todos los niveles	628971878.357148
+Textos|ui.air|en	Air
+Textos|ui.air|es	Aire
+Textos|ui.left|en	{0} left
+Textos|ui.left|es	Quedan {0}
+Textos|ui.stamps|en	Stamps
+Textos|ui.stamps|es	Sellos
+Textos|ui.powers|en	Powers
+Textos|ui.powers|es	Habilidades
+Textos|ui.upgrades|en	Upgrades
+Textos|ui.upgrades|es	Mejoras
+Textos|ui.equip|en	Equip
+Textos|ui.equip|es	Equipar
+Textos|ui.equipped|en	Equipped
+Textos|ui.equipped|es	Equipada
+Textos|ui.shade_done|en	Shade complete!
+Textos|ui.shade_done|es	¡Tono completado!
+Textos|ui.face_done|en	Colour complete!
+Textos|ui.face_done|es	¡Color completado!
+Textos|ui.end|en	One million. Not one left.
+Textos|ui.end|es	Un millón. No queda ninguno.
+Textos|ui.buy|en	Buy
+Textos|ui.buy|es	Comprar
+Textos|ui.level|en	Lv {0}/{1}
+Textos|ui.level|es	Nv {0}/{1}
+Textos|ui.max|en	MAX
+Textos|ui.max|es	MÁX
+Textos|ui.new|en	New: {0}
+Textos|ui.new|es	Nuevo: {0}
+Textos|ui.locked|en	Opens at {0} of {1}
+Textos|ui.locked|es	Se abre al {0} de {1}
+Textos|ui.locked_power|en	Complete more shades to unlock powers
+Textos|ui.locked_power|es	Complete más tonos para abrir habilidades
+Textos|ui.special|en	Special
+Textos|ui.special|es	Especial
+Textos|ui.normal|en	Best stamp
+Textos|ui.normal|es	Mejor sello
+Textos|ui.close|en	Close
+Textos|ui.close|es	Cerrar
+Textos|ui.shade|en	{0} · shade {1}/{2}
+Textos|ui.shade|es	{0} · tono {1}/{2}
+Textos|ui.clean|en	Clean!
+Textos|ui.clean|es	¡Limpio!
+Textos|ui.full_only|en	Full game
+Textos|ui.full_only|es	Juego completo
+Textos|ui.cube|en	Whole cube
+Textos|ui.cube|es	Cubo entero
+Textos|ui.back|en	Go back
+Textos|ui.back|es	Volver
+Textos|ui.next|en	Next shade
+Textos|ui.next|es	Siguiente tono
+Textos|effect.size|en	Size {0}
+Textos|effect.size|es	Tamaño {0}
+Textos|trait.area|en	{0}× surface
+Textos|trait.area|es	{0}× superficie
+Textos|trait.strength|en	{0}× strength
+Textos|trait.strength|es	{0}× fuerza
+Textos|trait.air|en	{0}× air
+Textos|trait.air|es	{0}× aire
+Textos|trait.wait|en	{0}× wait
+Textos|trait.wait|es	{0}× espera
+Textos|trait.charge|en	{0}× power charge
+Textos|trait.charge|es	{0}× carga de habilidad
+Textos|hint.tap|en	Tap a button to push it in
+Textos|hint.tap|es	Toque un pulsador para hundirlo
+Textos|hint.buy|en	Spend your air on upgrades
+Textos|hint.buy|es	Gaste el aire en mejoras
+Textos|hint.repeat|en	Hold still to keep stamping
+Textos|hint.repeat|es	Mantenga el dedo quieto para repetir
+Textos|hint.move|en	Hold, then drag to move
+Textos|hint.move|es	Mantenga y arrastre para moverse
+Textos|hint.pinch|en	Pinch out to see the whole cube
+Textos|hint.pinch|es	Pellizque para ver el cubo entero
+Textos|demo.title|en	Yellow is done!
+Textos|demo.title|es	¡Amarillo terminado!
+Textos|demo.text|en	That was 160,000 buttons. 840,000 are waiting in the full game, and your progress comes with you.
+Textos|demo.text|es	Han sido 160.000 pulsadores. Quedan 840.000 en el juego completo, y su progreso se conserva.
+Textos|demo.keep|en	Keep looking around
+Textos|demo.keep|es	Seguir mirando
+Textos|gain.air|en	+{0} air
+Textos|gain.air|es	+{0} de aire
+Textos|gain.airforever|en	+{0} air forever
+Textos|gain.airforever|es	+{0} de aire para siempre
+Textos|gain.faster|en	-{0} wait forever
+Textos|gain.faster|es	-{0} de espera para siempre
+Textos|gain.strength|en	+{0} strength forever
+Textos|gain.strength|es	+{0} de fuerza para siempre
+Textos|effect.side|en	Size {0} > {1}
+Textos|effect.side|es	Tamaño {0} > {1}
+Textos|effect.value|en	{0} > {1}
+Textos|effect.value|es	{0} > {1}
+Textos|about.cruz|en	A cross shoots out of the stamp.
+Textos|about.cruz|es	Cruz que sale del sello hacia los cuatro lados. El ancho es la mitad del sello.
+Textos|about.rayos|en	Lightning hits random buttons in the shade.
+Textos|about.rayos|es	Rayos que hunden pulsadores al azar dentro del tono.
+Textos|about.giro|en	The stamp spins and pushes all it sweeps.
+Textos|about.giro|es	El sello da una vuelta completa y hunde todo lo que barre.
+Textos|about.domino|en	Neighbouring buttons fall in a chain.
+Textos|about.domino|es	Cae en cadena por los pulsadores vecinos que siguen fuera.
+Textos|about.pelota|en	A ball bounces around the shade.
+Textos|about.pelota|es	Una pelota rebota por la cara y hunde donde bota.
+Textos|about.rodillo|en	A roller crosses the whole shade.
+Textos|about.rodillo|es	Un rodillo cruza el tono de lado a lado.
+Textos|about.fiebre|en	Stamp much faster for a few seconds.
+Textos|about.fiebre|es	Durante unos segundos el enfriamiento se divide.
+Textos|about.lluvia|en	Small copies of your stamp rain down.
+Textos|about.lluvia|es	Caen copias pequeñas del sello en sitios al azar del tono.
+Textos|about.copias|en	How many stamps land with each press.
+Textos|about.copias|es	Cuántos sellos caen con cada pulsación (1, 2, 3 y 4).
+Textos|about.fuerza|en	How far each hit pushes a button.
+Textos|about.fuerza|es	Cuánto se hunde un pulsador con cada golpe.
+Textos|about.enfriamiento|en	Less wait between presses.
+Textos|about.enfriamiento|es	Multiplica el tiempo de espera entre pulsaciones.
+Textos|about.aire|en	More air from every button.
+Textos|about.aire|es	Aumenta el aire que da cada pulsador.
+Textos|about.limpio|en	Bonus air when the stamp lands on fresh buttons.
+Textos|about.limpio|es	Aire extra si casi todo el sello cae en pulsadores que siguen fuera.
+Textos|about.reventon|en	Finish less of a shade and the rest pops.
+Textos|about.reventon|es	Parte del tono que hay que hundir para que el resto salte solo.
+Textos|about.martillos|en	Little hammers push buttons on their own.
+Textos|about.martillos|es	Golpes automáticos por segundo, en pulsadores al azar.
+Textos|face.amarillo|en	Yellow
+Textos|face.amarillo|es	Amarillo
+Textos|face.naranja|en	Orange
+Textos|face.naranja|es	Naranja
+Textos|face.rosa|en	Pink
+Textos|face.rosa|es	Rosa
+Textos|face.morado|en	Purple
+Textos|face.morado|es	Morado
+Textos|face.azul|en	Blue
+Textos|face.azul|es	Azul
+Textos|face.verde|en	Green
+Textos|face.verde|es	Verde
+Textos|face.nucleo|en	Core
+Textos|face.nucleo|es	Núcleo
+Textos|stamp.dedo|en	Finger
+Textos|stamp.dedo|es	Dedo
+Textos|stamp.cuadrado|en	Square
+Textos|stamp.cuadrado|es	Cuadrado
+Textos|stamp.circulo|en	Circle
+Textos|stamp.circulo|es	Círculo
+Textos|stamp.rombo|en	Diamond
+Textos|stamp.rombo|es	Rombo
+Textos|stamp.flor|en	Flower
+Textos|stamp.flor|es	Flor
+Textos|stamp.corazon|en	Heart
+Textos|stamp.corazon|es	Corazón
+Textos|stamp.estrella|en	Star
+Textos|stamp.estrella|es	Estrella
+Textos|stamp.mano|en	Giant hand
+Textos|stamp.mano|es	Mano gigante
+Textos|stamp.flotador|en	Pool ring
+Textos|stamp.flotador|es	Flotador
+Textos|stamp.hucha|en	Piggy bank
+Textos|stamp.hucha|es	Hucha
+Textos|stamp.muelle|en	Spring
+Textos|stamp.muelle|es	Muelle
+Textos|stamp.yunque|en	Anvil
+Textos|stamp.yunque|es	Yunque
+Textos|stamp.corona|en	Crown
+Textos|stamp.corona|es	Corona
+Textos|power.cruz|en	Cross
+Textos|power.cruz|es	Cruz
+Textos|power.rayos|en	Lightning
+Textos|power.rayos|es	Rayos
+Textos|power.giro|en	Spin 360
+Textos|power.giro|es	Giro 360
+Textos|power.domino|en	Domino
+Textos|power.domino|es	Dominó
+Textos|power.pelota|en	Bouncy ball
+Textos|power.pelota|es	Pelota
+Textos|power.rodillo|en	Roller
+Textos|power.rodillo|es	Rodillo
+Textos|power.fiebre|en	Fever
+Textos|power.fiebre|es	Fiebre
+Textos|power.lluvia|en	Stamp rain
+Textos|power.lluvia|es	Lluvia de sellos
+Textos|upgrade.copias|en	Stamps at once
+Textos|upgrade.copias|es	Sellos a la vez
+Textos|upgrade.fuerza|en	Strength
+Textos|upgrade.fuerza|es	Fuerza
+Textos|upgrade.enfriamiento|en	Quick hand
+Textos|upgrade.enfriamiento|es	Mano rápida
+Textos|upgrade.aire|en	Lungs
+Textos|upgrade.aire|es	Pulmones
+Textos|upgrade.limpio|en	Clean hit
+Textos|upgrade.limpio|es	Golpe limpio
+Textos|upgrade.reventon|en	Burst
+Textos|upgrade.reventon|es	Reventón
+Textos|upgrade.martillos|en	Little hammers
+Textos|upgrade.martillos|es	Martillitos

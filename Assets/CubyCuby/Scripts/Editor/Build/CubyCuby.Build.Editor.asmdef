@@ -1,0 +1,11 @@
+{
+    "name": "CubyCuby.Build.Editor",
+    "rootNamespace": "CubyCuby.EditorTools",
+    "references": ["CubyCuby.Editor", "KovusPride.Web.Editor", "KovusPride.Publishing", "KovusPride.Publishing.Editor"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true,
+    "defineConstraints": ["KP_FRAMEWORK"],
+    "versionDefines": [
+        { "name": "com.kovuspride.framework", "expression": "0.1.0", "define": "KP_FRAMEWORK" }
+    ]
+}

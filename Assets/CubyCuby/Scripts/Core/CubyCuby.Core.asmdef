@@ -1,0 +1,7 @@
+{
+    "name": "CubyCuby.Core",
+    "rootNamespace": "CubyCuby.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

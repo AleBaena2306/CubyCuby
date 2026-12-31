@@ -1,0 +1,7 @@
+{
+    "name": "CubyCuby.Editor",
+    "rootNamespace": "CubyCuby.EditorTools",
+    "references": ["CubyCuby", "CubyCuby.Core"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

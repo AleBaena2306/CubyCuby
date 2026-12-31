@@ -1,0 +1,27 @@
+# CubyCuby
+
+Incremental de Kovu's Pride: un cubo hinchable con un millón de pulsadores. Unity 6000.2.6f2 (URP), vertical, base 1080×1920.
+
+## Probarlo
+
+1. Abra la carpeta con Unity Hub (6000.2.6f2). La primera vez crea la escena sola; si no, **CUBYCUBY > Setup (escena)**.
+2. Ventana Game en vertical (1080×1920) y Play.
+3. **CUBYCUBY > Partida**: versión completa, borrar partida, aire × 10 y dejar un tono o un color casi terminado.
+
+Con ratón: clic para pulsar, clic mantenido quieto para repetir, mantener y arrastrar para moverse o girar, y rueda para el zoom.
+
+## Cifras y textos
+
+`Balanceo/CubyCuby balanceo.xlsx`. Se edita, se guarda y se pulsa Play: Unity lo lee solo. Si hay un error, la consola dice pestaña, fila y columna, y el juego sigue con las cifras anteriores.
+
+## Código
+
+- `Assets/CubyCuby/Scripts/Core`: reglas, sin Unity. Ninguna cifra de juego está en el código.
+- `Assets/CubyCuby/Scripts`: lo que se ve y se toca. `FaceView` dibuja una cara con tres texturas de un punto por pulsador; `CapsGrid` pone encima los pulsadores en 3D cuando la cámara está cerca; `CameraRig` lleva las dos vistas; `Gestures`, los dedos.
+- `Assets/CubyCuby/Resources/Shaders`: `Cara`, `Pulsador` y `Lona`.
+- `Tools/Bot`: juega la partida entera con las mismas reglas (`dotnet run -c Release --project Tools/Bot -- 3`, y `demo` para la demo).
+- `Tools/*.py`: cifras de fábrica (`datos.py`), Excel (`excel.py`), siluetas (`formas.py`), modelos de Blender (`arte.py`).
+
+## Versiones
+
+Demo gratuita con el primer color y versión completa de pago, como Lacre. El símbolo `CUBYCUBY_COMPLETO` compila la completa. Precio de la completa: 1,99 €. La tienda todavía no está conectada.

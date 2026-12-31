@@ -1,0 +1,6 @@
+{
+    "name": "CubyCuby",
+    "rootNamespace": "CubyCuby",
+    "references": ["CubyCuby.Core", "UnityEngine.UI"],
+    "autoReferenced": true
+}
