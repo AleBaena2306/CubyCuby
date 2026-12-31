@@ -75,7 +75,8 @@ Shader "CubyCuby/Cara"
                 color = lerp(color, deep * (0.72 + 0.5 * smoothstep(0.3, -0.36, f.y)) * seam, hole);
 
                 // Pulsador dibujado, para cuando no hay malla: cilindro corto con la tapa desplazada segun desde donde se mira.
-                float3 capColor = lerp(tone.rgb, float3(1.0, 1.0, 1.0), 0.28);
+                // Un golpe que aun no lo hunde del todo se nota: cuanto mas bajo, mas oscuro.
+                float3 capColor = lerp(lerp(tone.rgb, float3(1.0, 1.0, 1.0), 0.28), Shade(tone.rgb) * 0.72, pow(sunk, 0.7) * 0.85);
                 float up = 1.0 - sunk;
                 float2 lean = -view.xy / max(view.z, 0.25) * 0.36 * up;
                 float along = saturate(dot(f, lean) / max(dot(lean, lean), 1e-5));

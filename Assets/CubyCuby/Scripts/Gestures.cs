@@ -38,8 +38,9 @@ namespace CubyCuby
             }
             Vector2 mouse = Input.mousePosition;
             if (Input.GetMouseButtonDown(0)) Begin(Mouse, mouse);
-            else if (Input.GetMouseButtonUp(0)) End(Mouse, mouse);
             else if (Input.GetMouseButton(0)) Stay(Mouse, mouse);
+            // Aparte: un clic muy rapido puede empezar y acabar en el mismo fotograma.
+            if (Input.GetMouseButtonUp(0)) End(Mouse, mouse);
             float wheel = Input.mouseScrollDelta.y;
             if (Mathf.Abs(wheel) > 0.01f && !OverUi(mouse)) Pinched?.Invoke(Mathf.Pow(0.88f, Mathf.Clamp(wheel, -3f, 3f)));
         }

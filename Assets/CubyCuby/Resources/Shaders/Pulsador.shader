@@ -45,7 +45,7 @@ Shader "CubyCuby/Pulsador"
                 o.normal = float3(v.normal.xy, -v.normal.z);
                 float3 tone = tex2Dlod(_Tones, at).rgb;
                 float shade = 1.0 - _Shadow.w * (1.0 - smoothstep(_Shadow.z * 0.30, _Shadow.z * 0.72, length(cell + 0.5 - _Shadow.xy)));
-                o.color = lerp(tone, float3(1.0, 1.0, 1.0), 0.28) * shade * (0.72 + 0.28 * saturate(-v.vertex.z * 4.0));
+                o.color = lerp(lerp(tone, float3(1.0, 1.0, 1.0), 0.28), Shade(tone) * 0.72, pow(sunk, 0.7) * 0.85) * shade * (0.72 + 0.28 * saturate(-v.vertex.z * 4.0));
                 return o;
             }
 
