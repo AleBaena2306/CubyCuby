@@ -25,7 +25,7 @@ namespace CubyCuby
         private double shownAir;
         private int nextPopup;
 
-        public Hud(Transform canvas, Action<int> open, Action toggleWhole, Action nextTone, Action language)
+        public Hud(Transform canvas, Action<int> open, Action toggleWhole, Action nextTone, Action options)
         {
             root = Ui.Rect("Marcador", canvas);
             Ui.Stretch(root);
@@ -51,8 +51,8 @@ namespace CubyCuby
             tone = Ui.Across(Ui.Label(top.transform, "", 38, Ui.Ink), 1f, -112f, 170f, 170f, 48f);
             bar = Ui.Bar(top.transform, Ui.Soft, Ui.Yellow, out RectTransform frame);
             Ui.Across(frame, 1f, -168f, 40f, 40f, 34f);
-            Ui.Place(Ui.Button(top.transform, "", 34, Ui.Soft, Ui.Ink, language, out Text code), 1f, 1f, -28f, -26f, 116f, 108f);
-            languageLabel = code;
+            Button gear = Ui.Place(Ui.Button(top.transform, "", 34, Ui.Soft, Ui.Ink, options, out _), 1f, 1f, -28f, -26f, 116f, 108f);
+            Ui.Place(Ui.Picture(gear.transform, Shapes.Gear, Ui.Ink), 0.5f, 0.5f, 0f, 5f, 64f, 64f);
 
             Image purse = Ui.Place(Ui.Panel(root, Ui.Blue), 0.5f, 1f, 0f, -276f, 420f, 108f);
             air = Ui.Label(purse.transform, "", 56, Color.white);
@@ -98,8 +98,6 @@ namespace CubyCuby
             Texts();
         }
 
-        private readonly Text languageLabel;
-
         public Transform Purse => air.transform.parent;
         public Transform Tab(int index) => tabs[index].label.transform.parent;
         public bool HasBanner => bannerBox.gameObject.activeSelf;
@@ -108,7 +106,6 @@ namespace CubyCuby
         {
             foreach (var (_, label, key) in tabs) label.text = Lang.Get(key);
             next.text = Lang.Get("ui.next");
-            languageLabel.text = Lang.Current.ToUpperInvariant();
         }
 
         public void Refresh(Game game, FaceView face, bool wholeCube, bool[] affordable, string hintKey)

@@ -9,9 +9,9 @@ static class P { static string F(float v)=>v.ToString("0.####",System.Globalizat
    var go=new GameObject("cara"); var fv=go.AddComponent<FaceView>(); fv.Face=face; var fx=new GameObject("fx").AddComponent<Effects>(); var sv=new GameObject("sv").AddComponent<StampView>();
    var hits=new List<string>(); bool on=false; float t0=0; string own;
    g.Hit+=(f,c,d)=>{ if(on) hits.Add($"[{c},{F(Time.time+d)}]"); };
-   g.Stamped+=(f,x,y,sd,sh,d,sp)=>{ if(!on) return; g.Stamp(out own); sv.Add(fv,x,y,sd,sh,sh!=own?sh:g.StampId=="dedo"?"cuadrado":g.StampId,d,sp); if(g.Fever>0&&d<=0&&!sp) fx.Burn(fv,x,y,sd,W); };
-   g.Hammered+=(f,c,d)=>{ if(on&&Math.Abs(c%f.Side-cx)<W/2&&Math.Abs(c/f.Side-cy)<W*.8) fx.Hammer(fv,c,d,W); }; g.PowerUsed+=sh=>{ if(on) fx.Power(sh,fv,W); };
-   g.Earned+=(air,cl)=>{ if(on&&cl) fx.Clean(fv,new Vector2(cx,cy),side,W); }; g.ToneDone+=t=>{ if(on) fx.Burst(fv,t,new Vector2(cx,cy),(float)Sheet.Setting("Reventon.Segundos")); };
+   g.Stamped+=(f,x,y,sd,sh,d,sp)=>{ if(!on) return; g.Stamp(out own); sv.Add(fv,x,y,sd,sh,sh!=own?sh:g.StampId=="dedo"?"cuadrado":g.StampId,d,sp); if(g.Fever>0&&d<=0&&!sp) fx.Burn(fv,x,y,sd); };
+   g.Hammered+=(f,c,d)=>{ if(on&&Math.Abs(c%f.Side-cx)<W/2&&Math.Abs(c/f.Side-cy)<W*.8) fx.Hammer(fv,c,d); }; g.PowerUsed+=sh=>{ if(on) fx.Power(sh,fv); };
+   g.Earned+=(air,cl)=>{ if(on&&cl) fx.Clean(fv,new Vector2(cx,cy),side); }; g.ToneDone+=t=>{ if(on) fx.Burst(fv,t,new Vector2(cx,cy),(float)Sheet.Setting("Reventon.Segundos")); };
    var rnd=new System.Random(2); double need=ham?0:Sheet.Number("Habilidades",id,"Carga (pulsaciones)");
    for(int i=0;i<need-1;i++){ g.Press(face,cx+rnd.Next(-(int)(W*.3f),(int)(W*.3f)),cy+rnd.Next(-(int)(W*.4f),(int)(W*.4f))); g.Tick(3); }
    if(id=="reventon"){ int left=(int)(1); for(int y=tone.Y;y<tone.Y+tone.Height;y++)for(int x=tone.X;x<tone.X+tone.Width;x++) if(rnd.NextDouble()<.985&&(Math.Abs(x-cx)>side||Math.Abs(y-cy)>side)&&face.Health[y*face.Side+x]>0){face.Health[y*face.Side+x]=0;tone.Left--;face.Left--;} }

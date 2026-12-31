@@ -15,7 +15,7 @@ namespace CubyCuby.Core
         public List<string> Specials = new List<string>(), Powers = new List<string>(), Upgrades = new List<string>();
         public List<int> PowerLevels = new List<int>(), UpgradeLevels = new List<int>();
         public double AirForever, WaitForever = 1, StrengthForever = 1;
-        public bool Sound = true, Vibration = true, DemoSeen, Finished;
+        public bool Sound = true, Vibration = true, QuietHammers, DemoSeen, Finished;
         public int Hints, Tutorial;   // lo ya explicado, un bit por cosa
     }
 

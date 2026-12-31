@@ -7,10 +7,10 @@ namespace CubyCuby
     {
         private const int Rate = 22050;
 
-        public bool Enabled = true;
+        public bool Enabled = true, QuietHammers;
         private AudioSource source;
         private AudioClip pop, thud, clean, buy, done, power, no;
-        private float nextPop;
+        private float nextPop, nextTick, nextHammer;
 
         private void Awake()
         {
@@ -33,7 +33,16 @@ namespace CubyCuby
             if (side >= 4f) Play(thud, Mathf.Lerp(0.2f, 0.7f, Mathf.InverseLerp(4f, 38f, side)), 1f);
         }
 
-        public void Tick() { if (Time.unscaledTime < nextPop) return; nextPop = Time.unscaledTime + 0.05f; Play(pop, 0.12f, 1.5f); }
+        public void Tick() { if (Time.unscaledTime < nextTick) return; nextTick = Time.unscaledTime + 0.05f; Play(pop, 0.07f, 1.5f); }
+
+        /// Muy flojo: suenan sin parar. Se quita aparte en las opciones.
+        public void Hammer()
+        {
+            if (QuietHammers || Time.unscaledTime < nextHammer) return;
+            nextHammer = Time.unscaledTime + 0.09f;
+            Play(pop, 0.035f, 1.7f);
+        }
+
         public void Clean() => Play(clean, 0.16f, 1f);
         public void Buy() => Play(buy, 0.35f, 1f);
         public void Done() => Play(done, 0.45f, 1f);

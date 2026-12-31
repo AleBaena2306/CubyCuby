@@ -23,6 +23,7 @@ namespace CubyCuby
         private Hud hud;
         private Shop shop;
         private Tutorial tutorial;
+        private Options options;
         private RectTransform canvas;
         private float saveAt, hintAt, hintUntil, waitingUntil, landedAt;
         private Vector2 waiting, lastPress, lastCell;
@@ -65,6 +66,7 @@ namespace CubyCuby
             effects = new GameObject("Efectos").AddComponent<Effects>();
             sfx = gameObject.AddComponent<Sfx>();
             sfx.Enabled = progress.Sound;
+            sfx.QuietHammers = progress.QuietHammers;
             Haptics.Enabled = progress.Vibration;
             rig = Camera.main.gameObject.AddComponent<CameraRig>();
             rig.Init(cube, start, CameraRig.Center(start));
@@ -73,9 +75,15 @@ namespace CubyCuby
 
             canvas = Ui.CreateCanvas();
             Ui.Clicked = sfx.Buy;
-            hud = new Hud(canvas, tab => shop.Toggle(tab), ToggleWhole, NextTone, NextLanguage);
+            hud = new Hud(canvas, tab => shop.Toggle(tab), ToggleWhole, NextTone, () => { shop.Close(); options.Open(); });
             shop = new Shop(canvas, game, Bought);
             tutorial = Tutorial.Create(canvas);
+            string State(bool on) => Lang.Get(on ? "ui.on" : "ui.off");
+            options = new Options(canvas,
+                ("ui.language", () => Lang.Get("ui.language_name"), () => true, NextLanguage),
+                ("ui.sound", () => State(progress.Sound), () => progress.Sound, () => { sfx.Enabled = progress.Sound = !progress.Sound; Store(); }),
+                ("ui.hammer_sound", () => State(!progress.QuietHammers), () => !progress.QuietHammers, () => { sfx.QuietHammers = progress.QuietHammers = !progress.QuietHammers; Store(); }),
+                ("ui.vibration", () => State(progress.Vibration), () => progress.Vibration, () => { Haptics.Enabled = progress.Vibration = !progress.Vibration; Store(); }));
             if (progress.Stamp > 0) progress.Tutorial = Tutorial.Shops | Tutorial.FirstStamp;   // partidas anteriores al tutorial
 
             var gestures = gameObject.AddComponent<Gestures>();
@@ -88,10 +96,10 @@ namespace CubyCuby
             game.Hit += (face, cell, delay) => cube.Faces[face.Index].Sink(cell, delay);
             game.Stamped += (face, x, y, side, shape, delay, spin) => stamps.Add(cube.Faces[face.Index], x, y, side, shape, Model(shape), delay, spin);
             game.Earned += Earned;
-            game.Stamped += (face, x, y, side, shape, delay, spin) => { if (game.Fever > 0 && delay <= 0f && !spin) effects.Burn(cube.Faces[face.Index], x, y, side, rig.Width); };
-            game.Hammered += (face, cell, delay) => { if (Sees(face, cell)) effects.Hammer(cube.Faces[face.Index], cell, delay, rig.Width); };
+            game.Stamped += (face, x, y, side, shape, delay, spin) => { if (game.Fever > 0 && delay <= 0f && !spin) effects.Burn(cube.Faces[face.Index], x, y, side); };
+            game.Hammered += (face, cell, delay) => { if (Sees(face, cell)) effects.Hammer(cube.Faces[face.Index], cell, delay); };
             game.PowerUsed += PowerUsed;
-            effects.Struck += size => { if (size <= 1f) sfx.Tick(); else { sfx.Press(size); rig.Shake(Mathf.Lerp(0.1f, 0.3f, size / 38f)); } };
+            effects.Struck += size => { if (size <= 0f) sfx.Hammer(); else if (size <= 1f) sfx.Tick(); else { sfx.Press(size); rig.Shake(Mathf.Lerp(0.1f, 0.3f, size / 38f)); } };
             game.ToneDone += ToneDone;
             game.FaceDone += FaceDone;
             stamps.Landed += side => { if (Time.time - landedAt < 0.05f) return; landedAt = Time.time; rig.Shake(Mathf.Lerp(0.06f, 0.35f, side / 38f)); };
@@ -167,7 +175,7 @@ namespace CubyCuby
             hud.Pop(lastPress, "+" + Lang.Number(air), clean ? Ui.Yellow : Color.white);
             if (!clean) return;
             sfx.Clean();
-            effects.Clean(rig.Face, lastCell, game.Stamp(out _).Side, rig.Width);
+            effects.Clean(rig.Face, lastCell, game.Stamp(out _).Side);
         }
 
         private void PowerUsed(PowerShot shot)
@@ -176,7 +184,7 @@ namespace CubyCuby
             rig.Shake(0.5f);
             Haptics.Pulse(35);
             hud.Shout(Lang.Get("power." + shot.Id), Effects.ColorOf(shot.Id));
-            effects.Power(shot, cube.Faces[shot.Face.Index], rig.Width);
+            effects.Power(shot, cube.Faces[shot.Face.Index]);
         }
 
         /// Un martillo que no cae en pantalla no se dibuja.
@@ -297,7 +305,7 @@ namespace CubyCuby
         /// La primera vez que hay aire para algo, explica en que se gasta; la primera vez que llega para un sello, lleva a comprarlo.
         private void Teach(bool[] affordable)
         {
-            if (tutorial.Active || shop.IsOpen || rig.Whole || !rig.Settled || hud.HasBanner) return;
+            if (tutorial.Active || shop.IsOpen || options.IsOpen || rig.Whole || !rig.Settled || hud.HasBanner) return;
             if (Unseen(Tutorial.Shops)) { if (affordable[0] || affordable[1] || affordable[2]) StartCoroutine(ExplainShops()); }
             else if (Unseen(Tutorial.FirstStamp) && game.Save.Stamp == 0 && game.Save.Air >= game.NextStampCost) StartCoroutine(BuyFirstStamp());
         }

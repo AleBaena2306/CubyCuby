@@ -1470,6 +1470,22 @@ Textos|hint.move|en	Hold, then drag to move
 Textos|hint.move|es	Mantenga y arrastre para moverse
 Textos|hint.pinch|en	Pinch out to see the whole cube
 Textos|hint.pinch|es	Pellizque para ver el cubo entero
+Textos|ui.options|en	Options
+Textos|ui.options|es	Opciones
+Textos|ui.language|en	Language
+Textos|ui.language|es	Idioma
+Textos|ui.language_name|en	English
+Textos|ui.language_name|es	Español
+Textos|ui.sound|en	Sound
+Textos|ui.sound|es	Sonido
+Textos|ui.hammer_sound|en	Hammer sound
+Textos|ui.hammer_sound|es	Sonido de martillos
+Textos|ui.vibration|en	Vibration
+Textos|ui.vibration|es	Vibración
+Textos|ui.on|en	On
+Textos|ui.on|es	Sí
+Textos|ui.off|en	Off
+Textos|ui.off|es	No
 Textos|tour.stamps|en	Push more buttons per press
 Textos|tour.stamps|es	Hunden más en cada toque
 Textos|tour.powers|en	Big hits that charge as you press

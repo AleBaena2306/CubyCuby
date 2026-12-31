@@ -7,10 +7,12 @@ namespace CubyCuby
 {
     /// Lo que se ve de cada habilidad y de los martillos: juguetes de Blender y luces planas sobre la cara.
     /// Las reglas ya han hundido los pulsadores; aqui solo se llega a la vez que ellos.
-    /// Los tamanos salen de «view» (CameraRig.Width), para que se vean igual de cerca que de lejos.
+    /// Todo tiene el tamano real de lo que golpea, sin depender de la camara: lo que cae sobre un pulsador mide lo que un pulsador
+    /// y lo demas sale del sello o de la zona que hunde.
     public class Effects : MonoBehaviour
     {
-        private const int MostHammers = 16, MostBolts = 14, MostTiles = 26, MostDrops = 24;
+        private const int MostHammers = 16, MostBolts = 40, MostTiles = 48, MostDrops = 24;
+        private const float HammerSize = 0.76f, BoltSize = 0.6f, TileSize = 0.74f;   // para que midan lo que un pulsador (0,72 de ancho)
         private const float Lean = 48f;   // lo plano que se tumba lo que esta de pie, para que la camara lo vea de frente
 
         private enum Kind { Strip, Ring, Tail }
@@ -58,12 +60,12 @@ namespace CubyCuby
 
         // ---------- Martillos ----------
 
-        public void Hammer(FaceView face, int cell, float delay, float view)
+        public void Hammer(FaceView face, int cell, float delay)
         {
             if (hammers >= MostHammers) return;
             hammers++;
             int side = face.Face.Side;
-            float size = Mathf.Max(1.3f, view * 0.085f), x = cell % side + 0.5f, y = cell / side + 0.5f, strike = Game.HammerSwing;
+            float size = HammerSize, x = cell % side + 0.5f, y = cell / side + 0.5f, strike = Game.HammerSwing;
             Quaternion yaw = Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(-32f, 32f));
             Vector3 grip = yaw * HammerGrip * size;
             bool struck = false;
@@ -72,39 +74,39 @@ namespace CubyCuby
                 float angle = s < strike * 0.55f ? Mathf.Lerp(-30f, -78f, Ease(s / (strike * 0.55f)))
                     : s < strike ? Mathf.Lerp(-78f, 0f, Square((s - strike * 0.55f) / (strike * 0.45f)))
                     : -13f * Mathf.Sin(Mathf.Clamp01((s - strike) / 0.16f) * Mathf.PI);
-                act.Body.localPosition = At(face, x, y, 0.1f) + grip;
+                act.Body.localPosition = At(face, x, y, 0.3f * (1f - Mathf.Clamp01((s - strike) / 0.08f))) + grip;
                 act.Body.localRotation = yaw * Quaternion.Euler(angle, 0f, 0f);
                 act.Body.localScale = Vector3.one * size * InOut(s, 0.08f, strike + 0.2f, strike + 0.32f);
                 if (struck || s < strike) return;
                 struck = true;
                 Struck?.Invoke(0f);
             }, () => hammers--);
-            Ring(face, x, y, size * 0.3f, size * 1.1f, delay, 0.26f, White);
+            Ring(face, x, y, size * 0.4f, size * 0.9f, delay, 0.24f, White);
         }
 
         // ---------- Habilidades ----------
 
-        public void Power(PowerShot shot, FaceView face, float view)
+        public void Power(PowerShot shot, FaceView face)
         {
             float x = shot.X + 0.5f, y = shot.Y + 0.5f;
-            Ring(face, x, y, shot.Side * 0.4f, shot.Side * 1.1f + view * 0.16f, 0f, 0.42f, ColorOf(shot.Id));
+            Ring(face, x, y, shot.Side * 0.4f, shot.Side * 2.2f + 1f, 0f, 0.42f, ColorOf(shot.Id));
             switch (shot.Id)
             {
-                case "cruz": Cross(shot, face, view, x, y); break;
-                case "rayos": Bolts(shot, face, view); break;
-                case "giro": Spin(shot, face, view, x, y); break;
-                case "domino": Tiles(shot, face, view); break;
-                case "pelota": Ball(shot, face, view, x, y); break;
-                case "rodillo": Roller(shot, face, view); break;
-                case "fiebre": for (int i = 0; i < 9; i++) Flame(face, x, y, i * 40f, Mathf.Max(shot.Side * 0.8f, view * 0.17f), view * 0.075f, i * 0.02f, 0.75f); break;
-                case "lluvia": Cloud(shot, face, view, x, y); break;
+                case "cruz": Cross(shot, face, x, y); break;
+                case "rayos": Bolts(shot, face); break;
+                case "giro": Spin(shot, face, x, y); break;
+                case "domino": Tiles(shot, face); break;
+                case "pelota": Ball(shot, face, x, y); break;
+                case "rodillo": Roller(shot, face); break;
+                case "fiebre": for (int i = 0; i < 9; i++) Flame(face, x, y, i * 40f, shot.Side * 1.3f, Mathf.Max(0.7f, shot.Side * 0.5f), i * 0.02f, 0.75f); break;
+                case "lluvia": Cloud(shot, face, x, y); break;
             }
         }
 
         /// Cuatro flechas que salen del sello por los brazos de la cruz.
-        private void Cross(PowerShot shot, FaceView face, float view, float x, float y)
+        private void Cross(PowerShot shot, FaceView face, float x, float y)
         {
-            float size = Mathf.Max((float)shot.Width * 0.9f, view * 0.09f), far = Mathf.Max((float)shot.Reach, view * 0.22f) + size * 0.5f;
+            float size = (float)shot.Width * 0.9f, far = (float)shot.Reach + size * 0.5f;
             for (int i = 0; i < 4; i++)
             {
                 Quaternion turn = Quaternion.Euler(0f, 0f, i * 90f);
@@ -129,9 +131,9 @@ namespace CubyCuby
         }
 
         /// Rayos de plastico que se clavan en los pulsadores.
-        private void Bolts(PowerShot shot, FaceView face, float view)
+        private void Bolts(PowerShot shot, FaceView face)
         {
-            float size = Mathf.Max(1.4f, view * 0.075f);
+            float size = BoltSize;
             Quaternion lean = Quaternion.Euler(Lean, 0f, 0f);
             foreach (var (px, py, delay) in Some(shot.Points, MostBolts))
             {
@@ -140,21 +142,21 @@ namespace CubyCuby
                 Toy(face, "Fx_rayo", delay - Game.BoltFall, 0.46f, (act, s) =>
                 {
                     float fall = 1f - Mathf.Clamp01(s / Game.BoltFall);
-                    act.Body.localPosition = At(face, x, y, 0.1f) + lean * Vector3.back * size * 5f * fall;
+                    act.Body.localPosition = At(face, x, y, 0.1f) + lean * Vector3.back * size * 7f * fall;
                     act.Body.localRotation = Quaternion.Euler(0f, 0f, 14f * Mathf.Sin(s * 55f) * Mathf.Clamp01(1f - s / 0.3f) * (1f - fall)) * lean;
                     act.Body.localScale = Vector3.one * size * InOut(s, 0.03f, 0.3f, 0.46f);
                     if (struck || fall > 0f) return;
                     struck = true;
                     Struck?.Invoke(1f);
                 });
-                Ring(face, x, y, size * 0.2f, size * 1.7f, delay, 0.32f, Blue);
+                Ring(face, x, y, size * 0.5f, size * 1.6f, delay, 0.3f, Blue);
             }
         }
 
         /// La cola de luz que deja el sello al dar la vuelta.
-        private void Spin(PowerShot shot, FaceView face, float view, float x, float y)
+        private void Spin(PowerShot shot, FaceView face, float x, float y)
         {
-            float size = Mathf.Max((float)shot.Reach * 3.2f, view * 0.46f);
+            float size = (float)shot.Reach * 3.2f;
             Light(face, Kind.Tail, Pink, 0.07f, 0.72f, (act, s) =>
             {
                 act.Body.localPosition = At(face, x, y, 0.5f);
@@ -167,10 +169,10 @@ namespace CubyCuby
         }
 
         /// Fichas que se levantan y caen hacia fuera, en el orden de la cadena.
-        private void Tiles(PowerShot shot, FaceView face, float view)
+        private void Tiles(PowerShot shot, FaceView face)
         {
             if (shot.Points.Count == 0) return;
-            float size = Mathf.Max(1f, view * 0.065f);
+            float size = TileSize;
             var (sx, sy, _) = shot.Points[0];
             foreach (var (px, py, delay) in Some(shot.Points, MostTiles))
             {
@@ -186,9 +188,9 @@ namespace CubyCuby
         }
 
         /// Una pelota de playa que bota de un sitio a otro.
-        private void Ball(PowerShot shot, FaceView face, float view, float x, float y)
+        private void Ball(PowerShot shot, FaceView face, float x, float y)
         {
-            float radius = Mathf.Max((float)shot.Width * 0.5f, view * 0.06f), last = shot.Points[shot.Points.Count - 1].delay;
+            float radius = (float)shot.Width * 0.5f, last = shot.Points[shot.Points.Count - 1].delay;
             int next = 0;
             Toy(face, "Fx_pelota", 0f, last + 0.34f, (act, s) =>
             {
@@ -206,10 +208,10 @@ namespace CubyCuby
         }
 
         /// Un rodillo hinchable que cruza el tono y deja una franja de luz.
-        private void Roller(PowerShot shot, FaceView face, float view)
+        private void Roller(PowerShot shot, FaceView face)
         {
             Tone tone = shot.Tone;
-            float wide = Mathf.Max((float)shot.Width, view * 0.12f), radius = Mathf.Max(0.8f, Mathf.Max(view * 0.05f, wide * 0.16f)), y = shot.Y + 0.5f, seconds = (float)Game.RollSeconds;
+            float wide = (float)shot.Width, radius = Mathf.Max(0.45f, wide * 0.3f), y = shot.Y + 0.5f, seconds = (float)Game.RollSeconds;
             Toy(face, "Fx_rodillo", 0f, seconds + 0.16f, (act, s) =>
             {
                 float gone = tone.Width * s / seconds;
@@ -228,12 +230,12 @@ namespace CubyCuby
         }
 
         /// La nube de la que caen los sellos pequenos.
-        private void Cloud(PowerShot shot, FaceView face, float view, float x, float y)
+        private void Cloud(PowerShot shot, FaceView face, float x, float y)
         {
-            float size = view * 0.17f, last = shot.Points[shot.Points.Count - 1].delay;
+            float size = Mathf.Max(1.5f, shot.Side * 1.3f), last = shot.Points[shot.Points.Count - 1].delay;
             Toy(face, "Fx_nube", 0f, last + 0.35f, (act, s) =>
             {
-                act.Body.localPosition = At(face, x + Mathf.Sin(s * 7f) * size * 0.12f, y + view * 0.2f, size * (1.1f + 0.1f * Mathf.Sin(s * 11f)));
+                act.Body.localPosition = At(face, x + Mathf.Sin(s * 7f) * size * 0.12f, y + shot.Side * 1.6f, size * (1.1f + 0.1f * Mathf.Sin(s * 11f)));
                 act.Body.localRotation = Quaternion.Euler(Lean * 0.6f, 0f, 0f);
                 act.Body.localScale = Vector3.one * size * InOut(s, 0.14f, last + 0.15f, last + 0.35f);
             });
@@ -241,9 +243,9 @@ namespace CubyCuby
         }
 
         /// Llamas a los lados de cada sello mientras dura la fiebre.
-        public void Burn(FaceView face, int x, int y, int side, float view)
+        public void Burn(FaceView face, int x, int y, int side)
         {
-            float size = Mathf.Max(side * 0.3f, view * 0.05f);
+            float size = Mathf.Max(0.6f, side * 0.36f);
             for (int i = 0; i < 3; i++) Flame(face, x + side * 0.5f, y + side * 0.5f, 90f + i * 120f + UnityEngine.Random.Range(-30f, 30f), side * 0.55f + size * 0.4f, size, 0.04f, 0.4f);
         }
 
@@ -261,7 +263,7 @@ namespace CubyCuby
 
         // ---------- Otros avisos ----------
 
-        public void Clean(FaceView face, Vector2 place, int side, float view) => Ring(face, place.x, place.y, side * 0.5f, side * 0.9f + view * 0.08f, 0.07f, 0.34f, Gold);
+        public void Clean(FaceView face, Vector2 place, int side) => Ring(face, place.x, place.y, side * 0.5f, side * 1.5f, 0.07f, 0.34f, Gold);
 
         /// La ola del reventon: sale de la ultima pulsacion y llega hasta la otra punta del tono.
         public void Burst(FaceView face, Tone tone, Vector2 place, float seconds)

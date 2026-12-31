@@ -28,7 +28,7 @@ La primera vez que hay aire para comprar algo, `Tutorial` funde a negro y explic
 
 ## Efectos
 
-`Effects` dibuja los martillos y cada habilidad con juguetes de Blender (`Models/Fx_*`, editables en `Arte/CubyCuby_efectos.blend`) y luces planas (`Shaders/Brillo`). Las reglas avisan de qué ha pasado y dónde (`PowerShot`, `Hammered`). Los modelos se regeneran con `python3 Tools/arte.py efectos`.
+`Effects` dibuja los martillos y cada habilidad con juguetes de Blender (`Models/Fx_*`, editables en `Arte/CubyCuby_efectos.blend`) y luces planas (`Shaders/Brillo`). Todo mide lo mismo que aquello que golpea, sea cual sea el zoom. Las reglas avisan de qué ha pasado y dónde (`PowerShot`, `Hammered`). Los modelos se regeneran con `python3 Tools/arte.py efectos`.
 
 ## Versiones
 

@@ -201,6 +201,47 @@ namespace CubyCuby
         }
     }
 
+    /// Opciones: idioma, sonido, sonido de los martillos y vibracion.
+    public class Options
+    {
+        private const float Line = 150f;
+
+        private readonly Transform canvas;
+        private readonly (string key, Func<string> state, Func<bool> on, Action change)[] lines;
+        private RectTransform root;
+
+        public bool IsOpen => root != null;
+
+        public Options(Transform canvas, params (string key, Func<string> state, Func<bool> on, Action change)[] lines) { this.canvas = canvas; this.lines = lines; }
+
+        public void Open()
+        {
+            Close();
+            root = Ui.Rect("Opciones", canvas);
+            Ui.Stretch(root);
+            Image veil = Ui.Picture(root, null, new Color(0.1f, 0.12f, 0.25f, 0.6f), true);
+            Ui.Stretch(veil.rectTransform, -300f);
+            veil.gameObject.AddComponent<Button>().onClick.AddListener(Close);
+            Image box = Ui.Place(Ui.Panel(root, Ui.Paper, true), 0.5f, 0.5f, 0f, 0f, 940f, 400f + lines.Length * Line);
+            Ui.Across(Ui.Label(box.transform, Lang.Get("ui.options"), 76, Ui.Ink), 1f, -40f, 50f, 50f, 110f);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                var line = lines[i];
+                float y = -180f - i * Line;
+                Ui.Place(Ui.Label(box.transform, Lang.Get(line.key), 50, Ui.Ink), 0f, 1f, 40f, y, 500f, 120f);
+                bool on = line.on();
+                Ui.Place(Ui.Button(box.transform, line.state(), 48, on ? Ui.Green : Ui.Grey, Color.white, () => { line.change(); Open(); }, out _), 1f, 1f, -44f, y, 320f, 124f);
+            }
+            Ui.Place(Ui.Button(box.transform, Lang.Get("ui.close"), 52, Ui.Blue, Color.white, Close, out _), 0.5f, 0f, 0f, 46f, 520f, 136f);
+        }
+
+        public void Close()
+        {
+            if (root != null) UnityEngine.Object.Destroy(root.gameObject);
+            root = null;
+        }
+    }
+
     /// Aviso a pantalla completa: fin de la demo y fin del juego.
     public static class Notice
     {

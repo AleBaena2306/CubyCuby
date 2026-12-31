@@ -142,11 +142,34 @@ namespace CubyCuby
     public static class Shapes
     {
         private const int Size = 128, Radius = 44, Lip = 12;
-        private static Sprite round, puffy, circle, glow;
+        private static Sprite round, puffy, circle, glow, gear;
 
         public static Sprite Round => round != null ? round : round = Draw(0, Radius);
         public static Sprite Puffy => puffy != null ? puffy : puffy = Draw(Lip, Radius);
         public static Sprite Circle => circle != null ? circle : circle = Draw(0, Size / 2);
+
+        /// Rueda dentada de las opciones.
+        public static Sprite Gear
+        {
+            get
+            {
+                if (gear != null) return gear;
+                const int size = 128;
+                var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+                var pixels = new Color32[size * size];
+                for (int y = 0; y < size; y++)
+                    for (int x = 0; x < size; x++)
+                    {
+                        float u = x + 0.5f - size * 0.5f, v = y + 0.5f - size * 0.5f, far = Mathf.Sqrt(u * u + v * v);
+                        float tooth = Mathf.SmoothStep(0f, 1f, Mathf.Cos(Mathf.Atan2(v, u) * 8f) * 2.2f + 0.5f);
+                        float cover = Mathf.Clamp01(Mathf.Lerp(46f, 61f, tooth) - far + 0.5f) * Mathf.Clamp01(far - 20f + 0.5f);
+                        pixels[y * size + x] = new Color32(255, 255, 255, (byte)(cover * 255f));
+                    }
+                texture.SetPixels32(pixels);
+                texture.Apply(false, true);
+                return gear = Sprite.Create(texture, new Rect(0f, 0f, size, size), Vector2.one * 0.5f, 100f);
+            }
+        }
 
         /// Transparente en el centro y opaco en los bordes: para tenir la orilla de la pantalla.
         public static Sprite Glow
