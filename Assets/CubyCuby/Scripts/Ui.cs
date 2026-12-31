@@ -142,11 +142,33 @@ namespace CubyCuby
     public static class Shapes
     {
         private const int Size = 128, Radius = 44, Lip = 12;
-        private static Sprite round, puffy, circle;
+        private static Sprite round, puffy, circle, glow;
 
         public static Sprite Round => round != null ? round : round = Draw(0, Radius);
         public static Sprite Puffy => puffy != null ? puffy : puffy = Draw(Lip, Radius);
         public static Sprite Circle => circle != null ? circle : circle = Draw(0, Size / 2);
+
+        /// Transparente en el centro y opaco en los bordes: para tenir la orilla de la pantalla.
+        public static Sprite Glow
+        {
+            get
+            {
+                if (glow != null) return glow;
+                const int size = 64;
+                var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+                var pixels = new Color32[size * size];
+                for (int y = 0; y < size; y++)
+                    for (int x = 0; x < size; x++)
+                    {
+                        float u = Mathf.Abs((x + 0.5f) / size * 2f - 1f), v = Mathf.Abs((y + 0.5f) / size * 2f - 1f);
+                        float edge = 1f - (1f - Mathf.Pow(u, 5f)) * (1f - Mathf.Pow(v, 7f));
+                        pixels[y * size + x] = new Color32(255, 255, 255, (byte)(edge * 255f));
+                    }
+                texture.SetPixels32(pixels);
+                texture.Apply(false, true);
+                return glow = Sprite.Create(texture, new Rect(0f, 0f, size, size), Vector2.one * 0.5f, 100f);
+            }
+        }
 
         private static Sprite Draw(int lip, int radius)
         {

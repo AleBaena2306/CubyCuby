@@ -19,6 +19,20 @@ namespace CubyCuby.Core
         public int Hints, Tutorial;   // lo ya explicado, un bit por cosa
     }
 
+    /// Una habilidad que acaba de saltar: lo que hace falta para dibujarla. Los tiempos son segundos desde ahora.
+    public sealed class PowerShot
+    {
+        public string Id;
+        public Face Face;
+        public Tone Tone;
+        /// Celda donde ha caido la pulsacion y lado del sello.
+        public int X, Y, Side;
+        /// Cruz: largo del brazo y ancho. Giro: radio. Rodillo: ancho. Fiebre: segundos.
+        public double Reach, Width, Seconds;
+        /// Celdas golpeadas de una en una (rayos, domino) o centros donde cae algo (pelota, lluvia), en orden, con su momento.
+        public readonly List<(int x, int y, float delay)> Points = new List<(int, int, float)>();
+    }
+
     /// Reglas del juego. No usa Unity: el mismo codigo lo juegan los bots de Tools/Bot.
     public sealed class Game
     {
@@ -33,8 +47,12 @@ namespace CubyCuby.Core
         public double Charge { get; private set; }
         public double Fever { get; private set; }
         public int Left { get; private set; }
+        /// Lo que tarda en bajar un martillo o en caer un rayo: el pulsador se hunde justo entonces.
+        public const float HammerSwing = 0.28f, BoltFall = 0.1f, DominoRise = 0.16f;
+        public const double RollSeconds = 0.8;
         private double hammers;
         private Tone target;
+        private int targetX, targetY;
 
         /// Un pulsador ha recibido un golpe: cara, celda, segundos hasta que se ve.
         public event Action<Face, int, float> Hit;
@@ -42,7 +60,9 @@ namespace CubyCuby.Core
         public event Action<Face, int, int, int, string, float, bool> Stamped;
         public event Action<Tone> ToneDone;
         public event Action<Face> FaceDone;
-        public event Action<string> PowerUsed;
+        public event Action<PowerShot> PowerUsed;
+        /// Un martillo va a golpear: cara, celda, segundos hasta el golpe.
+        public event Action<Face, int, float> Hammered;
         /// Aire ganado por una pulsacion, y si ha sido un golpe limpio.
         public event Action<double, bool> Earned;
 
@@ -120,15 +140,33 @@ namespace CubyCuby.Core
             Fever = Math.Max(0, Fever - seconds);
             double rate = Upgrade("martillos");
             if (rate <= 0 || target == null) return;
-            if (target.Done) target = target.Face.Next();
+            if (target.Done)
+            {
+                target = target.Face.Next();
+                if (target != null) { targetX = target.X + Math.Min(target.Width, 40) / 2; targetY = target.Y + Math.Min(target.Height, 40) / 2; }
+            }
             if (target == null) return;
             hammers += rate * seconds;
             int count = (int)hammers;
             if (count == 0) return;
             hammers -= count;
             Tone tone = target;
-            RandomHits(tone, count, Strength, 1, 0.1f);
-            CheckBurst(tone, tone.X + tone.Width / 2, tone.Y + tone.Height / 2);
+            // Cerca de donde se pulsa, para que se vean trabajar; si ahi no queda nada, en cualquier sitio del tono.
+            int reach = Reach(Stamp(out _).Side);
+            Collect(tone, targetX - reach, targetY - reach, targetX + reach, targetY + reach);
+            if (pool.Count < count) Collect(tone);
+            RandomHits(tone, count, Strength, 1, HammerSwing, 0.12f, (cell, delay) => Hammered?.Invoke(tone.Face, cell, delay));
+            CheckBurst(tone, targetX, targetY);
+        }
+
+        /// Hasta donde caen, alrededor de la pulsacion, los martillos, la pelota y la lluvia: lo que suele verse en pantalla.
+        private static int Reach(int side) => Math.Max(5, (int)Math.Round(side * Sheet.Setting("Martillos.Alcance")));
+
+        /// Un sitio al azar para algo de lado «small», cerca de «near» y dentro de [from, from + length).
+        private int Spot(int near, int reach, int from, int length, int small)
+        {
+            int most = Math.Max(from, from + length - small), low = Clamp(near - reach - small / 2, from, most), high = Clamp(near + reach - small / 2, from, most);
+            return Random.Next(low, high + 1);
         }
 
         // ---------- Pulsar ----------
@@ -169,7 +207,7 @@ namespace CubyCuby.Core
 
             Tone tone = face.ToneAt(Clamp(x, 0, face.Side - 1), Clamp(y, 0, face.Side - 1));
             if (tone.Done) tone = face.Next();
-            if (tone != null) target = tone;
+            if (tone != null) { target = tone; targetX = x; targetY = y; }
             Save.Presses++;
             Save.Face = face.Index;
             LastWait = Cooldown = Wait;
@@ -224,12 +262,14 @@ namespace CubyCuby.Core
             string id = Save.Power;
             double power = PowerAt(id, PowerLevel(id));
             int side = mask.Side, done = 0;
-            PowerUsed?.Invoke(id);
+            var shot = new PowerShot { Id = id, Face = face, Tone = tone, X = cx, Y = cy, Side = side };
             switch (id)
             {
                 case "cruz":
                 {
                     int width = Math.Max(1, (int)Math.Round(side * Sheet.Setting("Habilidades.CruzAncho"))), reach = (int)Math.Round(power) + side / 2, low = -(width / 2);
+                    shot.Reach = reach;
+                    shot.Width = width;
                     for (int along = -reach; along <= reach; along++)
                         for (int across = low; across < low + width; across++)
                         {
@@ -239,18 +279,22 @@ namespace CubyCuby.Core
                         }
                     break;
                 }
-                case "rayos": RandomHits(tone, (int)Math.Round(power), strength, airTimes, 0.25f); break;
+                case "rayos":
+                    Collect(tone);
+                    RandomHits(tone, (int)Math.Round(power), strength, airTimes, BoltFall, 0.3f, (cell, delay) => shot.Points.Add((cell % face.Side, cell / face.Side, delay)));
+                    break;
                 case "giro":
                 {
                     double radius = Math.Max(0.6, power * side);
                     int reach = (int)Math.Ceiling(radius);
+                    shot.Reach = radius;
                     Stamped?.Invoke(face, cx - side / 2, cy - side / 2, side, shape, 0f, true);
                     for (int dy = -reach; dy <= reach; dy++)
                         for (int dx = -reach; dx <= reach; dx++)
                             if (dx * dx + dy * dy <= radius * radius) done += One(face, cx + dx, cy + dy, strength, (float)((Math.Atan2(dy, dx) / Math.PI + 1) * 0.2));
                     break;
                 }
-                case "domino": done += Chain(face, tone, cx, cy, (int)Math.Round(power), strength); break;
+                case "domino": done += Chain(face, tone, cx, cy, (int)Math.Round(power), strength, shot.Points); break;
                 case "pelota":
                 case "lluvia":
                 {
@@ -261,9 +305,11 @@ namespace CubyCuby.Core
                     int times = (int)Math.Round(power);
                     for (int i = 0; i < times; i++)
                     {
-                        int x = tone.X + Random.Next(Math.Max(1, tone.Width - small + 1)), y = tone.Y + Random.Next(Math.Max(1, tone.Height - small + 1));
-                        float delay = 0.08f + i * (ball ? 0.13f : 0.6f / times);
-                        Stamped?.Invoke(face, x, y, small, form, delay, false);
+                        int x = Spot(cx, Reach(side), tone.X, tone.Width, small), y = Spot(cy, Reach(side), tone.Y, tone.Height, small);
+                        float delay = ball ? 0.22f + i * 0.22f : 0.2f + i * 0.6f / times;
+                        shot.Points.Add((x + small / 2, y + small / 2, delay));
+                        shot.Width = small;
+                        if (!ball) Stamped?.Invoke(face, x, y, small, form, delay, false);
                         done += Apply(face, x, y, stamp, strength, (a, b) => delay, out _);
                     }
                     break;
@@ -271,14 +317,16 @@ namespace CubyCuby.Core
                 case "rodillo":
                 {
                     int width = Math.Max(1, (int)Math.Round(power));
+                    shot.Width = width;
                     for (int x = tone.X; x < tone.X + tone.Width; x++)
-                        for (int y = cy - width / 2; y < cy - width / 2 + width; y++) done += One(face, x, y, strength, (x - tone.X) * 0.5f / tone.Width);
+                        for (int y = cy - width / 2; y < cy - width / 2 + width; y++) done += One(face, x, y, strength, (float)((x + 0.5 - tone.X) * RollSeconds / tone.Width));
                     break;
                 }
-                case "fiebre": Fever = power; Cooldown = Math.Min(Cooldown, Wait); break;
+                case "fiebre": shot.Seconds = Fever = power; Cooldown = Math.Min(Cooldown, Wait); break;
                 default: throw new InvalidOperationException("Habilidad desconocida en la hoja: " + id);
             }
             Pay(face, done, airTimes);
+            PowerUsed?.Invoke(shot);
         }
 
         private int One(Face face, int x, int y, double strength, float delay)
@@ -290,30 +338,37 @@ namespace CubyCuby.Core
 
         private readonly List<int> pool = new List<int>();
 
-        private void Collect(Tone tone)
+        private void Collect(Tone tone) => Collect(tone, tone.X, tone.Y, tone.X + tone.Width - 1, tone.Y + tone.Height - 1);
+
+        /// Los pulsadores del tono que siguen fuera, dentro de un rectangulo.
+        private void Collect(Tone tone, int left, int bottom, int right, int top)
         {
             pool.Clear();
-            for (int y = tone.Y; y < tone.Y + tone.Height; y++)
-                for (int x = tone.X, cell = y * tone.Face.Side + tone.X; x < tone.X + tone.Width; x++, cell++)
+            left = Math.Max(left, tone.X);
+            right = Math.Min(right, tone.X + tone.Width - 1);
+            for (int y = Math.Max(bottom, tone.Y); y <= Math.Min(top, tone.Y + tone.Height - 1); y++)
+                for (int x = left, cell = y * tone.Face.Side + left; x <= right; x++, cell++)
                     if (tone.Face.Health[cell] > 0) pool.Add(cell);
         }
 
-        private void RandomHits(Tone tone, int count, double strength, double airTimes, float spread)
+        /// Golpea al azar entre los que haya recogido Collect.
+        private void RandomHits(Tone tone, int count, double strength, double airTimes, float start, float spread, Action<int, float> seen)
         {
-            Collect(tone);
             count = Math.Min(count, pool.Count);
             int done = 0;
             for (int i = 0; i < count; i++)
             {
                 int pick = Random.Next(i, pool.Count);
                 (pool[i], pool[pick]) = (pool[pick], pool[i]);
-                if (Damage(tone.Face, pool[i], strength, (float)Random.NextDouble() * spread)) done++;
+                float delay = start + (float)Random.NextDouble() * spread;
+                if (Damage(tone.Face, pool[i], strength, delay)) done++;
+                seen(pool[i], delay);
             }
             Pay(tone.Face, done, airTimes);
         }
 
         /// Domino: empieza en el pulsador del tono mas cercano y sigue por los vecinos que quedan fuera.
-        private int Chain(Face face, Tone tone, int cx, int cy, int count, double strength)
+        private int Chain(Face face, Tone tone, int cx, int cy, int count, double strength, List<(int, int, float)> points)
         {
             Collect(tone);
             if (pool.Count == 0) return 0;
@@ -331,7 +386,9 @@ namespace CubyCuby.Core
             for (int step = 0; step < count && queue.Count > 0; step++)
             {
                 int cell = queue.Dequeue(), x = cell % face.Side, y = cell / face.Side;
-                if (Damage(face, cell, strength, step * 0.5f / count)) done++;
+                float delay = DominoRise + step * 0.6f / count;
+                if (Damage(face, cell, strength, delay)) done++;
+                points.Add((x, y, delay));
                 if (x > 0) Look(cell - 1);
                 if (x < face.Side - 1) Look(cell + 1);
                 if (y > 0) Look(cell - face.Side);

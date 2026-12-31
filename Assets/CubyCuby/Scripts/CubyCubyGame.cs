@@ -18,13 +18,14 @@ namespace CubyCuby
         private CapsGrid caps;
         private CameraRig rig;
         private StampView stamps;
+        private Effects effects;
         private Sfx sfx;
         private Hud hud;
         private Shop shop;
         private Tutorial tutorial;
         private RectTransform canvas;
         private float saveAt, hintAt, hintUntil, waitingUntil, landedAt;
-        private Vector2 waiting, lastPress;
+        private Vector2 waiting, lastPress, lastCell;
         private int taps, repeats, hintShown;
         private bool ready;
 
@@ -61,6 +62,7 @@ namespace CubyCuby
             FaceView start = cube.Faces[opened ? 6 : Mathf.Clamp(progress.Face, 0, Mathf.Min(5, cube.Faces.Count - 1))];
             caps = CapsGrid.Create(cube.transform);
             stamps = new GameObject("Sellos").AddComponent<StampView>();
+            effects = new GameObject("Efectos").AddComponent<Effects>();
             sfx = gameObject.AddComponent<Sfx>();
             sfx.Enabled = progress.Sound;
             Haptics.Enabled = progress.Vibration;
@@ -86,7 +88,10 @@ namespace CubyCuby
             game.Hit += (face, cell, delay) => cube.Faces[face.Index].Sink(cell, delay);
             game.Stamped += (face, x, y, side, shape, delay, spin) => stamps.Add(cube.Faces[face.Index], x, y, side, shape, Model(shape), delay, spin);
             game.Earned += Earned;
-            game.PowerUsed += id => { sfx.Power(); rig.Shake(0.5f); };
+            game.Stamped += (face, x, y, side, shape, delay, spin) => { if (game.Fever > 0 && delay <= 0f && !spin) effects.Burn(cube.Faces[face.Index], x, y, side, rig.Width); };
+            game.Hammered += (face, cell, delay) => { if (Sees(face, cell)) effects.Hammer(cube.Faces[face.Index], cell, delay, rig.Width); };
+            game.PowerUsed += PowerUsed;
+            effects.Struck += size => { if (size <= 1f) sfx.Tick(); else { sfx.Press(size); rig.Shake(Mathf.Lerp(0.1f, 0.3f, size / 38f)); } };
             game.ToneDone += ToneDone;
             game.FaceDone += FaceDone;
             stamps.Landed += side => { if (Time.time - landedAt < 0.05f) return; landedAt = Time.time; rig.Shake(Mathf.Lerp(0.06f, 0.35f, side / 38f)); };
@@ -126,6 +131,7 @@ namespace CubyCuby
             FaceView face = rig.Face;
             if (!face.Raycast(rig.Camera.ScreenPointToRay(screen), out Vector2 cell) || !face.Contains(cell)) return true;   // fuera de la cara no hay nada que pulsar
             lastPress = screen;
+            lastCell = cell;
             int side = game.Stamp(out _).Side;
             if (!game.Press(face.Face, Mathf.FloorToInt(cell.x), Mathf.FloorToInt(cell.y))) return false;
             sfx.Press(side);
@@ -159,12 +165,32 @@ namespace CubyCuby
         private void Earned(double air, bool clean)
         {
             hud.Pop(lastPress, "+" + Lang.Number(air), clean ? Ui.Yellow : Color.white);
-            if (clean) sfx.Clean();
+            if (!clean) return;
+            sfx.Clean();
+            effects.Clean(rig.Face, lastCell, game.Stamp(out _).Side, rig.Width);
+        }
+
+        private void PowerUsed(PowerShot shot)
+        {
+            sfx.Power();
+            rig.Shake(0.5f);
+            Haptics.Pulse(35);
+            hud.Shout(Lang.Get("power." + shot.Id), Effects.ColorOf(shot.Id));
+            effects.Power(shot, cube.Faces[shot.Face.Index], rig.Width);
+        }
+
+        /// Un martillo que no cae en pantalla no se dibuja.
+        private bool Sees(Face face, int cell)
+        {
+            if (rig.Whole || face != rig.Face.Face) return false;
+            Vector3 place = rig.Camera.WorldToViewportPoint(rig.Face.WorldPoint(new Vector2(cell % face.Side + 0.5f, cell / face.Side + 0.5f)));
+            return place.x > -0.05f && place.x < 1.05f && place.y > 0.05f && place.y < 0.95f;
         }
 
         private void ToneDone(Tone tone)
         {
             cube.Faces[tone.Face.Index].MarkDone(tone);
+            if (tone.Face == rig.Face.Face) effects.Burst(rig.Face, tone, lastCell, (float)Sheet.Setting("Reventon.Segundos"));
             Sheet.Parse(tone.PrizeValue, out double value);
             string prize = tone.Prize switch
             {

@@ -149,6 +149,12 @@ Ajustes|Ayudas.Duracion|Valor	3
 Ajustes|Ayudas.Duracion|Fábrica	3
 Ajustes|Ayudas.Duracion|Mínimo	0.5
 Ajustes|Ayudas.Duracion|Máximo	60
+Ajustes|Martillos.Alcance|Grupo	Martillos
+Ajustes|Martillos.Alcance|Qué hace	Hasta dónde caen los martillos, la pelota y la lluvia alrededor de la última pulsación, en lados del sello (nunca menos de 5 pulsadores)
+Ajustes|Martillos.Alcance|Valor	3
+Ajustes|Martillos.Alcance|Fábrica	3
+Ajustes|Martillos.Alcance|Mínimo	0.5
+Ajustes|Martillos.Alcance|Máximo	50
 Ajustes|Tutorial.Oscuridad|Grupo	Tutorial
 Ajustes|Tutorial.Oscuridad|Qué hace	Cuánto se oscurece lo que no se explica (1 = negro del todo)
 Ajustes|Tutorial.Oscuridad|Valor	0.86

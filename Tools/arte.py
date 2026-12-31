@@ -1,4 +1,4 @@
-"""Modelos y muestras de estilo en Blender. Uso: python3 arte.py primer|cubo|sellos|exporta [muestras]"""
+"""Modelos y muestras de estilo en Blender. Uso: python3 arte.py primer|cubo|sellos|exporta|efectos [muestras]"""
 import bpy, bmesh, math, sys, random
 import numpy as np
 from shapely.geometry import Polygon, Point, box, LineString
@@ -190,21 +190,22 @@ if QUE == 'sellos':
     su = bpy.data.meshes.new('suelo'); su.from_pydata([(-60, -60, 0), (60, -60, 0), (60, 60, 0), (-60, 60, 0)], [], [(0, 1, 2, 3)]); obj('suelo', su, mat('suelo', 'DCEFFF', .6, brillo=0))
     luces(9, 13, .75, 'FFFFFF'); camara((0, -12, 18), (.05, -.1, .2), 64); render(AQUI + '/out/muestra_sellos.png', 1500, 1200)
 
+tri = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
+def une(raiz, tope):
+    hs = [h for h in bpy.data.objects if h.parent == raiz]; dg = bpy.context.evaluated_depsgraph_get(); bpy.context.view_layer.update(); L = []
+    for h in hs:
+        dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(h.evaluated_get(dg)); me.transform(raiz.matrix_world.inverted() @ h.matrix_world); q = bpy.data.objects.new(h.name + '_m', me); col.objects.link(q); L.append(q); n = tri(q); lim = tope if 'cuerpo' in h.name else 320
+        if n > lim:
+            d = q.modifiers.new('d', 'DECIMATE'); d.ratio = lim / n; me2 = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get())); q.modifiers.clear(); q.data = me2
+    for h in hs: bpy.data.objects.remove(h)
+    bpy.ops.object.select_all(action='DESELECT')
+    for q in L: q.select_set(True)
+    bpy.context.view_layer.objects.active = L[0]; bpy.ops.object.join(); o = L[0]; nom = raiz.name; bpy.data.objects.remove(raiz); o.name = nom
+    for p in o.data.polygons: p.use_smooth = True
+    return o
+
 if QUE == 'exporta':         # piezas para Unity: un FBX por pieza y un .blend con todo
     import os; S = AQUI + '/out/CubyCuby_Arte'; os.makedirs(S + '/FBX', exist_ok=True)
-    tri = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
-    def une(raiz, tope):
-        hs = [h for h in bpy.data.objects if h.parent == raiz]; dg = bpy.context.evaluated_depsgraph_get(); bpy.context.view_layer.update(); L = []
-        for h in hs:
-            dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(h.evaluated_get(dg)); me.transform(raiz.matrix_world.inverted() @ h.matrix_world); q = bpy.data.objects.new(h.name + '_m', me); col.objects.link(q); L.append(q); n = tri(q); lim = tope if 'cuerpo' in h.name else 320
-            if n > lim:
-                d = q.modifiers.new('d', 'DECIMATE'); d.ratio = lim / n; me2 = bpy.data.meshes.new_from_object(q.evaluated_get(bpy.context.evaluated_depsgraph_get())); q.modifiers.clear(); q.data = me2
-        for h in hs: bpy.data.objects.remove(h)
-        bpy.ops.object.select_all(action='DESELECT')
-        for q in L: q.select_set(True)
-        bpy.context.view_layer.objects.active = L[0]; bpy.ops.object.join(); o = L[0]; nom = raiz.name; bpy.data.objects.remove(raiz); o.name = nom
-        for p in o.data.polygons: p.use_smooth = True
-        return o
     piezas = [obj('Pulsador_cerca', tapa(16, 3), mat('Pulsador', 'FFD75E', .2)), obj('Pulsador_lejos', tapa(8, 1), bpy.data.materials['Pulsador']), obj('Aro_cerca', aro(16, 4), mat('Aro', 'E0A81F', .35)), obj('Aro_lejos', aro(8, 2), bpy.data.materials['Aro'])]
     R = 1; pr = [(0, 0)] + [(R * (.9 + .1 * math.sin(math.pi * u / 8) ** .5), u / 8 * 4) for u in range(9)] + [(0, 4)]
     piezas += [obj('Tubo_tramo', torno('Tubo', pr, 20), mat('Lona_tubo', 'EFEBE4', .3)), obj('Bola_esquina', torno('Bola', [(0, -1.42)] + arco(0, 0, 1.42, -80, 80, 10) + [(0, 1.42)], 24), mat('Lona_bola', 'FF7A2F', .25))]
@@ -220,3 +221,79 @@ if QUE == 'exporta':         # piezas para Unity: un FBX por pieza y un .blend c
         print('PIEZA', o.name, tri(o), 'triangulos', [round(v, 2) for v in o.dimensions], len(o.data.materials), 'materiales')
     for i, o in enumerate(piezas): o.location = (i % 6 * 3.4, -(i // 6) * 5, 0)
     bpy.ops.wm.save_as_mainfile(filepath=S + '/CubyCuby_piezas.blend', compress=True)
+
+# ---------- Juguetes de las habilidades y de los martillos ----------
+# Convenio: la cara del cubo es el plano xy y z sale hacia fuera. La punta o la base que toca la cara esta en el origen.
+def junta(nombre, partes):
+    p = bpy.data.objects.new(nombre, None); col.objects.link(p)
+    for o in partes: o.parent = p
+    return une(p, 1400)
+def gajos(nombre, perfil, seg, colores, mats):
+    """Torno con los gajos de colores alternos."""
+    me = torno(nombre, perfil, seg); o = obj(nombre, me)
+    for h in colores: me.materials.append(mats[h])
+    n = seg // (len(colores) * max(1, seg // (len(colores) * 2)))
+    for f in me.polygons:
+        a = math.atan2(f.center.y, f.center.x) % (2 * math.pi); f.material_index = int(a / (2 * math.pi) * 8 + 1e-6) % len(colores)
+    return o
+def bola(nombre, r, pos, m, u=18, v=12):
+    t = bpy.data.meshes.new(nombre); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=u, v_segments=v, radius=r); bm.to_mesh(t); bm.free()
+    for q in t.polygons: q.use_smooth = True
+    o = obj(nombre, t, m); o.location = pos; return o
+def de_pie(o, y=0):
+    """Una silueta hecha en xy se pone de pie, mirando a la camara (-y)."""
+    o.rotation_euler.x = math.pi / 2; o.location.y = y; return o
+def juguetes():
+    from mathutils import Euler
+    M = lambda h, r=.28: mat('j' + h, h, r); C = {h: M(h) for h in ('E8384F', 'FFC629', '2FA4FF', 'FFFFFF', '35D07F', 'FF4F9A', 'FF7A2F', '2B2D52', 'FFF3C4')}; L = []
+    # Martillo de feria: cabeza de fuelle sobre el eje z y mango hacia -y.
+    fuelle = [(.36 + .07 * math.sin(math.pi * k / 4.5) ** 2, .34 + .52 * k / 18) for k in range(19)]
+    maza = lambda n, z0, z1: obj(n, torno(n, [(0, z0)] + [(.5 - .1 + .1 * math.cos(math.radians(a)), z0 + .1 + .1 * math.sin(math.radians(a))) for a in range(-90, 1, 18)] + [(.5 - .1 + .1 * math.cos(math.radians(a)), z1 - .1 + .1 * math.sin(math.radians(a))) for a in range(0, 91, 18)] + [(0, z1)], 20), C['E8384F'])
+    mango = obj('mango', torno('mango', [(0, .3), (.16, .3), (.16, 1.6), (.21, 1.66), (.21, 2.15), (0, 2.15)], 14), C['2FA4FF']); mango.rotation_euler.x = math.pi / 2; mango.location.z = .6
+    L.append(junta('Fx_martillo', [maza('cuerpo_m1', 0, .36), obj('cuerpo_fuelle', torno('fuelle', fuelle, 18), C['FFC629']), maza('cuerpo_m2', .84, 1.2), mango, bola('pomo', .29, (0, -2.2, .6), C['FFC629'], 14, 9)]))
+    # Rayo: la punta clavada en el pulsador.
+    r = Polygon([(0, 0), (.62, 1.3), (.2, 1.3), (.72, 2.7), (-.28, 2.7), (-.62, 1.0), (-.12, 1.0)]).buffer(-.05).buffer(.1, 6)
+    L.append(junta('Fx_rayo', [de_pie(obj('cuerpo_r', hinchado('r', r, .42, .14, 4), C['FFC629'])), de_pie(obj('rb', hinchado('rb', r.buffer(.07), .16, .06, 3), C['FFFFFF']))]))
+    # Pelota de playa, centrada.
+    p = gajos('cuerpo_pel', [(0, -1)] + [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in range(-78, 79, 12)] + [(0, 1)], 32, ['E8384F', 'FFFFFF', '2FA4FF', 'FFFFFF', 'FFC629', 'FFFFFF', '35D07F', 'FFFFFF'], C); p.rotation_euler = Euler((.5, .35, 0))
+    L.append(junta('Fx_pelota', [p]))
+    # Rodillo: cilindro tumbado sobre el eje y, de largo 1 y radio 1, centrado.
+    c = gajos('cuerpo_rod', [(0, -.5), (.6, -.5), (.9, -.485), (1, -.45), (1, .45), (.9, .485), (.6, .5), (0, .5)], 32, ['FF4F9A', 'FFFFFF'], C); c.rotation_euler.x = math.pi / 2
+    L.append(junta('Fx_rodillo', [c]))
+    # Ficha de domino de pie; cae hacia +y.
+    caja = lambda n, x0, x1, y0, y1, z0, z1, m, g: (lambda o: o)(cubo_blando(n, x0, x1, y0, y1, z0, z1, m, g))
+    pun = [(-.24, 1.5), (.24, 1.5), (0, 1.27), (-.24, 1.04), (.24, 1.04), (-.24, .56), (.24, .24)]
+    L.append(junta('Fx_domino', [caja('f', -.5, .5, -.17, .17, 0, 1.8, C['FFFFFF'], .1), caja('raya', -.38, .38, -.19, .19, .87, .93, C['FF4F9A'], .02)] + [bola(f'p{i}', .09, (x, y, z), C['2B2D52'], 8, 5) for i, (x, z) in enumerate(pun) for y in (-.16, .16)]))
+    # Nube.
+    L.append(junta('Fx_nube', [bola(f'n{i}', r_, q, C['FFFFFF']) for i, (r_, q) in enumerate([(.52, (0, 0, .5)), (.4, (-.55, .02, .4)), (.38, (.56, 0, .38)), (.3, (-.95, 0, .3)), (.28, (.95, 0, .28)), (.36, (-.22, .1, .78)), (.32, (.3, .05, .74))])]))
+    # Flecha tumbada que apunta a +y.
+    f = Polygon([(-.2, -.7), (.2, -.7), (.2, .05), (.55, .05), (0, .75), (-.55, .05), (-.2, .05)]).buffer(-.04).buffer(.1, 6); e = obj('cuerpo_fl', hinchado('fl', f, .5, .17, 4), C['35D07F']); e.location.z = .3; g = obj('fb', hinchado('fb', f.buffer(.07), .16, .06, 3), C['FFFFFF']); g.location.z = .3
+    L.append(junta('Fx_flecha', [e, g]))
+    # Llama de pie, con el corazon amarillo.
+    ll = lambda k: Polygon([(k * x, k * z) for x, z in [(0, 0), (.4, .06), (.66, .36), (.68, .74), (.5, 1.16), (.42, .92), (.3, 1.3), (.04, 1.95), (-.08, 1.5), (-.34, 1.12), (-.42, 1.36), (-.66, .86), (-.68, .4), (-.42, .07)]]).buffer(-.06 * k, 8).buffer(.16 * k, 10).buffer(-.05 * k, 8)
+    L.append(junta('Fx_llama', [de_pie(obj('cuerpo_l1', hinchado('l1', ll(1), .5, .19, 4), C['FF7A2F'])), de_pie(obj('cuerpo_l2', hinchado('l2', ll(.58), .3, .13, 4), C['FFC629']), -.2)]))
+    return L
+def cubo_blando(n, x0, x1, y0, y1, z0, z1, m, g):
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); me = bpy.data.meshes.new(n); bm.to_mesh(me); bm.free(); o = obj(n, me, m)
+    for v in me.vertices: v.co = (x0 if v.co.x < 0 else x1, y0 if v.co.y < 0 else y1, z0 if v.co.z < 0 else z1)
+    b = o.modifiers.new('b', 'BEVEL'); b.width = g; b.segments = 4
+    for p in me.polygons: p.use_smooth = True
+    return o
+
+if QUE == 'efectos':
+    S = AQUI + '/out/CubyCuby_Efectos'; os.makedirs(S + '/FBX', exist_ok=True); piezas = juguetes()
+    for o in piezas:
+        for k in o.data.materials: k.name = 'C_' + k['hex']
+    try: bpy.ops.preferences.addon_enable(module='io_scene_fbx')
+    except Exception as e: print('fbx', e)
+    import json; mallas = {}
+    for o in piezas:
+        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        bpy.ops.export_scene.fbx(filepath=f'{S}/FBX/{o.name}.fbx', use_selection=True, apply_scale_options='FBX_SCALE_ALL', bake_space_transform=True, object_types={'MESH'}, mesh_smooth_type='FACE', use_mesh_modifiers=True)
+        me = o.data; me.calc_loop_triangles(); co = [[round(c, 4) for c in v.co] for v in me.vertices]; print('PIEZA', o.name, tri(o), 'triangulos', [round(min(c[k] for c in co), 2) for k in range(3)], [round(max(c[k] for c in co), 2) for k in range(3)], len(me.materials), 'materiales')
+        mallas[o.name] = dict(v=co, n=[[round(c, 3) for c in v.normal] for v in me.vertices], m=[k['hex'] for k in me.materials], t=[[t.material_index] + list(t.vertices) for t in me.loop_triangles])
+    json.dump(mallas, open(S + '/mallas.json', 'w'))
+    for i, o in enumerate(piezas): o.location = ((i % 4 - 1.5) * 3.1, (1 - i // 4) * 3.6 - 1.2, 1 if o.name in ('Fx_pelota', 'Fx_rodillo') else 0)
+    bpy.ops.wm.save_as_mainfile(filepath=S + '/CubyCuby_efectos.blend', compress=True)
+    su = bpy.data.meshes.new('suelo'); su.from_pydata([(-60, -60, 0), (60, -60, 0), (60, 60, 0), (-60, 60, 0)], [], [(0, 1, 2, 3)]); obj('suelo', su, mat('suelo', 'DCEFFF', .6, brillo=0))
+    luces(9, 13, .75, 'FFFFFF'); camara((0, -14, 13), (0, .1, .6), 56); render(S + '/muestra.png', 1500, 1000)

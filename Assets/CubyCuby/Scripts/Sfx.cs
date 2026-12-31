@@ -33,6 +33,7 @@ namespace CubyCuby
             if (side >= 4f) Play(thud, Mathf.Lerp(0.2f, 0.7f, Mathf.InverseLerp(4f, 38f, side)), 1f);
         }
 
+        public void Tick() { if (Time.unscaledTime < nextPop) return; nextPop = Time.unscaledTime + 0.05f; Play(pop, 0.12f, 1.5f); }
         public void Clean() => Play(clean, 0.16f, 1f);
         public void Buy() => Play(buy, 0.35f, 1f);
         public void Done() => Play(done, 0.45f, 1f);

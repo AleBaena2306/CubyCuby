@@ -52,7 +52,7 @@ namespace CubyCuby
             return holder;
         }
 
-        private static Color NameColor(Material material)
+        public static Color NameColor(Material material)
         {
             string name = material != null ? material.name : "";
             int at = name.IndexOf("C_", System.StringComparison.Ordinal);

@@ -124,6 +124,7 @@ AJUSTES = [
  ('Partida', 'Partida.AireInicial', 'Aire con el que se empieza', 0, 0, 1e6),
  ('Ayudas', 'Ayudas.Espera', 'Segundos que pasan como mínimo entre una frase de ayuda y la siguiente', 120, 0, 3600),
  ('Ayudas', 'Ayudas.Duracion', 'Segundos que se ve cada frase de ayuda', 3, 0.5, 60),
+ ('Martillos', 'Martillos.Alcance', 'Hasta dónde caen los martillos, la pelota y la lluvia alrededor de la última pulsación, en lados del sello (nunca menos de 5 pulsadores)', 3, .5, 50),
  ('Tutorial', 'Tutorial.Oscuridad', 'Cuánto se oscurece lo que no se explica (1 = negro del todo)', .86, 0, 1),
  ('Tutorial', 'Tutorial.Fundido', 'Segundos que tarda el fundido a negro', .35, 0, 3),
 ]

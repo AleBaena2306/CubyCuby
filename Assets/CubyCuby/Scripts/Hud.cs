@@ -19,7 +19,9 @@ namespace CubyCuby
         private readonly List<(Text label, float born)> popups = new List<(Text, float)>();
         private readonly Text next, banner;
         private readonly RectTransform bannerBox;
-        private float bannerUntil;
+        private readonly Text shout;
+        private readonly Image heat;
+        private float shoutAt = -9f, bannerUntil;
         private double shownAir;
         private int nextPopup;
 
@@ -27,6 +29,12 @@ namespace CubyCuby
         {
             root = Ui.Rect("Marcador", canvas);
             Ui.Stretch(root);
+
+            // Los bordes de la pantalla arden durante la fiebre. Cuelga del lienzo entero, no de la zona segura.
+            heat = Ui.Picture(canvas.parent, Shapes.Glow, Color.clear);
+            heat.transform.SetAsFirstSibling();
+            Ui.Stretch(heat.rectTransform);
+            heat.gameObject.SetActive(false);
 
             for (int i = 0; i < Popups; i++)
             {
@@ -81,6 +89,12 @@ namespace CubyCuby
             Ui.Stretch(banner.rectTransform, 24f);
             banner.rectTransform.offsetMin = new Vector2(24f, 34f);
             bannerBox.gameObject.SetActive(false);
+
+            shout = Ui.Place(Ui.Label(root, "", 104, Color.white), 0.5f, 0f, 0f, 420f, 900f, 130f);
+            var edge = shout.gameObject.AddComponent<Outline>();
+            edge.effectColor = Ui.Ink;
+            edge.effectDistance = new Vector2(4f, -4f);
+            shout.gameObject.SetActive(false);
             Texts();
         }
 
@@ -114,7 +128,21 @@ namespace CubyCuby
             if (hasPower)
             {
                 power.text = Lang.Get("power." + game.Save.Power);
-                Ui.Fill(charge, game.Fever > 0 ? 1f : (float)game.ChargePart);
+                Ui.Fill(charge, game.Fever > 0 ? (float)(game.Fever / Game.PowerAt("fiebre", Math.Max(0, game.PowerLevel("fiebre")))) : (float)game.ChargePart);
+                float full = game.Fever > 0 ? 1f : Mathf.InverseLerp(0.75f, 1f, (float)game.ChargePart);
+                powerBox.localScale = Vector3.one * (1f + full * 0.05f * (1f + Mathf.Sin(Time.time * 14f)) + 0.25f * Mathf.Clamp01(1f - (Time.time - shoutAt) * 4f));   // late cuando esta a punto y salta al usarse
+            }
+            bool burning = game.Fever > 0 && !wholeCube;
+            heat.gameObject.SetActive(burning);
+            if (burning) heat.color = new Color(1f, 0.36f, 0.08f, Mathf.Clamp01((float)game.Fever * 2f) * (0.72f + 0.14f * Mathf.Sin(Time.time * 11f)));
+            if (shout.gameObject.activeSelf)
+            {
+                float age = Time.time - shoutAt;
+                if (age > 0.95f) shout.gameObject.SetActive(false);
+                shout.transform.localScale = Vector3.one * (age < 0.1f ? Mathf.Lerp(0.3f, 1.25f, age * 10f) : Mathf.Lerp(1.25f, 1f, (age - 0.1f) * 8f));
+                Color color = shout.color;
+                color.a = Mathf.Clamp01((0.95f - age) * 4f);
+                shout.color = color;
             }
             hintBox.gameObject.SetActive(hintKey != null);
             if (hintKey != null) hint.text = Lang.Get(hintKey);
@@ -150,6 +178,15 @@ namespace CubyCuby
             label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             label.rectTransform.anchoredPosition = place - root.rect.center + Vector2.up * 70f;
             label.gameObject.SetActive(true);
+        }
+
+        /// El nombre de la habilidad que salta, en grande sobre su barra.
+        public void Shout(string text, Color color)
+        {
+            shout.text = text;
+            shout.color = color;
+            shoutAt = Time.time;
+            shout.gameObject.SetActive(true);
         }
 
         public void Banner(string text, Color color)

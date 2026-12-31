@@ -26,6 +26,10 @@ La primera vez que hay aire para comprar algo, `Tutorial` funde a negro y explic
 - `Tools/Bot`: juega la partida entera con las mismas reglas (`dotnet run -c Release --project Tools/Bot -- 3`, y `demo` para la demo).
 - `Tools/*.py`: cifras de fábrica (`datos.py`), Excel (`excel.py`), siluetas (`formas.py`), modelos de Blender (`arte.py`).
 
+## Efectos
+
+`Effects` dibuja los martillos y cada habilidad con juguetes de Blender (`Models/Fx_*`, editables en `Arte/CubyCuby_efectos.blend`) y luces planas (`Shaders/Brillo`). Las reglas avisan de qué ha pasado y dónde (`PowerShot`, `Hammered`). Los modelos se regeneran con `python3 Tools/arte.py efectos`.
+
 ## Versiones
 
 Demo gratuita con el primer color y versión completa de pago, como Lacre. El símbolo `CUBYCUBY_COMPLETO` compila la completa. Precio de la completa: 1,99 €. La tienda todavía no está conectada.
