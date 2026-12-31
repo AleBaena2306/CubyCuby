@@ -31,6 +31,9 @@ namespace CubyCuby
 
         public bool IsOpen => tab >= 0;
 
+        /// Fila del siguiente sello mientras la lista de sellos esta abierta.
+        public Transform NextStamp { get; private set; }
+
         public Shop(Transform canvas, Game game, Action bought)
         {
             this.game = game;
@@ -62,7 +65,7 @@ namespace CubyCuby
 
         public void Close() => tab = -1;
 
-        private void Open(int index)
+        public void Open(int index)
         {
             tab = index;
             sheet.gameObject.SetActive(true);
@@ -87,7 +90,8 @@ namespace CubyCuby
                 string about = level < most ? Lang.Get("effect.side", game.BaseSide, game.BaseSide + step) : Lang.Get("effect.size", game.BaseSide);
                 return (Lang.Get("stamp." + id) + Level(level, most), about, Price(game.StampLevelCost), game.Save.Air >= game.StampLevelCost && game.StampLevelCost >= 0, false);
             }, () => game.BuyStampLevel());
-            if (game.NextStampCost >= 0) Add(() =>
+            NextStamp = null;
+            if (game.NextStampCost >= 0) NextStamp = Add(() =>
             {
                 if (game.NextStampCost < 0) return ("", "", "", false, false);
                 string next = Sheet.Rows("Sellos")[game.Save.Stamp + 1];
@@ -151,7 +155,7 @@ namespace CubyCuby
         private static string Level(int level, int most) => most == 0 ? "" : "  " + Lang.Get("ui.level", level, most);
         private static string Price(double cost) => cost < 0 ? Lang.Get("ui.max") : Lang.Number(cost);
 
-        private void Add(Func<(string, string, string, bool, bool)> read, Func<bool> act)
+        private Transform Add(Func<(string, string, string, bool, bool)> read, Func<bool> act)
         {
             Image back = Ui.Across(Ui.Panel(list, Ui.Soft), 1f, -rows.Count * Line, 4f, 4f, Line - 16f);
             var row = new Row { Object = back.gameObject, Back = back, Read = read };
@@ -159,6 +163,7 @@ namespace CubyCuby
             row.About = Ui.Across(Ui.Label(back.transform, "", 34, new Color(0.17f, 0.18f, 0.32f, 0.8f)), 1f, -74f, 26f, 330f, 84f);
             row.Button = Ui.Place(Ui.Button(back.transform, "", 44, Ui.Green, Color.white, () => { if (act()) { bought(); Read(); } }, out row.Price), 1f, 0.5f, -22f, 4f, 290f, 126f);
             rows.Add(row);
+            return back.transform;
         }
 
         private void Read()

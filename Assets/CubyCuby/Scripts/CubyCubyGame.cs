@@ -10,7 +10,8 @@ namespace CubyCuby
     {
         private const float SaveEvery = 12f;
         private const float Patience = 0.25f;   // un toque que llega antes de tiempo se guarda este rato
-        private static readonly string[] Hints = { "hint.tap", "hint.buy", "hint.repeat", "hint.move", "hint.pinch" };
+        private static readonly string[] Hints = { "hint.tap", "hint.repeat", "hint.move", "hint.pinch" };
+        private const int TapHint = 0, RepeatHint = 1, MoveHint = 2, PinchHint = 3;
 
         private Game game;
         private CubeView cube;
@@ -20,10 +21,11 @@ namespace CubyCuby
         private Sfx sfx;
         private Hud hud;
         private Shop shop;
+        private Tutorial tutorial;
         private RectTransform canvas;
-        private float saveAt, hintSince, waitingUntil, landedAt;
+        private float saveAt, hintAt, hintUntil, waitingUntil, landedAt;
         private Vector2 waiting, lastPress;
-        private int hintPresses;
+        private int taps, repeats, hintShown;
         private bool ready;
 
         /// Version completa: por simbolo de compilacion o, en el editor, desde el menu CUBYCUBY > Partida.
@@ -71,13 +73,15 @@ namespace CubyCuby
             Ui.Clicked = sfx.Buy;
             hud = new Hud(canvas, tab => shop.Toggle(tab), ToggleWhole, NextTone, NextLanguage);
             shop = new Shop(canvas, game, Bought);
+            tutorial = Tutorial.Create(canvas);
+            if (progress.Stamp > 0) progress.Tutorial = Tutorial.Shops | Tutorial.FirstStamp;   // partidas anteriores al tutorial
 
             var gestures = gameObject.AddComponent<Gestures>();
             gestures.Tapped += Tap;
             gestures.Repeated += Repeat;
-            gestures.Dragged += (from, to) => { rig.Drag(from, to); if (Hint == "hint.move") NextHint(); };
+            gestures.Dragged += (from, to) => { if (tutorial.Active) return; rig.Drag(from, to); Learn(MoveHint); };
             gestures.Held += rig.Hold;
-            gestures.Pinched += ratio => rig.Pinch(ratio);
+            gestures.Pinched += ratio => { if (tutorial.Active) return; rig.Pinch(ratio); Learn(PinchHint); };
 
             game.Hit += (face, cell, delay) => cube.Faces[face.Index].Sink(cell, delay);
             game.Stamped += (face, x, y, side, shape, delay, spin) => stamps.Add(cube.Faces[face.Index], x, y, side, shape, Model(shape), delay, spin);
@@ -86,7 +90,7 @@ namespace CubyCuby
             game.ToneDone += ToneDone;
             game.FaceDone += FaceDone;
             stamps.Landed += side => { if (Time.time - landedAt < 0.05f) return; landedAt = Time.time; rig.Shake(Mathf.Lerp(0.06f, 0.35f, side / 38f)); };
-            hintSince = Time.time;
+            hintAt = Time.time + ((progress.Hints & 1 << TapHint) == 0 ? 1f : (float)Sheet.Setting("Ayudas.Espera"));
             ready = true;
         }
 
@@ -104,6 +108,7 @@ namespace CubyCuby
 
         private void Tap(Vector2 screen)
         {
+            if (tutorial.Active) return;
             if (shop.IsOpen) { shop.Close(); return; }
             if (!rig.Settled) return;
             if (rig.Whole) { Choose(screen); return; }
@@ -112,8 +117,8 @@ namespace CubyCuby
 
         private void Repeat(Vector2 screen)
         {
-            if (shop.IsOpen || rig.Whole || !rig.Settled) return;
-            if (TryPress(screen) && Hint == "hint.repeat" && ++hintPresses > 4) NextHint();
+            if (tutorial.Active || shop.IsOpen || rig.Whole || !rig.Settled) return;
+            if (TryPress(screen) && ++repeats > 4) Learn(RepeatHint);
         }
 
         private bool TryPress(Vector2 screen)
@@ -125,7 +130,7 @@ namespace CubyCuby
             if (!game.Press(face.Face, Mathf.FloorToInt(cell.x), Mathf.FloorToInt(cell.y))) return false;
             sfx.Press(side);
             Haptics.Pulse(side < 5 ? 10 : 18);
-            if (Hint == "hint.tap" && ++hintPresses >= 4) NextHint();
+            if (++taps >= 4) Learn(TapHint);
             return true;
         }
 
@@ -232,26 +237,69 @@ namespace CubyCuby
             Store();
         }
 
-        private void Bought()
-        {
-            rig.Frame(game.Stamp(out _).Side, false);
-            if (Hint == "hint.buy") NextHint();
-        }
+        private void Bought() => rig.Frame(game.Stamp(out _).Side, false);
 
         // ---------- Ayudas ----------
 
-        private string Hint => game.Save.Hint < Hints.Length ? Hints[game.Save.Hint] : null;
-
-        private void NextHint() { game.Save.Hint++; hintPresses = 0; hintSince = Time.time; }
-
-        private string VisibleHint(bool[] affordable)
+        /// La partida ya sabe esto: no hace falta decirlo, y si se estaba diciendo, se quita.
+        private void Learn(int hint)
         {
-            string hint = Hint;
-            if (hint == null || shop.IsOpen) return null;
-            if (hint == "hint.pinch" && rig.Whole) { NextHint(); return null; }
-            if (hint == "hint.buy" && !affordable[0] && !affordable[1] && !affordable[2]) return null;
-            if ((hint == "hint.move" || hint == "hint.pinch") && Time.time - hintSince > 25f) { NextHint(); return null; }
-            return Time.time - hintSince < 1f ? null : hint;
+            game.Save.Hints |= 1 << hint;
+            if (hint == hintShown) hintUntil = 0f;
+        }
+
+        /// Frases cortas de una en una: cada una dura unos segundos y hasta la siguiente pasan minutos (hoja: Ayudas).
+        private string VisibleHint()
+        {
+            if (shop.IsOpen || tutorial.Active) return null;
+            if (Time.time < hintUntil) return Hints[hintShown];
+            if (Time.time < hintAt || rig.Whole || hud.HasBanner) return null;
+            for (int i = 0; i < Hints.Length; i++)
+            {
+                if ((game.Save.Hints & 1 << i) != 0) continue;
+                hintShown = i;
+                hintUntil = Time.time + (float)Sheet.Setting("Ayudas.Duracion");
+                hintAt = Time.time + (float)Sheet.Setting("Ayudas.Espera");
+                if (i != TapHint) game.Save.Hints |= 1 << i;   // cada una sale una vez; la de tocar insiste hasta que se toca
+                return Hints[i];
+            }
+            return null;
+        }
+
+        // ---------- Tutorial ----------
+
+        /// La primera vez que hay aire para algo, explica en que se gasta; la primera vez que llega para un sello, lleva a comprarlo.
+        private void Teach(bool[] affordable)
+        {
+            if (tutorial.Active || shop.IsOpen || rig.Whole || !rig.Settled || hud.HasBanner) return;
+            if (Unseen(Tutorial.Shops)) { if (affordable[0] || affordable[1] || affordable[2]) StartCoroutine(ExplainShops()); }
+            else if (Unseen(Tutorial.FirstStamp) && game.Save.Stamp == 0 && game.Save.Air >= game.NextStampCost) StartCoroutine(BuyFirstStamp());
+        }
+
+        private bool Unseen(int part) => (game.Save.Tutorial & part) == 0;
+
+        private void Seen(int part) { game.Save.Tutorial |= part; Store(); }
+
+        private IEnumerator ExplainShops()
+        {
+            string[] keys = { "tour.stamps", "tour.powers", "tour.upgrades" };
+            for (int i = 0; i < keys.Length; i++) yield return tutorial.Say(Lang.Get(keys[i]), Tutorial.OverTabs, hud.Purse, hud.Tab(i));
+            Seen(Tutorial.Shops);
+            shop.Open(2);
+            yield return tutorial.Leave();
+        }
+
+        private IEnumerator BuyFirstStamp()
+        {
+            int hits = game.NextStampHits;
+            yield return tutorial.Ask(Lang.Get("tour.first_stamp"), Tutorial.OverTabs, () => shop.IsOpen, hud.Purse, hud.Tab(0));
+            yield return tutorial.Ask(Lang.Get("tour.buy_stamp", hits), Tutorial.OverSheet, () => game.Save.Stamp > 0, shop.NextStamp);
+            Seen(Tutorial.FirstStamp);
+            shop.Close();
+            hud.Banner(Lang.Get("ui.new", Lang.Get("stamp." + game.StampId)) + "\n" + Lang.Get("tour.stamp_done", hits), Ui.Pink);
+            sfx.Done();
+            Haptics.Pulse(60);
+            yield return tutorial.Leave();
         }
 
         // ---------- Bucle ----------
@@ -260,10 +308,11 @@ namespace CubyCuby
         {
             if (!ready) return;
             game.Tick(Mathf.Min(Time.deltaTime, 0.1f));
-            if (Time.time < waitingUntil && game.Cooldown <= 0 && !rig.Whole) { waitingUntil = 0f; TryPress(waiting); }
+            if (Time.time < waitingUntil && game.Cooldown <= 0 && !rig.Whole && !tutorial.Active) { waitingUntil = 0f; TryPress(waiting); }
             bool[] affordable = Shop.Affordable(game);
-            hud.Refresh(game, rig.Face, rig.Whole, affordable, VisibleHint(affordable));
+            hud.Refresh(game, rig.Face, rig.Whole, affordable, VisibleHint());
             shop.Update();
+            Teach(affordable);
             if (Time.time > saveAt) { saveAt = Time.time + SaveEvery; Store(); }
         }
 

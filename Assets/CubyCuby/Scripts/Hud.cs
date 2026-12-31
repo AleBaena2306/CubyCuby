@@ -86,6 +86,10 @@ namespace CubyCuby
 
         private readonly Text languageLabel;
 
+        public Transform Purse => air.transform.parent;
+        public Transform Tab(int index) => tabs[index].label.transform.parent;
+        public bool HasBanner => bannerBox.gameObject.activeSelf;
+
         public void Texts()
         {
             foreach (var (_, label, key) in tabs) label.text = Lang.Get(key);

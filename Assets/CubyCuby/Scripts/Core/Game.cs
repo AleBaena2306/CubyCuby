@@ -16,7 +16,7 @@ namespace CubyCuby.Core
         public List<int> PowerLevels = new List<int>(), UpgradeLevels = new List<int>();
         public double AirForever, WaitForever = 1, StrengthForever = 1;
         public bool Sound = true, Vibration = true, DemoSeen, Finished;
-        public int Hint;
+        public int Hints, Tutorial;   // lo ya explicado, un bit por cosa
     }
 
     /// Reglas del juego. No usa Unity: el mismo codigo lo juegan los bots de Tools/Bot.
@@ -393,6 +393,15 @@ namespace CubyCuby.Core
         /// Lo que cuesta el siguiente nivel; negativo si no queda ninguno.
         public double StampLevelCost => Save.StampLevel >= Sheet.Whole("Sellos", StampId, "Niveles") ? -1 : Cost("Sellos", StampId, Save.StampLevel);
         public double NextStampCost => Save.Stamp + 1 >= Sheet.Rows("Sellos").Count ? -1 : Sheet.Number("Sellos", Sheet.Rows("Sellos")[Save.Stamp + 1], "Precio");
+        /// Pulsadores que hundira de una vez el siguiente sello, con las copias que ya tiene.
+        public int NextStampHits
+        {
+            get
+            {
+                string next = Sheet.Rows("Sellos")[Save.Stamp + 1];
+                return Shape.Get(Sheet.Text("Sellos", next, "Forma"), Sheet.Whole("Sellos", next, "Lado inicial")).Count * (int)Math.Round(Upgrade("copias"));
+            }
+        }
         public double UpgradeCost(string id) => UpgradeLevel(id) >= Sheet.Whole("Mejoras", id, "Niveles") || !UpgradeOpen(id) ? -1 : Cost("Mejoras", id, UpgradeLevel(id));
         public double PowerCost(string id) => PowerLevel(id) < 0 || PowerLevel(id) >= Sheet.Whole("Habilidades", id, "Niveles") ? -1 : Cost("Habilidades", id, PowerLevel(id));
 

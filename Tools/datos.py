@@ -60,7 +60,7 @@ premios('nucleo', [A(.3), A(.3), A(.3), ('Final', 1)])
 # id, es, en, forma, lado inicial, crece/nivel, niveles, enfriamiento, precio, coste nivel 1, encarece
 SELLOS = [
  ('dedo', 'Dedo', 'Finger', 'cuadrado', 1, 0, 0, .45, 0, 0, 1),
- ('cuadrado', 'Cuadrado', 'Square', 'cuadrado', 2, 1, 2, .55, 120, 600, 3),
+ ('cuadrado', 'Cuadrado', 'Square', 'cuadrado', 2, 1, 2, .55, 40, 600, 3),
  ('circulo', 'Círculo', 'Circle', 'circulo', 5, 1, 3, .65, 9000, 9000, 2.2),
  ('rombo', 'Rombo', 'Diamond', 'rombo', 11, 1, 3, .75, 85000, 80000, 1.6),
  ('flor', 'Flor', 'Flower', 'flor', 15, 1, 3, .85, 900000, 600000, 1.6),
@@ -121,6 +121,10 @@ AJUSTES = [
  ('Cámara', 'Camara.SaltoSegundos', 'Segundos que dura el viaje entre la vista cercana y la del cubo entero', .45, 0, 3),
  ('Demo', 'Demo.Colores', 'Cuántos colores se pueden jugar en la demo gratuita', 1, 1, 7),
  ('Partida', 'Partida.AireInicial', 'Aire con el que se empieza', 0, 0, 1e6),
+ ('Ayudas', 'Ayudas.Espera', 'Segundos que pasan como mínimo entre una frase de ayuda y la siguiente', 120, 0, 3600),
+ ('Ayudas', 'Ayudas.Duracion', 'Segundos que se ve cada frase de ayuda', 3, 0.5, 60),
+ ('Tutorial', 'Tutorial.Oscuridad', 'Cuánto se oscurece lo que no se explica (1 = negro del todo)', .86, 0, 1),
+ ('Tutorial', 'Tutorial.Fundido', 'Segundos que tarda el fundido a negro', .35, 0, 3),
 ]
 
 def tono(hexa, i, n):

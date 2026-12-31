@@ -2,11 +2,11 @@ using System; using System.IO; using System.IO.Compression; using System.Linq; u
 public static class S {
  class Data { public Progress progress; public string[] faces; }
  static string Z(byte[] d){ using var m=new MemoryStream(); using(var z=new DeflateStream(m,CompressionLevel.Optimal,true)) z.Write(d,0,d.Length); return Convert.ToBase64String(m.ToArray()); }
- static void Save(Game g,string name,int face,string power,string special){ var p=g.Save; int f0=p.Face; string pw=p.Power, sp=p.Special; int h=p.Hint; p.Hint=9; p.Face=face; p.DemoSeen=true;
+ static void Save(Game g,string name,int face,string power,string special){ var p=g.Save; int f0=p.Face; string pw=p.Power, sp=p.Special; int h=p.Hints, t=p.Tutorial; p.Hints=15; p.Tutorial=3; p.Face=face; p.DemoSeen=true;
   int lv=pw.Length>0?g.PowerLevel(pw):0; int at=-1,old=0; if(power!=null){ at=p.Powers.IndexOf(power); if(at<0){p.Powers.Add(power);p.PowerLevels.Add(0);at=p.Powers.Count-1;} old=p.PowerLevels[at]; p.PowerLevels[at]=Math.Max(old,lv); p.Power=power; } if(special!=null) p.Special=special;
   File.WriteAllText("saves/"+name+".json",JsonSerializer.Serialize(new Data{progress=p,faces=g.Faces.Select(f=>f.Health.All(x=>x>=f.Hardness)?"":Z(f.Pack())).ToArray()},new JsonSerializerOptions{IncludeFields=true}));
   Console.WriteLine($"{name}: min {p.Seconds/60:0} sello {g.StampId}+{p.StampLevel} lado {g.BaseSide} copias {g.Upgrade("copias")} fuerza {g.Strength:0.0}/{g.Faces[face].Hardness} aire {p.Air:0} tono {g.Faces[face].Next()?.Index} {g.Faces[face].Next()?.Width}x{g.Faces[face].Next()?.Height}");
-  if(at>=0)p.PowerLevels[at]=old; p.Power=pw;p.Special=sp;p.Face=f0;p.Hint=h; }
+  if(at>=0)p.PowerLevels[at]=old; p.Power=pw;p.Special=sp;p.Face=f0;p.Hints=h; p.Tutorial=t; }
  public static void Main(){ string D="/home/claude/cubycuby/Assets/CubyCuby/Resources/Balance/"; Sheet.Load(File.ReadAllText(D+"balance.txt")); Shape.Load(File.ReadAllText(D+"shapes.txt"));
   var want=new List<(string n,int f,int t,string p,string s)>{("a0",0,0,null,null),("a4",0,4,"cruz",""),("a10",0,10,"giro",""),("a13",0,13,"cruz",""),("o8",1,8,"domino",""),("r7",2,7,"pelota",""),("r10",2,10,"rayos",""),("m9",3,9,"rodillo",""),("m11",3,11,"giro",""),("z9",4,9,"rodillo",""),("z11",4,11,"pelota",""),("v7",5,7,"rodillo",""),("v10",5,10,"lluvia",""),("v11",5,11,"giro",""),("n1",6,1,"giro","")};
   var g=new Game(new Progress(),2){Full=true}; var r=new Random(5); int step=0; bool b1=false,b2=false,b3=false,b4=false;

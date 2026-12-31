@@ -131,6 +131,30 @@ Ajustes|Partida.AireInicial|Valor	0
 Ajustes|Partida.AireInicial|Fábrica	0
 Ajustes|Partida.AireInicial|Mínimo	0
 Ajustes|Partida.AireInicial|Máximo	1000000
+Ajustes|Ayudas.Espera|Grupo	Ayudas
+Ajustes|Ayudas.Espera|Qué hace	Segundos que pasan como mínimo entre una frase de ayuda y la siguiente
+Ajustes|Ayudas.Espera|Valor	120
+Ajustes|Ayudas.Espera|Fábrica	120
+Ajustes|Ayudas.Espera|Mínimo	0
+Ajustes|Ayudas.Espera|Máximo	3600
+Ajustes|Ayudas.Duracion|Grupo	Ayudas
+Ajustes|Ayudas.Duracion|Qué hace	Segundos que se ve cada frase de ayuda
+Ajustes|Ayudas.Duracion|Valor	3
+Ajustes|Ayudas.Duracion|Fábrica	3
+Ajustes|Ayudas.Duracion|Mínimo	0.5
+Ajustes|Ayudas.Duracion|Máximo	60
+Ajustes|Tutorial.Oscuridad|Grupo	Tutorial
+Ajustes|Tutorial.Oscuridad|Qué hace	Cuánto se oscurece lo que no se explica (1 = negro del todo)
+Ajustes|Tutorial.Oscuridad|Valor	0.86
+Ajustes|Tutorial.Oscuridad|Fábrica	0.86
+Ajustes|Tutorial.Oscuridad|Mínimo	0
+Ajustes|Tutorial.Oscuridad|Máximo	1
+Ajustes|Tutorial.Fundido|Grupo	Tutorial
+Ajustes|Tutorial.Fundido|Qué hace	Segundos que tarda el fundido a negro
+Ajustes|Tutorial.Fundido|Valor	0.35
+Ajustes|Tutorial.Fundido|Fábrica	0.35
+Ajustes|Tutorial.Fundido|Mínimo	0
+Ajustes|Tutorial.Fundido|Máximo	3
 Caras|amarillo|Cara	Amarillo
 Caras|amarillo|Color	#FFC629
 Caras|amarillo|Dureza (golpes con fuerza 1)	1
@@ -1077,7 +1101,7 @@ Sellos|cuadrado|Espera (s)	0.55
 Sellos|cuadrado|Lado inicial	2
 Sellos|cuadrado|Lado por nivel	1
 Sellos|cuadrado|Niveles	2
-Sellos|cuadrado|Precio	120
+Sellos|cuadrado|Precio	40
 Sellos|cuadrado|Coste del primer nivel	600
 Sellos|cuadrado|Encarece por nivel (multiplica)	3
 Sellos|cuadrado|Lado al máximo	4
@@ -1428,14 +1452,26 @@ Textos|trait.charge|en	{0}× power charge
 Textos|trait.charge|es	{0}× carga de habilidad
 Textos|hint.tap|en	Tap a button to push it in
 Textos|hint.tap|es	Toque un pulsador para hundirlo
-Textos|hint.buy|en	Spend your air on upgrades
-Textos|hint.buy|es	Gaste el aire en mejoras
 Textos|hint.repeat|en	Hold still to keep stamping
 Textos|hint.repeat|es	Mantenga el dedo quieto para repetir
 Textos|hint.move|en	Hold, then drag to move
 Textos|hint.move|es	Mantenga y arrastre para moverse
 Textos|hint.pinch|en	Pinch out to see the whole cube
 Textos|hint.pinch|es	Pellizque para ver el cubo entero
+Textos|tour.stamps|en	Push more buttons per press
+Textos|tour.stamps|es	Hunden más en cada toque
+Textos|tour.powers|en	Big hits that charge as you press
+Textos|tour.powers|es	Grandes golpes que se cargan al pulsar
+Textos|tour.upgrades|en	Press faster and earn more air
+Textos|tour.upgrades|es	Para pulsar más rápido y ganar más aire
+Textos|tour.next|en	Tap to continue
+Textos|tour.next|es	Toque para seguir
+Textos|tour.first_stamp|en	You can buy your first stamp!
+Textos|tour.first_stamp|es	¡Ya puede comprar su primer sello!
+Textos|tour.buy_stamp|en	Buy it: push {0} at once
+Textos|tour.buy_stamp|es	Cómprelo y hunda {0} de golpe
+Textos|tour.stamp_done|en	{0} buttons per press!
+Textos|tour.stamp_done|es	¡{0} pulsadores por toque!
 Textos|demo.title|en	Yellow is done!
 Textos|demo.title|es	¡Amarillo terminado!
 Textos|demo.text|en	That was 160,000 buttons. 840,000 are waiting in the full game, and your progress comes with you.

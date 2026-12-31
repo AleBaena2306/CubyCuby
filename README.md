@@ -14,6 +14,10 @@ Con ratón: clic para pulsar, clic mantenido quieto para repetir, mantener y arr
 
 `Balanceo/CubyCuby balanceo.xlsx`. Se edita, se guarda y se pulsa Play: Unity lo lee solo. Si hay un error, la consola dice pestaña, fila y columna, y el juego sigue con las cifras anteriores.
 
+## Tutorial y ayudas
+
+La primera vez que hay aire para comprar algo, `Tutorial` funde a negro y explica Sellos, Habilidades y Mejoras. La primera vez que llega para el Cuadrado, lleva a comprarlo. Las frases están en la pestaña Textos (`tour.*`) y los tiempos en Ajustes (Tutorial y Ayudas). Para volver a verlo: **CUBYCUBY > Partida > Borrar partida**.
+
 ## Código
 
 - `Assets/CubyCuby/Scripts/Core`: reglas, sin Unity. Ninguna cifra de juego está en el código.
