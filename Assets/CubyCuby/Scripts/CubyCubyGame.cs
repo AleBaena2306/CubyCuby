@@ -19,6 +19,7 @@ namespace CubyCuby
         private CameraRig rig;
         private StampView stamps;
         private Effects effects;
+        private ToneFrame frame;
         private Sfx sfx;
         private Hud hud;
         private Shop shop;
@@ -63,6 +64,7 @@ namespace CubyCuby
             FaceView start = cube.Faces[opened ? 6 : Mathf.Clamp(progress.Face, 0, Mathf.Min(5, cube.Faces.Count - 1))];
             caps = CapsGrid.Create(cube.transform);
             stamps = new GameObject("Sellos").AddComponent<StampView>();
+            frame = ToneFrame.Create(cube.transform);
             effects = new GameObject("Efectos").AddComponent<Effects>();
             sfx = gameObject.AddComponent<Sfx>();
             sfx.Enabled = progress.Sound;
@@ -257,10 +259,16 @@ namespace CubyCuby
         private void NextTone()
         {
             shop.Close();
-            FaceView face = rig.Face;
-            if (face.Face.Done || !game.IsOpen(face.Face))
-                foreach (FaceView each in cube.Faces) if (game.IsOpen(each.Face) && !each.Face.Done && each.gameObject.activeInHierarchy) { face = each; break; }
+            FaceView face = Playing();
             if (rig.Whole || face != rig.Face) rig.Enter(face, CameraRig.Center(face)); else rig.TravelTo(CameraRig.Center(face));
+        }
+
+        /// La cara donde se esta o, si ya no queda nada en ella, la primera abierta con algo que hundir.
+        private FaceView Playing()
+        {
+            if (!rig.Face.Face.Done && game.IsOpen(rig.Face.Face)) return rig.Face;
+            foreach (FaceView each in cube.Faces) if (game.IsOpen(each.Face) && !each.Face.Done && each.gameObject.activeInHierarchy) return each;
+            return rig.Face;
         }
 
         private void NextLanguage()
@@ -354,6 +362,8 @@ namespace CubyCuby
         {
             if (!ready) return;
             rig.Face.ShowShadow(stamps.Shadow);
+            FaceView playing = Playing();
+            frame.Follow(playing, game.IsOpen(playing.Face), rig.ScreenHeight);
             if (rig.Closeness > 0.999f) caps.Follow(rig.Face, rig.Focus, rig.Width, rig.Camera.aspect, stamps.Shadow); else caps.Hide();
         }
 

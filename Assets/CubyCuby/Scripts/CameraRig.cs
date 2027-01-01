@@ -174,6 +174,7 @@ namespace CubyCuby
             // La distancia crece de forma geometrica: si no, el viaje se ve como un salto al principio.
             float eased = Mathf.SmoothStep(0f, 1f, blend), distance = closeDistance * Mathf.Pow(wholeDistance / closeDistance, eased);
             float part = Mathf.InverseLerp(closeDistance, wholeDistance, distance);
+            ScreenHeight = 2f * half * distance;
             transform.SetPositionAndRotation(Vector3.Lerp(closePlace, orbit * Vector3.back * wholeDistance, part), Quaternion.Slerp(closeTurn, orbit, part));
 
             if (shake > 0.001f)
@@ -185,6 +186,9 @@ namespace CubyCuby
             Camera.farClipPlane = distance * 2f + cube.Size * 3f;
             Shader.SetGlobalVector(LightId, (-transform.forward * 0.75f + transform.up * 0.75f - transform.right * 0.45f).normalized);
         }
+
+        /// Pulsadores que caben en el alto de la pantalla.
+        public float ScreenHeight { get; private set; } = 25f;
 
         /// Cuanto se ve la vista cercana: 0 en el cubo entero.
         public float Closeness => 1f - blend;

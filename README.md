@@ -30,6 +30,8 @@ La primera vez que hay aire para comprar algo, `Tutorial` funde a negro y explic
 
 `Effects` dibuja los martillos y cada habilidad con juguetes de Blender (`Models/Fx_*`, editables en `Arte/CubyCuby_efectos.blend`) y luces planas (`Shaders/Brillo`). Todo mide lo mismo que aquello que golpea, sea cual sea el zoom. Las reglas avisan de qué ha pasado y dónde (`PowerShot`, `Hammered`). Los modelos se regeneran con `python3 Tools/arte.py efectos`.
 
+`ToneFrame` (shader `Borde`) enciende el borde del tono que toca: el mismo que nombra la barra de arriba. Al terminarlo, viaja al siguiente.
+
 ## Versiones
 
 Demo gratuita con el primer color y versión completa de pago, como Lacre. El símbolo `CUBYCUBY_COMPLETO` compila la completa. Precio de la completa: 1,99 €. La tienda todavía no está conectada.
