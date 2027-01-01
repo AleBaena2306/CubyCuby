@@ -27,6 +27,12 @@ namespace CubyCuby.EditorTools
         [MenuItem("CUBYCUBY/Partida/Borrar partida", true)]
         private static bool ClearCheck() => !Application.isPlaying;
 
+        [MenuItem("CUBYCUBY/Partida/Olvidar la compra", priority = 32)]
+        private static void Forget() { Checkout.Forget(); Debug.Log("[CubyCuby] Compra y clave olvidadas: el juego vuelve a ser la demo."); }
+
+        [MenuItem("CUBYCUBY/Partida/Olvidar la compra", true)]
+        private static bool ForgetCheck() => !Application.isPlaying;
+
         [MenuItem("CUBYCUBY/Partida/Aire × 10 (con el juego en marcha)", priority = 50)]
         private static void Air() { Progress save = Running().Rules.Save; save.Air = save.Air * 10 + 1000; }
 

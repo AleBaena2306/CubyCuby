@@ -25,6 +25,7 @@ namespace CubyCuby
         private Shop shop;
         private Tutorial tutorial;
         private Options options;
+        private Offer offer;
         private RectTransform canvas;
         private float saveAt, hintAt, hintUntil, waitingUntil, landedAt;
         private Vector2 waiting, lastPress, lastCell;
@@ -53,15 +54,17 @@ namespace CubyCuby
             if (!Sheet.Load(Resources.Load<TextAsset>("Balance/balance").text)) { Debug.LogError("[CubyCuby] Resources/Balance/balance.txt no es una hoja de balanceo. Use CUBYCUBY > Balanceo > Cargar el Excel."); return; }
             Shape.Load(Resources.Load<TextAsset>("Balance/shapes").text);
 
+            Checkout.Start(this, IsFull);
             Progress progress = SaveFile.Load(out byte[][] saved);
             Lang.Current = progress.Language;
-            game = new Game(progress, System.Environment.TickCount) { Full = IsFull };
+            game = new Game(progress, System.Environment.TickCount) { Full = Checkout.Full };
             if (saved != null) for (int i = 0; i < saved.Length && i < game.Faces.Count; i++) game.Faces[i].Unpack(saved[i]);
             game.Recount();
 
             bool opened = game.Faces.Count > 6 && game.IsOpen(game.Faces[6]);
             cube = CubeView.Create(game.Faces, opened);
             FaceView start = cube.Faces[opened ? 6 : Mathf.Clamp(progress.Face, 0, Mathf.Min(5, cube.Faces.Count - 1))];
+            if (!game.InDemo(start.Face)) start = cube.Faces[0];   // se devolvio la compra
             caps = CapsGrid.Create(cube.transform);
             stamps = new GameObject("Sellos").AddComponent<StampView>();
             frame = ToneFrame.Create(cube.transform);
@@ -78,14 +81,20 @@ namespace CubyCuby
             canvas = Ui.CreateCanvas();
             Ui.Clicked = sfx.Buy;
             hud = new Hud(canvas, tab => shop.Toggle(tab), ToggleWhole, NextTone, () => { shop.Close(); options.Open(); });
-            shop = new Shop(canvas, game, Bought);
+            offer = new Offer(canvas);
+            shop = new Shop(canvas, game, Bought, ShowOffer);
             tutorial = Tutorial.Create(canvas);
             string State(bool on) => Lang.Get(on ? "ui.on" : "ui.off");
-            options = new Options(canvas,
-                ("ui.language", () => Lang.Get("ui.language_name"), () => true, NextLanguage),
-                ("ui.sound", () => State(progress.Sound), () => progress.Sound, () => { sfx.Enabled = progress.Sound = !progress.Sound; Store(); }),
-                ("ui.hammer_sound", () => State(!progress.QuietHammers), () => !progress.QuietHammers, () => { sfx.QuietHammers = progress.QuietHammers = !progress.QuietHammers; Store(); }),
-                ("ui.vibration", () => State(progress.Vibration), () => progress.Vibration, () => { Haptics.Enabled = progress.Vibration = !progress.Vibration; Store(); }));
+            var lines = new List<(string, System.Func<string>, System.Func<bool>, System.Func<bool>)>
+            {
+                ("ui.language", () => Lang.Get("ui.language_name"), () => true, () => { NextLanguage(); return true; }),
+                ("ui.sound", () => State(progress.Sound), () => progress.Sound, () => { sfx.Enabled = progress.Sound = !progress.Sound; Store(); return true; }),
+                ("ui.hammer_sound", () => State(!progress.QuietHammers), () => !progress.QuietHammers, () => { sfx.QuietHammers = progress.QuietHammers = !progress.QuietHammers; Store(); return true; }),
+                ("ui.vibration", () => State(progress.Vibration), () => progress.Vibration, () => { Haptics.Enabled = progress.Vibration = !progress.Vibration; Store(); return true; })
+            };
+            if (Checkout.Store != null) lines.Add(("ui.full_only", () => Lang.Get(Checkout.Full ? "ui.on" : "full.see"), () => true, () => { if (Checkout.CanOffer) ShowOffer(); return !Checkout.CanOffer; }));
+            options = new Options(canvas, lines.ToArray());
+            Checkout.Changed += CheckoutChanged;
             if (progress.Stamp > 0) progress.Tutorial = Tutorial.Shops | Tutorial.FirstStamp;   // partidas anteriores al tutorial
 
             var gestures = gameObject.AddComponent<Gestures>();
@@ -164,6 +173,7 @@ namespace CubyCuby
             }
             if (best == null) return;
             if (game.IsOpen(best.Face)) { rig.Enter(best, at); return; }
+            if (!game.InDemo(best.Face) && Checkout.CanOffer) { ShowOffer(); return; }
             sfx.No();
             hud.Pop(screen, game.InDemo(best.Face)
                 ? Lang.Get("ui.locked", Lang.Percent(best.Face.OpensAt), Lang.Get("face." + game.Faces[best.Face.Index - 1].Id))
@@ -229,7 +239,9 @@ namespace CubyCuby
             {
                 game.Save.DemoSeen = true;
                 Store();
-                StartCoroutine(Later(2.8f, () => Notice.Show(canvas, Lang.Get("demo.title"), Lang.Get("demo.text"), Lang.Get("demo.keep"), rig.ShowWhole)));
+                bool external = Checkout.Store != null && Checkout.Store.External;   // en itch.io la completa se descarga aparte y empieza de cero
+                StartCoroutine(Later(2.8f, () => Notice.Show(canvas, Lang.Get("demo.title"), Lang.Get(external ? "demo.text_external" : "demo.text"), Lang.Get("demo.keep"), rig.ShowWhole,
+                    Checkout.CanOffer ? Lang.Get("ui.full_only") : null, ShowOffer)));
             }
             else if (face.Index == 5 && cube.Faces.Count > 6 && game.IsOpen(game.Faces[6])) StartCoroutine(Core());
             else StartCoroutine(Later(2.8f, rig.ShowWhole));
@@ -260,6 +272,7 @@ namespace CubyCuby
         {
             shop.Close();
             FaceView face = Playing();
+            if (face.Face.Done && Checkout.CanOffer) { ShowOffer(); return; }   // en la demo ya no queda nada que hundir
             if (rig.Whole || face != rig.Face) rig.Enter(face, CameraRig.Center(face)); else rig.TravelTo(CameraRig.Center(face));
         }
 
@@ -280,6 +293,33 @@ namespace CubyCuby
         }
 
         private void Bought() => rig.Frame(game.Stamp(out _).Side, false);
+
+        // ---------- Juego completo ----------
+
+        private void ShowOffer()
+        {
+            shop.Close();
+            offer.Open(() => { if (game.Full) rig.ShowWhole(); });   // recien comprado: se ensenan los colores nuevos
+        }
+
+        /// La tienda ha contestado: se abre (o se cierra, si hubo reembolso) el resto del cubo sin reiniciar.
+        private void CheckoutChanged()
+        {
+            if (game.Full != Checkout.Full)
+            {
+                game.Full = Checkout.Full;
+                Lock();
+                shop.Rebuild();
+                if (game.Full)
+                {
+                    sfx.Done();
+                    Haptics.Pulse(60);
+                    if (!offer.IsOpen) hud.Banner(Lang.Get("full.thanks"), Ui.Yellow);
+                }
+                else if (!game.InDemo(rig.Face.Face)) rig.ShowWhole();
+            }
+            offer.Refresh();
+        }
 
         // ---------- Ayudas ----------
 
@@ -313,7 +353,7 @@ namespace CubyCuby
         /// La primera vez que hay aire para algo, explica en que se gasta; la primera vez que llega para un sello, lleva a comprarlo.
         private void Teach(bool[] affordable)
         {
-            if (tutorial.Active || shop.IsOpen || options.IsOpen || rig.Whole || !rig.Settled || hud.HasBanner) return;
+            if (tutorial.Active || shop.IsOpen || options.IsOpen || offer.IsOpen || rig.Whole || !rig.Settled || hud.HasBanner) return;
             if (Unseen(Tutorial.Shops)) { if (affordable[0] || affordable[1] || affordable[2]) StartCoroutine(ExplainShops()); }
             else if (Unseen(Tutorial.FirstStamp) && game.Save.Stamp == 0 && game.Save.Air >= game.NextStampCost) StartCoroutine(BuyFirstStamp());
         }

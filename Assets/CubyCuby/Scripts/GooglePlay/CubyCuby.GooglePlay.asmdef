@@ -1,0 +1,11 @@
+{
+    "name": "CubyCuby.GooglePlay",
+    "rootNamespace": "CubyCuby",
+    "references": ["CubyCuby", "CubyCuby.Core", "Unity.Purchasing", "Unity.Purchasing.Stores"],
+    "includePlatforms": ["Android", "Editor"],
+    "autoReferenced": true,
+    "defineConstraints": ["CUBYCUBY_IAP"],
+    "versionDefines": [
+        { "name": "com.unity.purchasing", "expression": "5.4.0", "define": "CUBYCUBY_IAP" }
+    ]
+}

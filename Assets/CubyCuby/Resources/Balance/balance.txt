@@ -1506,6 +1506,56 @@ Textos|demo.text|en	That was 160,000 buttons. 840,000 are waiting in the full ga
 Textos|demo.text|es	Han sido 160.000 pulsadores. Quedan 840.000 en el juego completo, y su progreso se conserva.
 Textos|demo.keep|en	Keep looking around
 Textos|demo.keep|es	Seguir mirando
+Textos|demo.text_external|en	That was 160,000 buttons. 840,000 more are waiting in the full game.
+Textos|demo.text_external|es	Han sido 160.000 pulsadores. Quedan 840.000 en el juego completo.
+Textos|full.title|en	The full game
+Textos|full.title|es	El juego completo
+Textos|full.thanks|en	You have the full game!
+Textos|full.thanks|es	¡Tiene el juego completo!
+Textos|full.list_1|en	840,000 more buttons in five new colours
+Textos|full.list_1|es	840.000 pulsadores más en cinco colores nuevos
+Textos|full.list_2|en	Five more powers and four special stamps
+Textos|full.list_2|es	Cinco habilidades más y cuatro sellos especiales
+Textos|full.list_3|en	And whatever is hidden inside the cube
+Textos|full.list_3|es	Y lo que se esconde dentro del cubo
+Textos|full.pay|en	One payment. No ads. You keep your progress.
+Textos|full.pay|es	Un solo pago. Sin anuncios. Conserva su progreso.
+Textos|full.pay_external|en	One payment. No ads.
+Textos|full.pay_external|es	Un solo pago. Sin anuncios.
+Textos|full.buy|en	Unlock the full game
+Textos|full.buy|es	Desbloquear el juego
+Textos|full.buy_price|en	Unlock: {0}
+Textos|full.buy_price|es	Desbloquear: {0}
+Textos|full.buy_itch|en	Get it on itch.io: {0}
+Textos|full.buy_itch|es	Conseguirlo en itch.io: {0}
+Textos|full.soon|en	Coming soon
+Textos|full.soon|es	Muy pronto
+Textos|full.restore|en	Restore purchase
+Textos|full.restore|es	Recuperar compra
+Textos|full.have_key|en	I have a key
+Textos|full.have_key|es	Tengo una clave
+Textos|full.see|en	See
+Textos|full.see|es	Ver
+Textos|full.play|en	Keep playing
+Textos|full.play|es	Seguir jugando
+Textos|pay.paste_key|en	Paste the key from your purchase email
+Textos|pay.paste_key|es	Pegue la clave del correo de su compra
+Textos|pay.key_by_mail|en	Your key will arrive by email. Then press "I have a key".
+Textos|pay.key_by_mail|es	La clave le llegará por correo. Después pulse «Tengo una clave».
+Textos|pay.key_wrong|en	That key is not valid. Check it and try again.
+Textos|pay.key_wrong|es	Esa clave no es válida. Revísela y vuelva a probar.
+Textos|pay.key_limit|en	That key is already in use on too many devices.
+Textos|pay.key_limit|es	Esa clave ya se usa en demasiados dispositivos.
+Textos|pay.checking|en	One moment...
+Textos|pay.checking|es	Un momento...
+Textos|pay.offline|en	The store is not responding. Try again in a while.
+Textos|pay.offline|es	La tienda no responde. Pruebe dentro de un rato.
+Textos|pay.pending|en	Payment pending. It will unlock once it is approved.
+Textos|pay.pending|es	Pago pendiente. Se desbloqueará cuando se apruebe.
+Textos|pay.failed|en	The purchase was not completed. You have not been charged.
+Textos|pay.failed|es	La compra no se ha completado. No se le ha cobrado.
+Textos|pay.nothing|en	There is no previous purchase on this account.
+Textos|pay.nothing|es	No hay ninguna compra anterior en esta cuenta.
 Textos|gain.air|en	+{0} air
 Textos|gain.air|es	+{0} de aire
 Textos|gain.airforever|en	+{0} air forever

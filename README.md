@@ -34,4 +34,13 @@ La primera vez que hay aire para comprar algo, `Tutorial` funde a negro y explic
 
 ## Versiones
 
-Demo gratuita con el primer color y versión completa de pago, como Lacre. El símbolo `CUBYCUBY_COMPLETO` compila la completa. Precio de la completa: 1,99 €. La tienda todavía no está conectada.
+Demo gratuita con el primer color y versión completa de pago, como Lacre. El símbolo `CUBYCUBY_COMPLETO` compila la completa. Precio de la completa: 1,99 €. 
+
+La compra (`Checkout`) es la misma que la de Lacre, y cada build lleva una sola tienda:
+
+- **Portfolio:** clave de licencia de Polar. El precio, el enlace de pago y si está abierta se ponen en `CUBYCUBY_SHOP`, en `wrangler.jsonc` del portfolio; no hace falta recompilar. Con la tienda cerrada, el panel dice «Coming soon».
+- **Google Play:** producto de pago único `full_game` (Unity IAP 5.4.4, símbolo `CUBYCUBY_GOOGLE`).
+- **itch.io:** enlace a la descarga de pago; se abre con `itchOpen` en `Resources/Shop/shop.json`.
+- **CrazyGames y GameDistribution:** sin compra.
+
+El panel (`Offer`) sale al terminar la demo, al tocar una cara de pago, en la mejora que solo trae la completa y en Opciones. Al comprar se abre el resto del cubo sin reiniciar; si se devuelve, vuelve a la demo. Para probar: **CUBYCUBY > Partida > Probar versión completa** y **Olvidar la compra**.

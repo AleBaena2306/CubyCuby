@@ -25,7 +25,7 @@ namespace CubyCuby
         private readonly RectTransform sheet, list;
         private readonly Text title;
         private readonly List<Row> rows = new List<Row>();
-        private readonly Action bought;
+        private readonly Action bought, offer;
         private int tab = -1;
         private float shown;
 
@@ -34,10 +34,11 @@ namespace CubyCuby
         /// Fila del siguiente sello mientras la lista de sellos esta abierta.
         public Transform NextStamp { get; private set; }
 
-        public Shop(Transform canvas, Game game, Action bought)
+        public Shop(Transform canvas, Game game, Action bought, Action offer)
         {
             this.game = game;
             this.bought = bought;
+            this.offer = offer;
             sheet = Ui.Across(Ui.Panel(canvas, Ui.Paper, true), 0f, -Height, 16f, 16f, Height).rectTransform;
             title = Ui.Across(Ui.Label(sheet, "", 62, Ui.Ink), 1f, -18f, 170f, 170f, 96f);
             Ui.Place(Ui.Button(sheet, "×", 70, Ui.Soft, Ui.Ink, Close, out _), 1f, 1f, -24f, -22f, 112f, 104f);
@@ -143,12 +144,17 @@ namespace CubyCuby
                 Add(() =>
                 {
                     string about = Lang.Get("about." + id);
-                    if (!game.UpgradeOpen(id)) return (Lang.Get("upgrade." + id), about, Lang.Get(game.Full ? "face." + Sheet.Text("Mejoras", id, "Se abre en") : "ui.full_only"), false, false);
+                    if (!game.UpgradeOpen(id)) return (Lang.Get("upgrade." + id), about, Lang.Get(game.Full ? "face." + Sheet.Text("Mejoras", id, "Se abre en") : "ui.full_only"), !game.Full && Checkout.CanOffer, false);
                     int level = game.UpgradeLevel(id), most = Sheet.Whole("Mejoras", id, "Niveles");
                     double cost = game.UpgradeCost(id);
                     string change = level < most ? " " + Lang.Get("effect.value", Lang.Decimal(Game.UpgradeAt(id, level)), Lang.Decimal(Game.UpgradeAt(id, level + 1))) : "";
                     return (Lang.Get("upgrade." + id) + Level(level, most), about + change, Price(cost), cost >= 0 && game.Save.Air >= cost, false);
-                }, () => game.BuyUpgrade(id));
+                }, () =>
+                {
+                    if (game.UpgradeOpen(id)) return game.BuyUpgrade(id);
+                    offer();
+                    return false;
+                });
             }
         }
 
@@ -207,12 +213,13 @@ namespace CubyCuby
         private const float Line = 150f;
 
         private readonly Transform canvas;
-        private readonly (string key, Func<string> state, Func<bool> on, Action change)[] lines;
+        /// «change» devuelve si las opciones siguen abiertas.
+        private readonly (string key, Func<string> state, Func<bool> on, Func<bool> change)[] lines;
         private RectTransform root;
 
         public bool IsOpen => root != null;
 
-        public Options(Transform canvas, params (string key, Func<string> state, Func<bool> on, Action change)[] lines) { this.canvas = canvas; this.lines = lines; }
+        public Options(Transform canvas, params (string key, Func<string> state, Func<bool> on, Func<bool> change)[] lines) { this.canvas = canvas; this.lines = lines; }
 
         public void Open()
         {
@@ -230,7 +237,7 @@ namespace CubyCuby
                 float y = -180f - i * Line;
                 Ui.Place(Ui.Label(box.transform, Lang.Get(line.key), 50, Ui.Ink), 0f, 1f, 40f, y, 500f, 120f);
                 bool on = line.on();
-                Ui.Place(Ui.Button(box.transform, line.state(), 48, on ? Ui.Green : Ui.Grey, Color.white, () => { line.change(); Open(); }, out _), 1f, 1f, -44f, y, 320f, 124f);
+                Ui.Place(Ui.Button(box.transform, line.state(), 48, on ? Ui.Green : Ui.Grey, Color.white, () => { Close(); if (line.change()) Open(); }, out _), 1f, 1f, -44f, y, 320f, 124f);
             }
             Ui.Place(Ui.Button(box.transform, Lang.Get("ui.close"), 52, Ui.Blue, Color.white, Close, out _), 0.5f, 0f, 0f, 46f, 520f, 136f);
         }
@@ -245,16 +252,20 @@ namespace CubyCuby
     /// Aviso a pantalla completa: fin de la demo y fin del juego.
     public static class Notice
     {
-        public static void Show(Transform canvas, string title, string text, string button, Action closed)
+        /// offer: si no es nulo, pone encima un segundo boton, el de conseguir el juego completo.
+        public static void Show(Transform canvas, string title, string text, string button, Action closed, string offer = null, Action offered = null)
         {
             RectTransform root = Ui.Rect("Aviso", canvas);
             Ui.Stretch(root);
             Image veil = Ui.Picture(root, null, new Color(0.1f, 0.12f, 0.25f, 0.6f), true);
             Ui.Stretch(veil.rectTransform, -300f);
-            Image box = Ui.Place(Ui.Panel(root, Ui.Paper, true), 0.5f, 0.5f, 0f, 0f, 940f, 780f);
+            Image box = Ui.Place(Ui.Panel(root, Ui.Paper, true), 0.5f, 0.5f, 0f, 0f, 940f, offer != null ? 940f : 780f);
             Ui.Across(Ui.Label(box.transform, title, 88, Ui.Ink), 1f, -56f, 50f, 50f, 180f);
             Ui.Across(Ui.Label(box.transform, text, 50, Ui.Ink), 1f, -250f, 60f, 60f, 290f);
-            Ui.Place(Ui.Button(box.transform, button, 54, Ui.Green, Color.white, () => { UnityEngine.Object.Destroy(root.gameObject); closed?.Invoke(); }, out _), 0.5f, 0f, 0f, 64f, 620f, 150f);
+            void Add(string label, Color color, float y, Action then) =>
+                Ui.Place(Ui.Button(box.transform, label, 54, color, Color.white, () => { UnityEngine.Object.Destroy(root.gameObject); then?.Invoke(); }, out _), 0.5f, 0f, 0f, y, 620f, 150f);
+            Add(button, offer != null ? Ui.Blue : Ui.Green, 64f, closed);
+            if (offer != null) Add(offer, Ui.Green, 236f, offered);
         }
     }
 }
